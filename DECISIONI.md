@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 12 · 28 dicembre 2026 · Versione 0.1
+Revisione 13 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -339,9 +339,7 @@ e consentire il reinvio del link scaduto. Verificare che il doppio invio
 non duplichi account o reparti e che i limiti valgano per il solo reparto
 che li ha impostati.
 
-## Domande aperte
-
-### TM-018 · Configurazione guidata e controlli
+### TM-018 · Configurazione guidata e controlli · Approvata
 
 **Domanda.** Creare subito il reparto e completare la configurazione
 in più sessioni prima di abilitare la generazione?
@@ -351,12 +349,21 @@ documenta qualifiche personalizzate, fasce, giorni, minimi e massimi per
 qualifica, limiti di assenza e pesi. Riporta incoerenze nel test sintetico
 tra ore individuali e generali, qualifiche e classificazione delle notti.
 
-**Consiglio.** Checklist riprendibile con sedi, qualifiche, personale,
-attività, fabbisogni e verifica finale. Mostrare valori ereditati e deroghe.
+**Decisione.** Reparto subito accessibile. I sette passaggi sono struttura
+e sedi, qualifiche, personale e competenze, attività e turni, orari e
+fabbisogni, regole e deroghe, verifica finale. Salvare ogni modifica,
+mostrare la percentuale completata e consentire di saltare, riprendere
+e modificare ogni passaggio. Distinguere configurazione completa, avvisi
+e incompatibilità, spiegando la causa e offrendo un pulsante per correggerla.
+Solo la generazione automatica resta bloccata se mancano requisiti essenziali.
+
+**Controlli proposti.** Mostrare valori ereditati e deroghe.
 Distinguere limite mensile e consecutivo. Verificare che una notte a cavallo
 di due date conservi durata e classificazione dopo la riapertura. Un minimo
 senza candidati deve indicare sede, fascia, causa e collegamento alla
 correzione. Conservare il lavoro già completato.
+
+## Domande aperte
 
 ### TM-019 · Funzioni successive da valutare
 

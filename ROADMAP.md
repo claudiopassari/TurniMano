@@ -11,7 +11,8 @@
 | Analisi | TM-015 · Multisede | Approvata | Anagrafica unica e pianificazione tra sedi |
 | Analisi | TM-016 · Organico | Approvata | Verificare le tre scelte del creatore e il cambio successivo |
 | Analisi | TM-017 · Attivazione | Approvata | Verificare accesso, ripresa e restrizioni per reparto |
-| Analisi | TM-018–022 · Configurazione | In discussione | Definire i controlli prima della generazione |
+| Analisi | TM-018 · Configurazione guidata | Approvata | Verificare ripresa e blocco della sola generazione |
+| Analisi | TM-019–022 · Funzioni operative | In discussione | Stabilire le priorità del primo avvio |
 | Interfaccia | TM-023 · Palette clinica | Approvata | Verificare contrasto e leggibilità |
 | Strategia | TM-024 · Nucleo indipendente | Approvata | Rivalutare TurniCare e manutenzione prima del generatore |
 | 0.2 | TM-014 · Copie interne ed esterne | Specifiche approvate, attesa PROCEDI | Rotazione 7/4/12 e controllo del file |
