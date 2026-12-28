@@ -1,0 +1,197 @@
+# TurniMano · Registro dei brainstorming e delle decisioni
+
+Revisione 01 · 28 dicembre 2026 · Fase 0
+
+Le prime schede sintetizzano la conversazione. Le domande sono riformulate
+per facilitarne la consultazione. Le misure di prevenzione e i test sono
+proposte tecniche. Una scelta confermata non implica che sia già realizzata.
+
+## Come aggiornare il registro
+
+1. Prima di ogni confronto, assegnare alla domanda un codice TM progressivo.
+   Usare lo stesso codice in chat e nella scheda, anche dopo la decisione.
+2. Descrivere in una frase il comportamento atteso. Presentare alternative,
+   consiglio motivato, possibili errori, regressioni e rimedi.
+3. Alla risposta di Claudio, annotare subito data, scelta, motivazione
+   ed eventuali riserve. Se manca una risposta, lasciare la domanda aperta.
+4. Per cambiare una decisione, aggiungere una scheda e collegare le due
+   in entrambe le direzioni. Conservare la precedente come superata.
+5. Richiamare il codice nella roadmap, nei test e nello storico revisioni.
+   Chiedere sempre il PROCEDI per la funzione prima di scrivere codice.
+
+## Decisioni confermate
+
+### TM-001 · Metodo di sviluppo
+
+**Domanda.** Come mantenere il controllo sulle modifiche?
+
+**Consiglio.** Esaminare una funzione per volta per isolare le regressioni.
+
+**Decisione di Claudio.** Infrastruttura comune, poi moduli e singole funzioni.
+Prima di ciascun intervento, breve brainstorming e analisi dei rischi.
+Registrare le scelte e mantenere aggiornato un cronoprogramma separato.
+Ogni intervento sul codice richiede un PROCEDI esplicito.
+
+**Verifica e recupero.** Confrontare con la revisione precedente e prevedere
+come tornare alla versione funzionante senza perdere dati.
+
+### TM-002 · Struttura e compatibilità
+
+**Domanda.** Come mantenere il gestionale leggero e modificabile?
+
+**Consiglio.** Centralizzare l'accesso ai dati per sostituire l'archivio
+senza riscrivere ogni schermata.
+
+**Decisione di Claudio.** Moduli distinti, database separato, righe brevi,
+commenti utili e codice leggibile. Supportare Chrome, Edge, Firefox e Safari
+sulle combinazioni disponibili di Windows, macOS, Android e iOS.
+
+**Verifica e recupero.** Provare salvataggio e riapertura su ogni piattaforma.
+Se la scrittura fallisce, conservare la bozza e segnalare l'errore.
+
+### TM-003 · Sequenza di avvio
+
+**Domanda.** Attivare subito Firebase o partire su GitHub?
+
+**Consiglio.** Provare prima i flussi con dati fittizi per evitare di esporre
+informazioni personali durante la progettazione.
+
+**Decisione di Claudio.** Iniziare su GitHub Pages e rinviare Firebase.
+
+**Verifica e recupero.** Contrassegnare le simulazioni. Controllare i file
+prima della pubblicazione. In caso di esposizione, sospendere la pubblicazione,
+valutare la cronologia e revocare eventuali credenziali coinvolte.
+
+### TM-004 · Registrazione
+
+**Domanda.** Chiunque può registrarsi e creare un reparto?
+
+**Consiglio.** Consentire la registrazione libera e verificare l'indirizzo
+prima di abilitare l'account.
+
+**Decisione di Claudio.** Registrazione libera con verifica email.
+L'utente verificato può creare un reparto.
+
+**Verifica e recupero.** Un link scaduto deve consentire un nuovo invio
+senza generare un secondo account.
+
+### TM-005 · Homepage multireparto
+
+**Domanda.** L'account appartiene a un solo reparto o a più reparti?
+
+**Consiglio.** Un account personale con permessi distinti per reparto
+evita registrazioni duplicate.
+
+**Decisione di Claudio.** La homepage elenca i reparti creati e quelli
+di appartenenza. Consente di entrare, creare o chiedere di aderire.
+
+**Verifica e recupero.** Cambiando reparto, azzerare la vista precedente
+e ricaricare i permessi. Se la verifica fallisce, tornare alla homepage.
+
+### TM-006 · Proprietà e deleghe
+
+**Domanda.** Chi amministra un reparto e come si delegano i compiti?
+
+**Consiglio.** Un proprietario unico trasferibile evita ambiguità.
+Le deleghe consentono di distribuire le responsabilità operative.
+
+**Decisione di Claudio.** Il creatore è inizialmente l'unico amministratore
+e proprietario. Da una pagina dedicata può concedere permessi selettivi.
+La proprietà può passare a un altro responsabile.
+
+**Verifica e recupero.** Se il trasferimento si interrompe, mantenere
+il precedente titolare. Testare che rimanga sempre un solo proprietario.
+
+### TM-007 · Adesione
+
+**Domanda.** Solo invito oppure anche codice reparto?
+
+**Consiglio.** Offrire entrambe le modalità per facilitare l'ingresso
+senza dare accesso automatico a chi conosce il codice.
+
+**Decisione di Claudio.** Invito per email oppure richiesta mediante
+codice con approvazione amministrativa.
+
+**Verifica e recupero.** Una richiesta pendente non dà accesso ai dati.
+Prevedere revoca e rinnovo degli inviti. Il canale di invio resta aperto.
+
+### TM-008 · Super Admin
+
+**Domanda.** Uno o più Super Admin di piattaforma?
+
+**Consiglio.** Consentirne più di uno per garantire continuità se una persona
+perde l'accesso.
+
+**Decisione di Claudio.** Sono ammessi più Super Admin. Almeno uno deve
+rimanere attivo. I poteri distruttivi sono da precisare in TM-012.
+
+**Verifica e recupero.** Provare due revoche simultanee. Bloccare quella
+che lascerebbe la piattaforma senza amministrazione.
+
+### TM-009 · Consegna
+
+**Domanda.** Chi mantiene il programma dopo la consegna?
+
+**Consiglio.** Trasferire separatamente gestione applicativa, repository,
+infrastruttura e fatturazione, evitando password condivise.
+
+**Decisione di Claudio.** Il destinatario dovrà operare autonomamente,
+senza obblighi permanenti di manutenzione per Claudio.
+
+**Verifica e recupero.** Prima di rimuovere i precedenti accessi, far provare
+al subentrante pubblicazione, ripristino e gestione utenti. Se una prova
+fallisce, completare il passaggio mancante e ripeterla.
+
+## Domande aperte
+
+### TM-010 · Continuità del lavoro
+
+**Domanda.** Il gestionale dovrà funzionare integralmente anche dopo
+l'abbandono definitivo di Firebase?
+
+**Consiglio.** Garantire almeno pianificazione, consultazione ed esportazione
+locali. Un'autonomia completa richiede anche un'alternativa per le identità
+e la distribuzione delle revisioni. Provare il ripristino su un altro
+dispositivo prima di scegliere.
+
+**Alternative.** A limita il lavoro offline alla lettura. B consente anche
+di modificare bozze su una postazione autorizzata, fare backup e ripristini.
+C prevede un servizio sostitutivo per mantenere anche gli account condivisi
+e il portale se si lascia Firebase.
+
+**Preferenza per la prima versione — B.** Il reparto può preparare i turni
+senza gestire un secondo server. La pubblicazione online resta sospesa.
+Alla riconnessione, se la revisione è cambiata, conservare entrambe le
+versioni e chiedere al responsabile di confrontarle prima di pubblicare.
+
+**Prova proposta.** Dopo il primo caricamento, scollegare la rete, salvare
+una modifica, riaprire il gestionale e ripristinare il backup in un altro
+profilo già predisposto. Verificare che la bozza sia identica e che il
+calendario pubblicato sia rimasto invariato.
+
+### TM-011 · Inviti e posta
+
+**Domanda.** Serve un invio automatico degli inviti già al primo rilascio?
+
+**Consiglio.** Partire con inviti visibili nella homepage e link condivisibili.
+La verifica email dell'account è un flusso separato. Se il link arriva
+alla persona sbagliata, vincolarlo all'email verificata e poterlo revocare.
+
+### TM-012 · Poteri globali
+
+**Domanda.** Quali modifiche e cancellazioni può effettuare un Super Admin
+su account e reparti?
+
+**Consiglio.** Privilegiare sospensione e ripristino rispetto alla cancellazione
+immediata. Mostrare le conseguenze sugli altri reparti e registrare l'azione.
+Definire chi autorizza la rimozione definitiva e i tempi di conservazione.
+
+## Modello per ogni nuova scheda
+
+- Codice, data, modulo, funzione e stato
+- Domanda posta a Claudio e comportamento atteso
+- Alternative, consiglio di Codex e motivazione
+- Errori possibili, impatto sulle funzioni esistenti, prevenzione e recupero
+- Risposta di Claudio, decisione, motivazione e data
+- Prova di accettazione e riferimenti a roadmap, test e revisione
+- Eventuale decisione sostituita e autorizzazione al codice
