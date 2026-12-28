@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 06 · 28 dicembre 2026 · Fase 0
+Revisione 07 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -221,7 +221,8 @@ reparto lascia intatti gli account dei membri.
 gli accessi agli altri reparti siano rimasti invariati.
 
 **TM-013 e TM-014 · Specifiche approvate il 28 dicembre 2026.**
-Sviluppo in attesa di PROCEDI.
+TM-013 autorizzata con PROCEDI e realizzata nella versione 0.1.
+TM-014 rimane in attesa di un distinto PROCEDI per lo sviluppo.
 
 ### TM-013 · Primo salvataggio locale
 
