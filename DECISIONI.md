@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 04 · 28 dicembre 2026 · Fase 0
+Revisione 05 · 28 dicembre 2026 · Fase 0
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -236,6 +236,33 @@ del dispositivo o la cancellazione dei dati del sito.
 la pagina e controllare che restino distinte. Simulare una scrittura
 fallita. Conservare la versione precedente e mostrare un avviso con
 possibilità di riprovare senza perdere le modifiche in memoria.
+
+### TM-014 · Consultare un backup prima di ripristinarlo
+
+**Domanda.** Adottiamo l’anteprima navigabile con confronto e doppia
+conferma per sostituire la bozza principale del reparto?
+
+**Richiesta di Claudio.** Aprire copie storiche o file salvati con nome
+in sola lettura. Un banner fisso permette di tornare al lavoro corrente
+o scegliere il backup come principale. Nessuna scrittura sul file aperto.
+
+**Consiglio.** Salvare automaticamente il lavoro in IndexedDB (TM-013).
+Conservare a rotazione, come ipotesi iniziale, 7 copie giornaliere,
+4 settimanali e 12 mensili, quando il programma è attivo e ci sono modifiche.
+Prevedere anche esportazioni indipendenti dal browser. La cancellazione
+dei dati del sito può eliminare anche tutte le copie interne.
+
+Mostrare reparto, data della copia, ultima modifica, periodo, turni cambiati
+e scoperture. In anteprima escludere salvataggio, sincronizzazione e invii.
+Prima conferma sulla scelta della copia, seconda sul riepilogo delle
+differenze. Verificare permessi, formato, reparto e revisione corrente.
+Conservare una copia di sicurezza recuperabile e attivare la nuova bozza
+in modo atomico. Lasciare invariati calendario pubblicato, account e ruoli.
+
+**Collaudo proposto.** Uscire senza ripristinare, annullare alla seconda
+conferma, provare un file corrotto, spazio insufficiente e una modifica
+concorrente. In ogni caso mantenere il lavoro corrente. Dopo un ripristino
+riuscito verificare il ritorno alla versione precedente.
 
 ## Modello per ogni nuova scheda
 
