@@ -1,3 +1,6 @@
+import { connect, unit, remember, registry } from '../database/registry.js'
+import { form, bindForm } from './create.js'
+import { summary } from './guide.js'
 import { wards, sections } from '../database/demo.js'
 import { icon, link } from './common.js'
 import { login, portal } from './access.js'
@@ -11,10 +14,10 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.3</small>'
-  if (signed) tools = link('profilo', 'Profilo', 'user-round')
+  let tools = '<small>Demo · v0.4</small>'
+  if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
-    const [name, site, role] = wards[id]
+    const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
     tools = link('reparti',
       `<span>${name}<small>${site} · ${role}</small></span>`,
       'hospital', 'switch') +
@@ -28,18 +31,34 @@ function render() {
   const [route, page, day, filter] = location.hash.slice(1).split('/')
   const id = Number(route)
   let view
-  if (route && members.has(id) && wardPages.includes(page)) {
+  const item = unit(id)
+  const edit = route === 'modifica' ? unit(Number(page)) : null
+  const creating = route === 'crea' || edit
+  if (creating) {
+    const body = registry ? form(edit)
+      : '<h1>Archivio non disponibile</h1><p>Ricarica la pagina per riprovare.</p>'
+    view = header(null, true) + '<main class="portal">' + body + '</main>'
+  } else if (item && page === 'guida') {
+    view = header(id, true) + ward(page, id, day, filter)
+  } else if (route && (members.has(id) || item) && wardPages.includes(page)) {
     view = header(id, true) + ward(page, id, day, filter)
   } else if (portalPages.includes(route)) {
-    const step = Number(page) || 0
-    const safe = Number.isInteger(step) && step >= 0 && step < 7
     view = header(null, true) + '<main class="portal">'
-      + portal(route, safe ? step : 0, members) + '</main>'
+      + portal(route, members) + '</main>'
   } else {
     view = header(null, false) + login(route)
   }
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
+  if (creating && registry) bindForm(edit)
+  const step = Number(day)
+  if (item && page === 'guida' && Number.isInteger(step)
+    && step > 0 && step < 7 && step !== item.step) {
+    remember(id, step).catch(() => {
+      main.insertAdjacentHTML('afterbegin',
+        '<p role="alert">Posizione non salvata. Ricarica la pagina.</p>')
+    })
+  }
   main.id = 'main'
   main.tabIndex = -1
   root.querySelector('.skip').onclick = event => {
@@ -58,5 +77,13 @@ root.onclick = event => {
   members.add(id)
   location.hash = id + '/oggi'
 }
-window.addEventListener('hashchange', render)
-render()
+async function start() {
+  try {
+    await connect()
+  } catch {
+    // Il percorso dimostrativo resta disponibile senza IndexedDB.
+  }
+  window.addEventListener('hashchange', render)
+  render()
+}
+start()

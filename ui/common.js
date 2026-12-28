@@ -30,3 +30,9 @@ export function dateAt(offset = 0) {
 export function format(offset, options = { dateStyle: 'full' }) {
   return dateAt(offset).toLocaleDateString('it-IT', options)
 }
+
+// Tutti i valori variabili sono inseriti soltanto in testo o attributi quotati.
+export function escape(text) {
+  return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+}

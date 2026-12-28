@@ -35,3 +35,11 @@ Chromium Linux a 320, 390, 768 e 1280 px. Controllare navigazione,
 tastiera, calendario, cambio reparto, invito e creazione guidata.
 Le verifiche automatiche non attestano conformità WCAG completa.
 Restano i dispositivi fisici, lo zoom e le tecnologie assistive.
+
+## TM-035 · Versione 0.4
+
+Eseguire anche `python tests/units.py http://127.0.0.1:8781/`.
+La prova usa Chromium e un profilo isolato. Verificare ricerca, recupero
+del modulo, sigla, date sovrapposte, cambio nome, copia del modello,
+separazione dei reparti, posizione della guida e conflitto tra schede.
+I test precedenti per note, ripristino e navigazione restano applicabili.

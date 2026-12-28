@@ -1,4 +1,6 @@
-import { wards, setup } from '../database/demo.js'
+import { summary } from './guide.js'
+import { unit, registry } from '../database/registry.js'
+import { wards } from '../database/demo.js'
 import { link, row, icon, panel } from './common.js'
 
 const stages = {
@@ -34,21 +36,11 @@ export function login(page) {
   </main>`
 }
 
-export function portal(page, step, members) {
+export function portal(page, members) {
   const back = link('reparti', 'I miei reparti', 'arrow-left')
-  const item = id => row(wards[id][0], wards[id].slice(1).join(' · '),
-    'hospital', id + '/oggi')
-  if (page === 'crea') {
-    const [name, detail] = setup[step]
-    const last = step === setup.length - 1
-    return back + '<h1>Crea reparto</h1>' + panel(name, `
-      <progress value="${step+1}" max="7"></progress>
-      <p>Anteprima guidata · Passaggio ${step+1} di 7</p>
-      <strong>${detail}</strong><div class="line">
-        ${step ? link('crea/' + (step-1), 'Indietro') : ''}
-        ${last ? '<button data-add="3">Crea reparto demo</button>'
-          : link('crea/' + (step+1), 'Avanti', 'arrow-right', 'primary')}
-      </div>`)
+  const item = id => {
+    const data = unit(id) ? summary(unit(id)) : wards[id]
+    return row(data[0], data.slice(1).join(' · '), 'hospital', id + '/oggi')
   }
   if (page === 'inviti') {
     return back + '<h1>Unisciti a un reparto</h1>' +
@@ -61,12 +53,15 @@ export function portal(page, step, members) {
       '<p>Account dimostrativo · Preferenze in progettazione</p>' +
       link('accesso', 'Esci dalla demo', 'log-out'))
   }
+  const ids = registry?.units.map(item => item.id) || []
   return `<div class="label">Area personale</div>
     <h1>I miei reparti</h1><p>Seleziona il reparto in cui lavorare.</p>
-    <section>${Array.from(members, item).join('')}</section>
+    ${ids.length ? panel('Sul dispositivo', ids.map(item).join('')) : ''}
+    ${panel('Reparti di esempio', Array.from(members, item).join(''))}
     <div class="line">
-      ${members.has(3) ? '' : link('crea', 'Crea reparto', 'plus', 'primary')}
+      ${link('crea', 'Crea reparto', 'plus', 'primary')}
       ${link('inviti', members.has(2) ? 'Invito accettato' : 'Unisciti · 1 invito',
         'mail')}
-    </div><p>Le scelte demo si azzerano ricaricando la pagina.</p>`
+    </div><p>I reparti creati restano in questo browser. I backup 0.2 coprono solo le note.</p>
+    <p>${registry ? '' : 'Archivio locale non disponibile. Ricarica per riprovare.'}</p>`
 }

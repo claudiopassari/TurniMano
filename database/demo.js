@@ -2,8 +2,7 @@
 export const wards = [
   ['Chirurgia della Mano', 'Pini · CTO', 'Amministratore'],
   ['Ortopedia', 'CTO', 'Medico'],
-  ['Traumatologia', 'Pini', 'Medico'],
-  ['Chirurgia Demo', 'Pini', 'Amministratore']
+  ['Traumatologia', 'Pini', 'Medico']
 ]
 
 export const sections = {
@@ -25,7 +24,7 @@ export const activities = ['Ambulatorio', 'Sala operatoria', 'Pronto soccorso']
 
 // Giorni relativi a oggi, per evitare una demo con date scadute.
 export function shifts(id) {
-  if (id === 3) return []
+  if (id >= 3) return []
   const site = wards[id][1].split(' · ')[0]
   return [
     [0, '08:00 – 14:00', activities[0], site, people[0]],
@@ -36,13 +35,3 @@ export function shifts(id) {
     [3, '08:00 – 14:00', activities[0], site, people[1]]
   ]
 }
-
-export const setup = [
-  ['Reparto e sedi', 'Chirurgia Demo · Pini'],
-  ['Qualifiche', 'Medico chirurgo'],
-  ['Personale', 'Solo amministratore. Organico da completare.'],
-  ['Attività', 'Ambulatorio'],
-  ['Orari e fabbisogni', '08:00 – 14:00 · Un medico'],
-  ['Regole', 'Solo medici abilitati'],
-  ['Verifica', 'Manca il personale. Generazione turni sospesa.']
-]

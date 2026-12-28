@@ -23,15 +23,14 @@
 | 0.2 | TM-014 · Anteprima e ripristino | Implementati nella demo | Confronto, annullamento, doppia conferma e ritorno |
 | 0.3 | TM-025 · Interfaccia navigabile | Prototipo navigabile | Accesso simulato, reparti, dieci sezioni e verifica desktop e mobile |
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
-| 0.3.1 proposta | TM-027 · Nome account nella barra | Attesa PROCEDI | Verificare nomi lunghi, cambio reparto e ruolo su telefono e computer |
-| Priorità 0.4 | TM-032 · Anagrafica iniziale | Prima estrazione IPA | Integrare fonti, validare, importare e collaudare la gestione delegata |
-| 0.4 proposta | TM-034 · Creazione e titolarità | Autodichiarazione approvata | Creazione immediata e accesso separato ai reparti esistenti |
-| 0.4 proposta | TM-028 · Creazione guidata | Flusso approvato | Definire i campi e riprendere la configurazione dal reparto |
-| 0.4 proposta | TM-029 · Anagrafica unica | Da progettare | Collegare più reparti allo stesso ente e ai presidi condivisi |
-| 0.4 proposta | TM-031 · Ente, presidi e unità | Requisiti registrati | Verificare unicità concorrente, sedi condivise, chiusure e riaperture |
+| 0.4 | TM-027 e TM-034 · Account e ruolo | Demo locale | Nome in barra e dichiarazione del ruolo |
+| 0.4 | TM-032 · Catalogo IPA | Parziale, 216 enti | Estendere copertura e convalidare gli enti prima della produzione |
+| 0.4 | TM-028 e TM-035 · Creazione guidata | Primo passo operativo | Modifica e ripresa della guida dal reparto |
+| 0.4 | TM-029 e TM-031 · Sedi | Locale | Periodi per reparto e riuso delle sedi. Chiusura globale futura |
+| 0.5 proposta | Qualifiche | Da discutere | Secondo passo della guida |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
-| 0.4 proposta | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
+| Successivi | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |
 
 La sequenza indica le dipendenze. Le date dei prossimi rilasci sono aperte.

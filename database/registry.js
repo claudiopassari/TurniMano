@@ -1,0 +1,158 @@
+// TM-035. Archivio della demo separato dalle note e dai backup 0.2.
+let db
+export let registry
+export let catalog
+
+export function key(text) {
+  return text.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+export function today() {
+  const date = new Date()
+  const offset = date.getTimezoneOffset() * 60000
+  return new Date(date.getTime() - offset).toISOString().slice(0, 10)
+}
+
+function initial() {
+  return {
+    revision: 0,
+    sites: [
+      { id: 1, entity: 'asstgp', name: 'Pini' },
+      { id: 2, entity: 'asstgp', name: 'CTO' }
+    ],
+    units: [],
+    requests: [],
+    // Riservato ad incarichi futuri, senza concessione di permessi.
+    entityRoles: []
+  }
+}
+
+export async function connect() {
+  const response = await fetch(new URL('./enti.json', import.meta.url))
+  if (!response.ok) throw new Error('catalog')
+  catalog = await response.json()
+  db = await new Promise((resolve, reject) => {
+    const req = indexedDB.open('TurniMano-reparti', 1)
+    req.onupgradeneeded = () => req.result.createObjectStore('local')
+    req.onerror = req.onblocked = () => reject(new Error('database'))
+    req.onsuccess = () => resolve(req.result)
+  })
+  db.onversionchange = () => db.close()
+  await transaction()
+}
+
+// Controllo revisione e modifica sono indivisibili, anche tra finestre.
+function transaction(change) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('local', change ? 'readwrite' : 'readonly')
+    const store = tx.objectStore('local')
+    const read = store.get('state')
+    let state, reason, result
+    tx.onabort = () => reject(reason || new Error('Salvataggio non riuscito.'))
+    tx.oncomplete = () => {
+      registry = state
+      resolve(result)
+    }
+    read.onsuccess = () => {
+      state = read.result || initial()
+      if (!change) return
+      try {
+        if (state.revision !== registry.revision) {
+          throw new Error('Archivio modificato altrove. Ricarica prima di riprovare.')
+        }
+        result = change(state)
+        state.revision++
+        store.put(state, 'state')
+      } catch (error) {
+        reason = error
+        tx.abort()
+      }
+    }
+  })
+}
+
+export function unit(id) {
+  return registry?.units.find(item => item.id === id)
+}
+
+export function entity(id) {
+  return catalog.find(item => item.id === id)
+}
+
+export function siteNames(record, date = today()) {
+  const active = record.periods.filter(p =>
+    p.start <= date && (!p.end || date <= p.end))
+  return active.map(p => registry.sites.find(s => s.id === p.site).name)
+    .join(' · ') || 'Nessuna sede attiva oggi'
+}
+
+function ensure(condition, message) {
+  if (!condition) throw new Error(message)
+}
+
+// La chiusura riguarda la relazione tra reparto e sede, non gli altri reparti.
+function periods(state, input, previous) {
+  const result = []
+  for (const { name, start, end } of input.periods) {
+    ensure(key(name) && start && (!end || end >= start),
+      'Controlla nome, apertura e ultimo giorno di attività.')
+    let site = state.sites.find(s =>
+      s.entity === input.entity && key(s.name) === key(name))
+    if (!site) {
+      site = { id: state.sites.length + 1, entity: input.entity, name }
+      state.sites.push(site)
+    }
+    const overlap = result.some(p => p.site === site.id
+      && (!end || p.start <= end) && (!p.end || start <= p.end))
+    ensure(!overlap, 'Periodi sovrapposti per la sede ' + name + '.')
+    result.push({ site: site.id, start, end })
+  }
+  ensure(result.length, 'Aggiungi almeno un presidio.')
+  for (const old of previous || []) {
+    ensure(result.some(p => p.site === old.site && p.start === old.start),
+      'Conserva lo storico indicando la fine del periodo.')
+  }
+  return result
+}
+
+export function saveUnit(input, id) {
+  return transaction(state => {
+    const current = state.units.find(u => u.id === id)
+    ensure(entity(input.entity) && (!id || current?.entity === input.entity),
+      'Seleziona un ente del catalogo.')
+    ensure(key(input.name) && ['Responsabile', 'Amministratore'].includes(input.role),
+      'Inserisci il nome del reparto e dichiara il tuo ruolo.')
+    const duplicate = state.units.some(u => u.entity === input.entity
+      && u.id !== id && key(u.name) === key(input.name))
+    ensure(!duplicate, 'Reparto già presente. Aprilo da I miei reparti.')
+    const item = current || {
+      id: state.units.length + 3, step: 1, owner: 'demo',
+      config: input.config
+    }
+    item.version = (item.version || 0) + 1
+    item.entity = input.entity
+    item.name = input.name
+    item.code = input.code
+    item.role = input.role
+    item.periods = periods(state, input, current?.periods)
+    if (!current) state.units.push(item)
+    return item.id
+  })
+}
+
+export function remember(id, step) {
+  return transaction(state => {
+    state.units.find(u => u.id === id).step = step
+  })
+}
+
+export function requestEntity(name) {
+  return transaction(state => {
+    ensure(key(name), 'Indica la denominazione.')
+    ensure(!catalog.some(e => key(e.name) === key(name)),
+      'Ente già presente. Usa la ricerca.')
+    ensure(!state.requests.some(e => key(e) === key(name)),
+      'Richiesta già salvata.')
+    state.requests.push(name)
+  })
+}

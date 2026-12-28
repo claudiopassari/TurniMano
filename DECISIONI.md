@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 34 · 28 dicembre 2026 · Versione 0.3
+Revisione 35 · 29 dicembre 2026 · Versione 0.4
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -764,3 +764,28 @@ Chi prepara la bozza per conto della Direzione non acquisisce la titolarità.
 proporre l'adesione secondo TM-007. Verificare che creare la Direzione non
 apra i dati dei reparti esistenti. Nel solo percorso su invito, rifiuto
 o scadenza non devono trasferire la titolarità.
+
+### TM-035 · Piano di sviluppo 0.4 · PROCEDI ricevuto
+
+**Obiettivo.** Creare subito il reparto con ente, presidi, nome, sigla
+facoltativa e ruolo dichiarato. Mostrare l'account nella barra. Riprendere
+la configurazione dal reparto, mantenendo separate le anteprime successive.
+
+**Archivio.** Usare un database locale separato per reparti e presidi,
+un catalogo IPA di prova e identificativi stabili. Tenere le richieste
+di enti mancanti fuori dal catalogo ufficiale. Nessuna autorizzazione
+reale, nessuna interfaccia di Direzione, nessun logo di reparto.
+
+**Rischi e recupero.** Validare date e nomi prima della conferma.
+Impedire che una modifica di sede in un reparto cambi gli altri.
+Se due schede scrivono insieme, rifiutare la revisione superata.
+Un errore di scrittura deve conservare il modulo e il salvataggio precedente.
+Verificare nomi lunghi, caratteri speciali, doppio invio, riapertura,
+duplicazione senza persone, isolamento e regressioni dei backup.
+
+**Esito locale.** Primo passaggio operativo su dati di prova. La bozza
+temporanea sopravvive alla ricarica nella stessa scheda. La conferma
+persiste i reparti in IndexedDB. I passaggi 2–7 conservano la posizione
+di lettura. Il modello ambulatoriale precompila attività, orario e minimo.
+Duplicazione limitata a queste impostazioni. Catalogo e limiti in README.
+Test Chromium superati. Nessun aggiornamento dello schema delle note.

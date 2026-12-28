@@ -41,10 +41,12 @@ def check(browser, width):
     visit('inviti')
     page.click('[data-add="2"]')
     page.wait_for_selector('.switch:has-text("Traumatologia")')
-    visit('crea/0')
-    for _ in range(6):
-        page.get_by_text('Avanti', exact=True).click()
-    page.click('[data-add="3"]')
+    visit("crea")
+    page.fill("#query", "Pini CTO")
+    page.fill('#periods input[list]', 'Pini')
+    page.fill("#name", "Unità di prova")
+    page.select_option("#role", "Responsabile")
+    page.click("#save")
     page.wait_for_selector('h2:text("Reparto in configurazione")')
     assert not errors, errors
     page.close()

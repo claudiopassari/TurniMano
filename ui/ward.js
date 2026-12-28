@@ -1,3 +1,5 @@
+import { unit } from '../database/registry.js'
+import { overview, guide } from './guide.js'
 import { sections, requests, shifts, people, activities } from '../database/demo.js'
 import { link, row, panel, format, dateAt, icon } from './common.js'
 
@@ -100,7 +102,7 @@ function preview(page, id, items) {
   }
   if (page === 'archivio') {
     return panel('Bozze e backup locali', `
-      <p>Collaudo 0.2 separato, con i reparti di prova A e B.</p>
+      <p>Solo note di prova A e B. I reparti locali sono esclusi.</p>
       <a class="primary" href="backup.html">Apri collaudo</a>`)
   }
   if (page === 'avvisi') {
@@ -122,7 +124,15 @@ export function ward(page, id, offset, filter) {
   const items = shifts(id)
   const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
   let content
-  if (page === 'oggi') content = dashboard(id, items)
+  const item = unit(id)
+  if (item && page === 'guida') {
+    const step = Number(offset)
+    return `<div class="portal"><main>${guide(item,
+      Number.isInteger(step) && step > 0 && step < 7 ? step : item.step
+    )}</main></div>`
+  }
+  if (item && ['oggi', 'impostazioni'].includes(page)) content = overview(item)
+  else if (page === 'oggi') content = dashboard(id, items)
   else if (page === 'calendario') {
     const day = Number(offset)
     const valid = Number.isInteger(day) && Math.abs(day) < 365000
