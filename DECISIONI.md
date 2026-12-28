@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 05 · 28 dicembre 2026 · Fase 0
+Revisione 06 · 28 dicembre 2026 · Fase 0
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -220,7 +220,8 @@ reparto lascia intatti gli account dei membri.
 **Prova proposta.** Ripristinare un reparto dal cestino e controllare che
 gli accessi agli altri reparti siano rimasti invariati.
 
-## Domande aperte
+**TM-013 e TM-014 · Specifiche approvate il 28 dicembre 2026.**
+Sviluppo in attesa di PROCEDI.
 
 ### TM-013 · Primo salvataggio locale
 
@@ -231,6 +232,9 @@ una bozza fittizia per reparto?
 permette aggiornamenti automatici e transazioni. I dati restano nel
 profilo del browser. Servirà anche un backup esterno contro la perdita
 del dispositivo o la cancellazione dei dati del sito.
+
+**Decisione di Claudio.** Modulo IndexedDB separato e versionato, salvataggio
+automatico per reparto e pagina di prova con dati fittizi.
 
 **Prova proposta.** Salvare due bozze di reparti diversi, riaprire
 la pagina e controllare che restino distinte. Simulare una scrittura
@@ -246,13 +250,14 @@ conferma per sostituire la bozza principale del reparto?
 in sola lettura. Un banner fisso permette di tornare al lavoro corrente
 o scegliere il backup come principale. Nessuna scrittura sul file aperto.
 
-**Consiglio.** Salvare automaticamente il lavoro in IndexedDB (TM-013).
-Conservare a rotazione, come ipotesi iniziale, 7 copie giornaliere,
+**Decisione di Claudio.** Salvare automaticamente il lavoro in IndexedDB (TM-013).
+Conservare a rotazione 7 copie giornaliere,
 4 settimanali e 12 mensili, quando il programma è attivo e ci sono modifiche.
 Prevedere anche esportazioni indipendenti dal browser. La cancellazione
 dei dati del sito può eliminare anche tutte le copie interne.
 
-Mostrare reparto, data della copia, ultima modifica, periodo, turni cambiati
+Il banner fisso offre Torna al principale, Confronta e Usa come principale.
+Mostrare il dettaglio delle differenze, reparto, data della copia, ultima modifica, periodo, turni cambiati
 e scoperture. In anteprima escludere salvataggio, sincronizzazione e invii.
 Prima conferma sulla scelta della copia, seconda sul riepilogo delle
 differenze. Verificare permessi, formato, reparto e revisione corrente.
