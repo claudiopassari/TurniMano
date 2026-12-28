@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 20 · 28 dicembre 2026 · Versione 0.2
+Revisione 21 · 28 dicembre 2026 · Versione 0.2
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -531,6 +531,26 @@ le bozze locali. Le viste simulate per ruolo non garantiscono permessi reali.
 **Strumenti.** Componenti web modulari nel repository, Playwright per
 percorsi e schermate, Cloud Desktop per verifiche manuali. Visualize per
 eventuali confronti in chat. Figma facoltativo per bozze condivise.
+
+### TM-026 · Skill per l'interfaccia · Proposta
+
+**Domanda.** Quali skill aiutano a progettare e verificare la 0.3?
+
+**Consiglio.** Usare [Interface Design](https://github.com/Dammyjay93/interface-design)
+per gerarchia, griglie, menu e componenti coerenti con TM-023.
+Affidare a [Impeccable](https://github.com/pbakaus/impeccable)
+la revisione di usabilità, testi, errori e adattamento agli schermi.
+Usare [Accessibility](https://github.com/addyosmani/web-quality-skills)
+per tastiera, contrasto e lettori di schermo. Mantenere Playwright
+per i percorsi ripetibili. La libreria è già usata nei test.
+
+**Alternative.** UI UX Pro Max per grafici e statistiche, Frontend Design
+per direzione estetica e Web Design Guidelines per revisione del codice.
+Evitare indicazioni grafiche discordanti. Nessuna installazione effettuata.
+
+**Prova proposta.** Trovare il prossimo turno pubblicato e riconoscere
+sede e orario a 360 px, con zoom e da tastiera. Verificare che un cambio
+reparto non lasci visibili dati precedenti. Confermare su dispositivi reali.
 
 ## Modello per ogni nuova scheda
 
