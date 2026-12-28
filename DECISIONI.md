@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 17 · 28 dicembre 2026 · Versione 0.1
+Revisione 18 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -444,17 +444,23 @@ dato mancante da scadenza accertata. Verificare alla data del turno,
 senza registrare motivi sanitari. Applicare blocchi solo se convalidati.
 Provare una scadenza a metà mese e un rinnovo senza alterare lo storico.
 
-### TM-022 · Approvazioni e avvisi
+### TM-022 · Approvazioni e avvisi · Approvata
 
 **Domanda.** Quali regole di approvazione e promemoria delegare al reparto?
 
 **Evidenza.** Sono visibili esito con riserva, automatismi per desiderata
 e scambi, email per categoria e riepilogo mattutino. Invio non testato.
 
-**Consiglio.** Iniziare con controllo umano degli scambi e motivazione
-degli avvisi. Mantenere separata l'autorizzazione istituzionale dei PS.
-Un accordo fra colleghi non deve cambiare il PS ufficiale. Verificare
-che un rifiuto lasci intatta l'assegnazione e la sua fonte.
+**Decisione.** Per ferie, desiderata e scambi di turno l'amministratore
+del reparto sceglie quali richieste approvare automaticamente e quali
+sottoporre a convalida. Per modificare i turni di pronto soccorso serve
+sempre l'autorizzazione istituzionale. Notifiche interne ed email sono
+configurabili per categoria, con un unico riepilogo giornaliero facoltativo.
+
+**Prove proposte.** Verificare che un accordo tra colleghi o una regola
+automatica non modifichi il turno ufficiale di PS senza autorizzazione.
+Un rifiuto deve conservare assegnazione e fonte. Controllare che il
+riepilogo includa una sola volta ogni avviso delle categorie selezionate.
 
 ## Direzione grafica e scelta del prodotto
 
