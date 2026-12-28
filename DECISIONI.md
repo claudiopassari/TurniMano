@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 30 · 28 dicembre 2026 · Versione 0.3
+Revisione 31 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -737,3 +737,22 @@ ambito, validità e revoca. Distinguere consultazione e pianificazione.
 Il solo collegamento non concede accessi. Al cambio di direttore revocare
 l'incarico precedente e conservarne lo storico. Verificare che restino
 invariati gli eventuali ruoli di reparto e gli accessi ad altri enti.
+
+### TM-034 · Responsabili, delegati e creazione del reparto
+
+**Confermato.** La Direzione dell'ente e il reparto hanno ciascuno
+un responsabile e possono avere più amministratori con funzioni delegate.
+Gli incarichi di Direzione restano una predisposizione futura (TM-033).
+
+**Domanda aperta.** Chi può creare un reparto e chi ne diventa titolare?
+TM-006 attribuisce la titolarità iniziale al creatore. La seguente
+alternativa richiede conferma prima di modificare quella regola.
+
+**Consiglio.** Il referente verificato può creare il proprio reparto.
+In futuro la Direzione o un suo amministratore con delega esplicita potrà
+predisporlo per il referente. Attivarlo dopo accettazione del titolare.
+La qualifica medica e le deleghe su altri reparti non bastano.
+Senza Direzione attiva, consentire la richiesta al Super Admin.
+
+**Prove.** Rifiuto, invito scaduto o delega revocata lasciano la bozza
+inattiva. Impedire duplicati e verificare un solo titolare all'attivazione.
