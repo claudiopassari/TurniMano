@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 03 · 28 dicembre 2026 · Fase 0
+Revisione 04 · 28 dicembre 2026 · Fase 0
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -123,7 +123,7 @@ Prevedere revoca e rinnovo degli inviti. Per i canali vedere TM-011.
 perde l'accesso.
 
 **Decisione di Claudio.** Sono ammessi più Super Admin. Almeno uno deve
-rimanere attivo. I poteri distruttivi sono da precisare in TM-012.
+rimanere attivo. Per le cancellazioni vedere TM-012.
 
 **Verifica e recupero.** Provare due revoche simultanee. Bloccare quella
 che lascerebbe la piattaforma senza amministrazione.
@@ -196,8 +196,6 @@ evitare un servizio di posta aggiuntivo al primo rilascio.
 **Prova proposta.** Controllare che un link inoltrato a un altro account,
 scaduto o revocato non conceda accesso e che il rinnovo non crei duplicati.
 
-## Domande aperte
-
 ### TM-012 · Poteri globali
 
 **Domanda.** Quali modifiche e cancellazioni può effettuare un Super Admin
@@ -207,11 +205,37 @@ su account e reparti?
 immediata. Mostrare le conseguenze sugli altri reparti e registrare l'azione.
 Definire chi autorizza la rimozione definitiva e i tempi di conservazione.
 
-**Proposta da approvare.** Il Super Admin può modificare, sospendere e
+**Decisione di Claudio · 28 dicembre 2026.** Il Super Admin può modificare, sospendere e
 ripristinare account e reparti. Prima della cancellazione definitiva,
 prevedere 30 giorni di recupero e una seconda conferma esplicita.
 Trasferire prima la proprietà dei reparti coinvolti e tutelare l'ultimo
 Super Admin attivo. La rimozione da un reparto conserva gli altri accessi.
+
+Il Super Admin può riattivare account e reparti, trasferire la proprietà,
+nominare altri Super Admin e consultare il registro. Ogni operazione
+amministrativa viene registrata. Le password non sono consultabili.
+I dati operativi richiedono autorizzazioni specifiche. Eliminare un
+reparto lascia intatti gli account dei membri.
+
+**Prova proposta.** Ripristinare un reparto dal cestino e controllare che
+gli accessi agli altri reparti siano rimasti invariati.
+
+## Domande aperte
+
+### TM-013 · Primo salvataggio locale
+
+**Domanda.** Iniziamo con un modulo IndexedDB separato che salvi e rilegga
+una bozza fittizia per reparto?
+
+**Consiglio.** Rispetto a un unico file da salvare a mano, IndexedDB
+permette aggiornamenti automatici e transazioni. I dati restano nel
+profilo del browser. Servirà anche un backup esterno contro la perdita
+del dispositivo o la cancellazione dei dati del sito.
+
+**Prova proposta.** Salvare due bozze di reparti diversi, riaprire
+la pagina e controllare che restino distinte. Simulare una scrittura
+fallita. Conservare la versione precedente e mostrare un avviso con
+possibilità di riprovare senza perdere le modifiche in memoria.
 
 ## Modello per ogni nuova scheda
 
