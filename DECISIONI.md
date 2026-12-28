@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 32 · 28 dicembre 2026 · Versione 0.3
+Revisione 33 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -95,7 +95,7 @@ e ricaricare i permessi. Se la verifica fallisce, tornare alla homepage.
 **Consiglio.** Un proprietario unico trasferibile evita ambiguità.
 Le deleghe consentono di distribuire le responsabilità operative.
 
-**Decisione aggiornata da TM-034.** Il referente verificato è l'unico
+**Decisione aggiornata da TM-034.** Il referente è l'unico
 titolare del reparto attivo. Può delegare permessi da una pagina dedicata.
 La proprietà può passare a un altro responsabile.
 
@@ -746,16 +746,20 @@ Gli incarichi di Direzione restano una predisposizione futura (TM-033).
 
 **Domanda.** Chi può creare un reparto e chi ne diventa titolare?
 
-**Decisione approvata.** Un utente registrato può richiedere la creazione
-come referente. Dopo la verifica dell'incarico diventa titolare e può
-nominare amministratori delegati. Può essere il medico incaricato dei
-turni anche se la direzione clinica è affidata ad altri.
+**Decisione aggiornata.** Con email verificata, chi si dichiara responsabile
+o amministratore di reparto può creare subito il reparto. Per la futura
+Direzione dell'ente vale la stessa regola per chi si dichiara direttore
+o amministratore della Direzione. Nessuna verifica manuale dell'incarico,
+attivazione provvisoria o attesa del Super Admin. Resta separata la
+verifica anagrafica di un nuovo ente (TM-032).
+
+**Creazione per conto altrui.** Questo percorso resta facoltativo.
 In futuro la Direzione o un suo amministratore con delega esplicita potrà
 predisporlo per il referente. Attivarlo dopo accettazione del titolare.
 La qualifica medica e le deleghe su altri reparti non bastano.
 Chi prepara la bozza per conto della Direzione non acquisisce la titolarità.
-**Proposta da confermare.** Senza Direzione attiva, affidare al Super Admin
-la verifica dell'incarico.
 
-**Prove.** Rifiuto, invito scaduto o delega revocata lasciano la bozza
-inattiva. Impedire duplicati e verificare un solo titolare all'attivazione.
+**Prove.** L'autodichiarazione vale solo per un nuovo spazio. Se esiste già,
+proporre l'adesione secondo TM-007. Verificare che creare la Direzione non
+apra i dati dei reparti esistenti. Nel solo percorso su invito, rifiuto
+o scadenza non devono trasferire la titolarità.
