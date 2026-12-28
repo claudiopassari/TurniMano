@@ -15,3 +15,13 @@ Prove superate in Chromium Linux a 390 e 1280 pixel di larghezza.
 
 Da verificare su dispositivi reali Android, iOS, Windows e macOS.
 La simulazione interrompe una transazione. Non esaurisce lo spazio reale.
+
+## TM-014 · Versione 0.2
+
+Con lo stesso server eseguire `python tests/backups.py http://127.0.0.1:8781/`.
+Il test usa una pagina di testo dello stesso server per preparare IndexedDB v1.
+Controlla migrazione e rotazione su 15 mesi sintetici. A 360 e 1280 pixel
+prova copia manuale, download, riapertura, confronto, uscita e annullamento,
+errore simulato, ripristino, ritorno, reparto errato, alterazione del file
+e conflitto fra schede. Eseguire esclusivamente con profili di prova.
+Prove TM-014 superate con Chromium su Linux. Verifiche sugli altri browser aperte.

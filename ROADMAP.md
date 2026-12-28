@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 0 | Analisi e decisioni TM-001–012 | Documentate | [Sintesi iniziale](STATO.md) |
 | 0.1 | TM-013 · Archivio locale | Implementato e provato in Chromium | Due reparti, riapertura, errore e conflitto |
-| 0.1 | Verifica multipiattaforma | Aperta | Firefox, Safari, Chrome ed Edge su dispositivi compatibili |
+| 0.2 | Verifica multipiattaforma | Aperta | Firefox, Safari, Chrome ed Edge su dispositivi compatibili |
 | Analisi | TM-015 · Multisede | Approvata | Anagrafica unica e pianificazione tra sedi |
 | Analisi | TM-016 · Organico | Approvata | Verificare le tre scelte del creatore e il cambio successivo |
 | Analisi | TM-017 · Attivazione | Approvata | Verificare accesso, ripresa e restrizioni per reparto |
@@ -19,8 +19,8 @@
 | Successivi | TM-019 · Approfondimenti | Da discutere | Equità, archivio stampe e sostituzioni |
 | Interfaccia | TM-023 · Palette clinica | Approvata | Verificare contrasto e leggibilità |
 | Strategia | TM-024 · Nucleo indipendente | Approvata | Rivalutare TurniCare e manutenzione prima del generatore |
-| 0.2 | TM-014 · Copie interne ed esterne | Specifiche approvate, attesa PROCEDI | Rotazione 7/4/12 e controllo del file |
-| 0.2 | TM-014 · Anteprima e ripristino | Dopo le copie | Confronto, annullamento, doppia conferma e ritorno |
+| 0.2 | TM-014 · Copie interne ed esterne | Implementate nella demo | Rotazione 7/4/12 e controllo del file |
+| 0.2 | TM-014 · Anteprima e ripristino | Implementati nella demo | Confronto, annullamento, doppia conferma e ritorno |
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | Successivi | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |

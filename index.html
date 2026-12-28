@@ -7,14 +7,14 @@
 <header>
   <div class="bar">
     <strong><span>✚</span> TurniMano</strong>
-    <small>Collaudo · v0.1</small>
+    <small>Collaudo · v0.2</small>
   </div>
 </header>
 <main>
   <p class="label">CHIRURGIA DELLA MANO</p>
   <h1>Bozze di reparto</h1>
   <p>Usa solo dati fittizi. Le bozze restano in questo browser.</p>
-  <div class="grid">
+  <div id="work" class="grid">
     <section>
       <nav aria-label="Reparto di prova">
         <button data-id="a" aria-pressed="true">Reparto A</button>
@@ -31,12 +31,19 @@
       </div>
     </section>
     <aside>
-      <h2>Prova il salvataggio</h2>
-      <ol>
-        <li>Scrivi una nota nel reparto A.</li>
-        <li>Attendi la conferma e passa al reparto B. Scrivi una nota diversa.</li>
-        <li>Ricarica la pagina e verifica entrambe le bozze.</li>
-      </ol>
+      <h2>Backup di reparto</h2>
+      <p>Ultima modifica di ogni periodo attivo. Fino a 7 giorni,
+        4 settimane e 12 mesi.</p>
+      <fieldset id="tools" disabled>
+        <button id="list">Sfoglia le copie</button>
+        <button id="pin">Salva copia manuale</button>
+        <button id="export">Scarica file</button>
+        <button id="import">Apri file</button>
+        <input hidden type="file" id="file" accept=".json,application/json">
+      </fieldset>
+      <p id="feedback" role="status"></p>
+      <p>Una copia manuale per reparto. Il file scaricato è indipendente
+        dal browser e non cifrato.</p>
       <details>
         <summary>Prova il recupero</summary>
         <p>La prossima modifica resterà in memoria. Premi Riprova
@@ -45,8 +52,27 @@
       </details>
     </aside>
   </div>
+  <section id="archive" hidden>
+    <div class="toolbar">
+      <button id="back">Torna al principale</button>
+      <button id="compare">Confronta</button>
+      <button id="use">Usa come principale</button>
+    </div>
+    <p class="label" id="mode" tabindex="-1"></p>
+    <p id="notice" role="alert"></p>
+    <div id="copies"></div>
+    <div id="preview" hidden>
+      <h2 id="description"></h2>
+      <p id="dates"></p>
+      <pre id="content"></pre>
+      <div id="comparison" hidden>
+        <h2 id="changes"></h2>
+        <pre id="diff"></pre>
+      </div>
+    </div>
+  </section>
   <footer>
-    <p>Archivio locale · Cancellando i dati del sito perderai le bozze.</p>
+    <p>Archivio locale · Cancellando i dati del sito perderai bozze e copie interne.</p>
     <a href="https://github.com/claudiopassari/TurniMano/blob/main/ROADMAP.md">
       Stato del progetto</a> ·
     <a href="https://github.com/claudiopassari/TurniMano/blob/main/DECISIONI.md">

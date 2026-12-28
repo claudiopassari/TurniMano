@@ -1,3 +1,4 @@
+import { backups } from './backups.js'
 import { openArchive, access } from '../database/drafts.js'
 
 const get = id => document.getElementById(id)
@@ -22,6 +23,7 @@ function show(message, error = false) {
     button.disabled = busy || pending || !current
   }
   simulate.disabled = busy || pending || !current
+  get('tools').disabled = simulate.disabled
   simulate.textContent = simulateNext
     ? 'Annulla simulazione'
     : 'Simula errore di scrittura'
@@ -39,6 +41,7 @@ let selected = buttons[0]
 
 async function load(button) {
   selected = button
+  get('feedback').textContent = ''
   current = null
   editor.disabled = true
   editor.value = ''
@@ -131,5 +134,30 @@ window.addEventListener('beforeunload', event => {
   if (!pending) return
   event.preventDefault()
   event.returnValue = true
+})
+
+// L'anteprima non tocca l'editor. Solo il commit sostituisce la nota.
+backups({
+  lock() {
+    busy = true
+    editor.disabled = true
+    get('tools').disabled = true
+    return { ...current, db }
+  },
+  unlock() {
+    busy = false
+    editor.disabled = false
+    ready()
+  },
+  async commit(change) {
+    const simulate = change.restore && simulateNext
+    if (simulate) simulateNext = false
+    const result = await access(db, current.id, {
+      ...change, rev: current.rev, simulate
+    })
+    if (result.conflict) throw new Error('conflict')
+    current = result
+    editor.value = current.text
+  }
 })
 load(selected)

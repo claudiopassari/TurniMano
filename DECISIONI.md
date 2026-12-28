@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 18 · 28 dicembre 2026 · Versione 0.1
+Revisione 19 · 28 dicembre 2026 · Versione 0.2
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -498,3 +498,17 @@ chi assicura assistenza e manutenzione dopo la consegna.
 - Risposta di Claudio, decisione, motivazione e data
 - Prova di accettazione e riferimenti a roadmap, test e revisione
 - Eventuale decisione sostituita e autorizzazione al codice
+
+### TM-014 · Piano tecnico 0.2 prima dello sviluppo
+
+**Obiettivo.** Recuperare la nota di un solo reparto senza perdere la
+principale. PROCEDI ricevuto per copie, confronto e ripristino.
+**Scelte tecniche.** Conservare l'ultima revisione di ogni periodo locale
+con modifiche, settimana dal lunedì. Offrire un punto manuale sostituibile
+e l'ultimo stato prima del ripristino separati dalla rotazione.
+**Rischi e rimedi.** Aggiornare lo schema senza cancellare le bozze.
+Se manca spazio annullare tutta la transazione. Verificare reparto,
+formato e integrità del file prima della lettura. Il controllo di integrità
+non autentica l'autore. Bloccare la scrittura se la revisione è cambiata.
+Confrontare le note per riga, rinviando permessi reali, turni e scoperture
+ai relativi moduli. Provare anche il ritorno dopo il ripristino.

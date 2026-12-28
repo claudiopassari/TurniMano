@@ -85,3 +85,37 @@ footer, #version { font-size: 14px; color: #486274 }
 @media (max-width: 740px) {
   .grid { grid-template-columns: 100%; margin: 20px 0 }
 }
+
+fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+fieldset button, #copies button {
+  width: 100%;
+  margin-bottom: 8px;
+}
+#copies button, #compare, fieldset button:not(:first-child) {
+  background: #fff;
+  color: #23464e;
+  border: 1px solid #91c6bb;
+}
+#copies button { text-align: left }
+#archive { margin: 24px auto }
+.toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 10px 0;
+  border-bottom: 1px solid #afe8d2;
+  margin-bottom: 18px;
+}
+.toolbar button { flex: 1; padding: 10px 6px }
+#use { color: #23464e; background: #afe8d2 }
+#notice, #feedback { color: #833619 }
+#diff { background: #f5f8f7 }
+#mode { scroll-margin-top: 160px }
