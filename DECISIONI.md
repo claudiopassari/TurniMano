@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 15 · 28 dicembre 2026 · Versione 0.1
+Revisione 16 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -414,6 +414,20 @@ chiude l'ambulatorio e che le ore di ferie non coprano un turno.
 ### TM-021 · Abilitazioni e scadenze
 
 **Domanda.** Quali requisiti individuali producono avvisi o blocchi?
+
+**Approfondimento aperto.** Quali dati mostrare, quali attività richiedono
+autonomia o affiancamento e quali attestati condizionano i turni?
+Nel modulo nuovo operatore di TurniCare compaiono cognome, nome, qualifica,
+ore settimanali, email e turno preferito. La scheda demo aggiunge matricola,
+ferie, incarichi, turni per sede, ciclo breve e massimo mensile di notti.
+Indica BLS-D (2 anni), antincendio (5) e movimentazione carichi (3).
+Sono valori della demo da verificare con l'ente. Le qualifiche disponibili
+in creazione e modifica differiscono.
+
+**Proposta.** Due campi per nome e cognome anche composti, titolo facoltativo
+e sigla univoca in griglia. Distinguere competenza, autonomia per attività
+e sede, esonero con decorrenza e fine eventuale, certificazione richiesta.
+Controllare che una persona in affiancamento non copra da sola un turno.
 
 **Evidenza.** Operatori mostra part-time, incarichi, turni abilitati
 e certificazioni. La dashboard mostra avvisi di scadenza. La guida
