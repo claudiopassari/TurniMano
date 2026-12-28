@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 23 · 28 dicembre 2026 · Versione 0.3
+Revisione 24 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -562,6 +562,23 @@ non confermato. Lo sviluppo della 0.3 richiede un PROCEDI separato.
 **Prova proposta.** Trovare il prossimo turno pubblicato e riconoscere
 sede e orario a 360 px, con zoom e da tastiera. Verificare che un cambio
 reparto non lasci visibili dati precedenti. Confermare su dispositivi reali.
+
+### TM-027 · Account nella barra superiore · Richiesta confermata
+
+**Domanda.** Come riconoscere chi è collegato e dove sta operando?
+Claudio approva il layout 0.3 e chiede il nome accanto al reparto.
+TurniCare mostra cognome e ruolo. In TurniMano 0.3 si legge Profilo.
+
+**Proposta.** Usare nome e cognome come collegamento al profilo.
+Tenere il ruolo accanto al reparto. Su telefono permettere due righe.
+Provare nomi composti, zoom e passaggio tra reparti con ruoli diversi.
+L'identità resta stabile, sede e ruolo cambiano. Attesa PROCEDI.
+
+**Confronto.** TurniCare offre al coordinatore dettagli su ore, ferie,
+turni abilitati ed equità. In TurniMano sono ancora anteprime.
+Mantenere l'agenda personale e valutare una vista mensile per chi pianifica
+con sedi distinte, coperture per qualifica e turni PS ufficiali protetti.
+Verificare su un mese fittizio prima di scegliere il generatore (TM-024).
 
 ## Modello per ogni nuova scheda
 
