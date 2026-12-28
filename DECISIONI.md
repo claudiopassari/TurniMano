@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 28 · 28 dicembre 2026 · Versione 0.3
+Revisione 29 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -642,7 +642,7 @@ più reparti. Aggiungere una sede all'ente lascia invariati gli altri reparti.
 Questa relazione precisa la gerarchia indicata in TM-015.
 
 **Domanda.** Come evitare duplicati anche con richieste simultanee?
-**Proposta.** Usare regione e provincia come filtri. Selezionare da un
+**Verifica centralizzata approvata (TM-032).** Usare regione e provincia come filtri. Selezionare da un
 registro centrale con identificativo ufficiale verificato e vincolo di
 unicità applicato dal server in una sola transazione. Varianti del nome
 rimandano alla stessa scheda. Se l'ente manca o l'identità è incerta,
@@ -705,3 +705,23 @@ Le altre schede anticipano i moduli futuri. Le date sono relative al
 giorno corrente. Dati del prototipo in memoria. Archivio collega alla
 pagina separata backup.html sullo stesso dominio. Nessun collegamento
 a Firebase, nessuna gestione reale di utenti o autorizzazioni.
+
+### TM-032 · Caricamento iniziale e verifica centralizzata · Approvata
+
+**Decisione.** Priorità al popolamento massivo prima della consegna.
+Il database centrale garantisce l'unicità. Il Super Admin verifica ogni
+nuovo ente tramite identificativo ufficiale. Le richieste successive
+assenti in archivio seguono il percorso nuovo ente. La gestione passa
+al responsabile subentrante, senza dipendenze dall'account di Claudio.
+
+**Ricerca iniziale.** [IPA, Enti](https://indicepa.gov.it/ipa-dati/dataset/enti)
+del 28 dicembre 2026, categorie L7 e L8. Estratti 133 e 101 record.
+234 codici IPA e 234 codici fiscali distinti. Presente asstgp.
+18 in liquidazione separati. I 216 residui richiedono verifica di attività.
+Estrazione preliminare locale. Nessun caricamento in produzione.
+
+**Controlli proposti.** Integrare fonti ministeriali e regionali per enti
+mancanti e privati. Distinguere enti da presidi, rinomine e fusioni.
+Ripetere il caricamento senza duplicati, conservare storico e produrre
+un rapporto delle eccezioni. Verificare che il subentrante possa
+aggiornare il registro e convalidare richieste senza l'account originario.
