@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 14 · 28 dicembre 2026 · Versione 0.1
+Revisione 15 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -397,16 +397,19 @@ Nessuna riconfigurazione, creazione, prova di invio o importazione.
   infermieri o OSS. L'import storico citato nel dossier resta da verificare.
   Non è dimostrata la compatibilità con i file PS dei due presidi.
 
-### TM-020 · Calendario locale e giustificativi
+### TM-020 · Calendario locale e giustificativi · Approvata
 
 **Domanda.** Prevedere festività ricorrenti ed eccezioni per singola sede?
 
 **Evidenza.** Festività locale annuale e logo per PDF a livello di reparto.
 
-**Consiglio.** Ereditare il calendario comune e consentire eccezioni per
-sede e attività. Separare ore riconosciute e copertura effettiva. Provare
-una chiusura ambulatoriale con PS attivo e verificare che una giornata
-di ferie non copra un turno. Rinviare la personalizzazione grafica.
+**Decisione.** Partire da un calendario nazionale precompilato, aggiungere
+festività locali ricorrenti e personalizzare le chiusure per sede e attività.
+Conteggiare separatamente le ore riconosciute per ferie, malattia e permessi
+e le ore di presenza effettiva.
+
+**Prove proposte.** Verificare che il pronto soccorso resti attivo quando
+chiude l'ambulatorio e che le ore di ferie non coprano un turno.
 
 ### TM-021 · Abilitazioni e scadenze
 
