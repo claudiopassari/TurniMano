@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 21 · 28 dicembre 2026 · Versione 0.2
+Revisione 22 · 28 dicembre 2026 · Versione 0.2
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -532,7 +532,7 @@ le bozze locali. Le viste simulate per ruolo non garantiscono permessi reali.
 percorsi e schermate, Cloud Desktop per verifiche manuali. Visualize per
 eventuali confronti in chat. Figma facoltativo per bozze condivise.
 
-### TM-026 · Skill per l'interfaccia · Proposta
+### TM-026 · Skill per l'interfaccia · Installazione autorizzata
 
 **Domanda.** Quali skill aiutano a progettare e verificare la 0.3?
 
@@ -544,9 +544,20 @@ Usare [Accessibility](https://github.com/addyosmani/web-quality-skills)
 per tastiera, contrasto e lettori di schermo. Mantenere Playwright
 per i percorsi ripetibili. La libreria è già usata nei test.
 
-**Alternative.** UI UX Pro Max per grafici e statistiche, Frontend Design
-per direzione estetica e Web Design Guidelines per revisione del codice.
-Evitare indicazioni grafiche discordanti. Nessuna installazione effettuata.
+**Decisione.** Installate localmente in .agents/skills di TurniMano.
+Le copie sono escluse da Git e vanno reinstallate su un nuovo clone.
+Frontend Design e Web Design Guidelines restano alternative.
+
+| Origine GitHub | Revisione | Verifica |
+|---|---|---|
+| Dammyjay93/interface-design | 2f9be3206855 | Metadati |
+| nextlevelbuilder/ui-ux-pro-max-skill | 336a501bafa5 | Ricerca dashboard |
+| pbakaus/impeccable | 5b8a57f563a2 | SHA-256 e avvio motore 0.1.57 |
+| addyosmani/web-quality-skills | afa8da942115 | Metadati accessibility |
+| openai/skills | 49f948faa925 | Avvio Playwright CLI 0.1.27 |
+
+File leggibili direttamente. Rilevamento automatico nella sessione
+non confermato. Lo sviluppo della 0.3 richiede un PROCEDI separato.
 
 **Prova proposta.** Trovare il prossimo turno pubblicato e riconoscere
 sede e orario a 360 px, con zoom e da tastiera. Verificare che un cambio
