@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 07 · 28 dicembre 2026 · Versione 0.1
+Revisione 08 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -269,6 +269,90 @@ in modo atomico. Lasciare invariati calendario pubblicato, account e ruoli.
 conferma, provare un file corrotto, spazio insufficiente e una modifica
 concorrente. In ogni caso mantenere il lavoro corrente. Dopo un ripristino
 riuscito verificare il ritorno alla versione precedente.
+
+## Domande aperte · Creazione e configurazione del reparto
+
+Confronto del 28 dicembre 2026. Fonti pubbliche consultate direttamente
+[Modulo di creazione](https://turnicare.it/crea-reparto) e
+[presentazione](https://turnicare.it/). Nessun modulo inviato.
+Le osservazioni interne provengono dal dossier v1.0, sezioni 17.2–17.5.
+Nessuna nuova verifica autenticata. Le proposte seguenti restano aperte.
+
+### TM-015 · Unità organizzativa e sedi
+
+**Domanda.** Pini e CTO saranno due sedi dello stesso reparto, con una
+sola anagrafica del personale e pianificatori abilitabili per sede?
+
+**Evidenza.** Il modulo pubblico distingue reparto, struttura e tipo di
+struttura. Non è visibile un campo multisede in questa fase. Nel test
+precedente i presidi erano simulati con codici turno distinti.
+
+**Consiglio.** Mantenere la homepage multireparto TM-005. Raccogliere
+nome reparto, struttura, tipo facoltativo e prima sede. Consentire altre
+sedi subito o dopo. Usare identificativi stabili e separare sede, attività
+e fascia oraria. Due reparti autonomi complicherebbero i controlli comuni.
+
+**Prova.** Un medico abilitato su entrambe le sedi compare una sola volta.
+Segnalare sovrapposizioni e tempi di trasferimento insufficienti secondo
+regole validate, senza rivelare dati riservati all'altro pianificatore.
+Rinominare o disattivare una sede deve preservare lo storico.
+
+### TM-016 · Profilo, deleghe e organico
+
+**Domanda.** Chi crea il reparto entra anche tra i medici assegnabili?
+
+**Evidenza.** TurniCare chiede nome, cognome e ruolo di coordinatore o
+facente funzione. Indica che si possono aggiungere altri coordinatori.
+Nel test precedente il coordinatore compariva anche nella griglia.
+
+**Consiglio.** Separare incarico, permessi TM-006 e qualifica professionale.
+Rendere esplicito il collegamento a una scheda del personale già esistente
+o nuova. Per il facente funzione proporre una delega con scadenza.
+Verificare che revocarla conservi turni e storico e che un amministratore
+senza scheda operativa non entri nel conteggio delle coperture.
+
+### TM-017 · Attivazione e identità
+
+**Domanda.** Come gestire verifica interrotta e documenti di accesso?
+
+**Evidenza.** Il modulo mostra due conferme separate per termini e privacy,
+Google o email con conferma password, verifica, reinvio e prosecuzione.
+Presenta un avviso sui domini istituzionali. Portata effettiva non testata.
+
+**Consiglio.** Conservare il flusso account verificato prima del reparto
+(TM-004). Prevedere ripresa e reinvio senza duplicare account o reparto.
+Concordare con l'ente identità consentite e documenti applicabili, con
+versione e data delle prese visione. Provare link scaduto e doppio invio.
+
+### TM-018 · Configurazione guidata e controlli
+
+**Domanda.** Creare subito il reparto e completare la configurazione
+in più sessioni prima di abilitare la generazione?
+
+**Evidenza.** Il modulo rimanda al gestionale per turni e inviti. Il dossier
+documenta qualifiche personalizzate, fasce, giorni, minimi e massimi per
+qualifica, limiti di assenza e pesi. Riporta incoerenze nel test sintetico
+tra ore individuali e generali, qualifiche e classificazione delle notti.
+
+**Consiglio.** Checklist riprendibile con sedi, qualifiche, personale,
+attività, fabbisogni e verifica finale. Mostrare valori ereditati e deroghe.
+Distinguere limite mensile e consecutivo. Verificare che una notte a cavallo
+di due date conservi durata e classificazione dopo la riapertura. Un minimo
+senza candidati deve indicare sede, fascia, causa e collegamento alla
+correzione. Conservare il lavoro già completato.
+
+### TM-019 · Funzioni successive da valutare
+
+**Domanda.** Quali strumenti servono al primo avvio operativo?
+
+**Evidenza.** Nel dossier sono visibili import storico Excel con associazione
+nomi, annullamento della generazione, report di equità e archivio stampe.
+Il sito presenta anche suggerimenti per sostituzioni. Efficacia non verificata.
+
+**Consiglio.** Dare precedenza al riporto dei turni di fine mese per i riposi
+e alla protezione dei turni fissi quando si annulla una generazione.
+Rivedere a mano gli omonimi prima dell'import. Rimandare report avanzati,
+archivio stampe e suggerimenti a confronti dedicati.
 
 ## Modello per ogni nuova scheda
 
