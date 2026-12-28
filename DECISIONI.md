@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 02 · 28 dicembre 2026 · Fase 0
+Revisione 03 · 28 dicembre 2026 · Fase 0
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -113,7 +113,7 @@ senza dare accesso automatico a chi conosce il codice.
 codice con approvazione amministrativa.
 
 **Verifica e recupero.** Una richiesta pendente non dà accesso ai dati.
-Prevedere revoca e rinnovo degli inviti. Il canale di invio resta aperto.
+Prevedere revoca e rinnovo degli inviti. Per i canali vedere TM-011.
 
 ### TM-008 · Super Admin
 
@@ -173,8 +173,6 @@ una modifica, riaprire il gestionale e ripristinare il backup in un altro
 profilo già predisposto. Verificare che la bozza sia identica e che il
 calendario pubblicato sia rimasto invariato.
 
-## Domande aperte
-
 ### TM-011 · Inviti e posta
 
 **Domanda.** Serve un invio automatico degli inviti già al primo rilascio?
@@ -182,6 +180,23 @@ calendario pubblicato sia rimasto invariato.
 **Consiglio.** Partire con inviti visibili nella homepage e link condivisibili.
 La verifica email dell'account è un flusso separato. Se il link arriva
 alla persona sbagliata, vincolarlo all'email verificata e poterlo revocare.
+
+**Decisione di Claudio · 28 dicembre 2026.** Adottare tutte e tre le modalità.
+
+1. Invito nominativo associato all'email verificata, visibile nella homepage.
+2. Link da condividere manualmente, legato allo stesso destinatario.
+3. Codice reparto rigenerabile per chiedere l'adesione. L'amministratore
+   esamina le richieste pendenti e approva l'ingresso.
+
+Gli inviti scadono dopo sette giorni e si possono revocare e rinnovare.
+L'amministratore può predisporre i permessi prima dell'accettazione.
+Evitare inviti duplicati. Rinviare l'invio automatico per email per
+evitare un servizio di posta aggiuntivo al primo rilascio.
+
+**Prova proposta.** Controllare che un link inoltrato a un altro account,
+scaduto o revocato non conceda accesso e che il rinnovo non crei duplicati.
+
+## Domande aperte
 
 ### TM-012 · Poteri globali
 
@@ -191,6 +206,12 @@ su account e reparti?
 **Consiglio.** Privilegiare sospensione e ripristino rispetto alla cancellazione
 immediata. Mostrare le conseguenze sugli altri reparti e registrare l'azione.
 Definire chi autorizza la rimozione definitiva e i tempi di conservazione.
+
+**Proposta da approvare.** Il Super Admin può modificare, sospendere e
+ripristinare account e reparti. Prima della cancellazione definitiva,
+prevedere 30 giorni di recupero e una seconda conferma esplicita.
+Trasferire prima la proprietà dei reparti coinvolti e tutelare l'ultimo
+Super Admin attivo. La rimozione da un reparto conserva gli altri accessi.
 
 ## Modello per ogni nuova scheda
 
