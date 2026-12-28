@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 09 · 28 dicembre 2026 · Versione 0.1
+Revisione 10 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -270,7 +270,7 @@ conferma, provare un file corrotto, spazio insufficiente e una modifica
 concorrente. In ogni caso mantenere il lavoro corrente. Dopo un ripristino
 riuscito verificare il ritorno alla versione precedente.
 
-## Domande aperte · Creazione e configurazione del reparto
+## Creazione e configurazione del reparto
 
 Confronto del 28 dicembre 2026. Fonti pubbliche consultate direttamente
 [Modulo di creazione](https://turnicare.it/crea-reparto) e
@@ -278,7 +278,12 @@ Confronto del 28 dicembre 2026. Fonti pubbliche consultate direttamente
 Le osservazioni interne provengono dal dossier v1.0, sezioni 17.2–17.5.
 Aggiornamento autenticato nella sezione TM-020 e seguenti. Le proposte seguenti restano aperte.
 
-### TM-015 · Unità organizzativa e sedi
+### TM-015 · Unità organizzativa e sedi · Approvata
+
+**Decisione di Claudio · 28 dicembre 2026.** Organizzazione → reparto →
+sedi → attività → turni. Pini e CTO sono due sedi dello stesso reparto.
+Anagrafica unica, competenze individuali, permessi e fabbisogni per sede,
+calendario comune filtrabile e controlli tra sedi.
 
 **Domanda.** Pini e CTO saranno due sedi dello stesso reparto, con una
 sola anagrafica del personale e pianificatori abilitabili per sede?
@@ -296,6 +301,8 @@ e fascia oraria. Due reparti autonomi complicherebbero i controlli comuni.
 Segnalare sovrapposizioni e tempi di trasferimento insufficienti secondo
 regole validate, senza rivelare dati riservati all'altro pianificatore.
 Rinominare o disattivare una sede deve preservare lo storico.
+
+## Domande aperte
 
 ### TM-016 · Profilo, deleghe e organico
 
@@ -405,6 +412,30 @@ e scambi, email per categoria e riepilogo mattutino. Invio non testato.
 degli avvisi. Mantenere separata l'autorizzazione istituzionale dei PS.
 Un accordo fra colleghi non deve cambiare il PS ufficiale. Verificare
 che un rifiuto lasci intatta l'assegnazione e la sua fonte.
+
+## Direzione grafica e scelta del prodotto
+
+### TM-023 · Identità visiva · Indirizzo di Claudio del 28 dicembre 2026
+
+**Obiettivo.** Interfaccia clinica pulita, a schede, con ampie superfici
+bianco perla, verde menta da studio dentistico, azzurro e rosa pastello.
+TurniCare come riferimento organizzativo e Theme Hospital per la palette.
+
+**Proposta da provare.** Schede bianche su fondo perla, menta per la
+selezione, azzurro per le informazioni e rosa per le variazioni. Testi
+scuri, icone ed etichette per distinguere gli stati anche senza colore.
+Verificare contrasto e leggibilità su telefono e griglia mensile.
+
+### TM-024 · Collaborazione o sviluppo indipendente · Aperta
+
+**Domanda.** A quali condizioni adottare una soluzione esterna?
+
+**Consiglio.** Proseguire con il nucleo locale. Prima di investire nel
+generatore, confrontare entrambe le strade su un mese fittizio multisede
+con PS fissi, notti, sale con requisiti e variazione pubblicata.
+Verificare conflitti, scoperture esplicite, agenda aggiornata e ripristino
+su una seconda postazione. Chiarire costi, portabilità, autorizzazioni e
+chi assicura assistenza e manutenzione dopo la consegna.
 
 ## Modello per ogni nuova scheda
 
