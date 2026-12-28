@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 13 · 28 dicembre 2026 · Versione 0.1
+Revisione 14 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -363,9 +363,7 @@ di due date conservi durata e classificazione dopo la riapertura. Un minimo
 senza candidati deve indicare sede, fascia, causa e collegamento alla
 correzione. Conservare il lavoro già completato.
 
-## Domande aperte
-
-### TM-019 · Funzioni successive da valutare
+### TM-019 · Priorità del primo avvio · Approvata
 
 **Domanda.** Quali strumenti servono al primo avvio operativo?
 
@@ -373,10 +371,15 @@ correzione. Conservare il lavoro già completato.
 nomi, annullamento della generazione, report di equità e archivio stampe.
 Il sito presenta anche suggerimenti per sostituzioni. Efficacia non verificata.
 
-**Consiglio.** Dare precedenza al riporto dei turni di fine mese per i riposi
-e alla protezione dei turni fissi quando si annulla una generazione.
-Rivedere a mano gli omonimi prima dell'import. Rimandare report avanzati,
-archivio stampe e suggerimenti a confronti dedicati.
+**Decisione.** Prevedere fin dal primo avvio l'importazione dello storico
+da Excel e il controllo dei riposi tra mesi consecutivi. Annullare la
+generazione automatica deve conservare tutti i turni inseriti manualmente.
+Discutere separatamente statistiche di equità, archivio delle stampe
+e suggerimenti per le sostituzioni.
+
+**Prove proposte.** Confermare gli omonimi prima di importare. Verificare
+il riposo dopo una notte a fine mese e la conservazione dei turni manuali
+inseriti sia prima sia dopo la generazione.
 
 ## Integrazione al confronto · Verifica del 28 dicembre 2026
 
