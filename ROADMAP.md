@@ -27,6 +27,7 @@
 | 0.4 proposta | TM-028 · Creazione guidata | Flusso approvato | Definire i campi e riprendere la configurazione dal reparto |
 | 0.4 proposta | TM-030 · Logo del reparto | Da progettare | Anteprima, icona alternativa e modifica successiva |
 | 0.4 proposta | TM-029 · Anagrafica unica | Da progettare | Collegare più reparti allo stesso ente e ai presidi condivisi |
+| 0.4 proposta | TM-031 · Ente, presidi e unità | Requisiti registrati | Verificare unicità concorrente, sedi condivise, chiusure e riaperture |
 | Successivi | TM-029 · Direzione | Da discutere | Separare consultazione e pianificazione su più unità autorizzate |
 | 0.4 proposta | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |

@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 27 · 28 dicembre 2026 · Versione 0.3
+Revisione 28 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -632,6 +632,32 @@ un'icona o usare la sigla. Mostrare l'anteprima e consentire la modifica
 dalle impostazioni. Conservare il nome leggibile nella scheda e nella barra.
 Se il file è illeggibile, mantenere i campi compilati e offrire la sigla
 o un'icona generica. Verificare proporzioni e leggibilità su smartphone.
+
+### TM-031 · Presidi condivisi e variazioni nel tempo
+
+**Requisiti.** Ordine di compilazione Ente → Presidi → Unità operativa.
+Ogni ente compare una sola volta. Si censiscono progressivamente i presidi
+necessari. Un reparto può operare in più presidi e un presidio ospitare
+più reparti. Aggiungere una sede all'ente lascia invariati gli altri reparti.
+Questa relazione precisa la gerarchia indicata in TM-015.
+
+**Domanda.** Come evitare duplicati anche con richieste simultanee?
+**Proposta.** Usare regione e provincia come filtri. Selezionare da un
+registro centrale con identificativo ufficiale verificato e vincolo di
+unicità applicato dal server in una sola transazione. Varianti del nome
+rimandano alla stessa scheda. Se l'ente manca o l'identità è incerta,
+salvare una richiesta da verificare e tenere il reparto in bozza.
+Nessuna registrazione definitiva offline. Accorpare richieste concorrenti.
+
+**Proposta.** Datare separatamente apertura e chiusura del presidio e
+inizio e fine di ogni periodo di attività del reparto nella sede.
+Conservare lo storico alla riapertura. Prima di chiudere mostrare i turni
+coinvolti, incluse le notti a cavallo della data. Bloccare assegnazioni
+fuori validità e segnalare quelle da correggere senza cancellarle.
+
+**Prove.** Due utenti richiedono lo stesso ente con nomi diversi.
+Un reparto passa da una a due sedi e un altro da tre a due. Verificare
+riapertura, storico, permessi e assenza di modifiche alle altre unità.
 
 ## Modello per ogni nuova scheda
 
