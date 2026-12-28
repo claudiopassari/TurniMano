@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 33 · 28 dicembre 2026 · Versione 0.3
+Revisione 34 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -622,16 +622,11 @@ sul presidio. Chiedere al passo Personale se il creatore svolge turni.
 **Prove.** Due reparti condividono il presidio senza accessi reciproci.
 Verificare omonimie, rinomina e revoca delle deleghe della Direzione.
 
-### TM-030 · Logo del reparto
+### TM-030 · Logo del reparto · Ritirata
 
-**Richiesta.** Affiancare a nome e acronimo un simbolo identificativo
-del reparto, distinto dal logo dell'ente sanitario.
-
-**Proposta.** Al primo passo consentire di caricare il logo, scegliere
-un'icona o usare la sigla. Mostrare l'anteprima e consentire la modifica
-dalle impostazioni. Conservare il nome leggibile nella scheda e nella barra.
-Se il file è illeggibile, mantenere i campi compilati e offrire la sigla
-o un'icona generica. Verificare proporzioni e leggibilità su smartphone.
+**Correzione.** Escluso il logo di reparto. Restano nome e acronimo
+facoltativo. SICM indica la Società Italiana di Chirurgia della Mano
+e non identifica la singola unità operativa.
 
 ### TM-031 · Presidi condivisi e variazioni nel tempo
 
@@ -727,6 +722,12 @@ un rapporto delle eccezioni. Verificare che il subentrante possa
 aggiornare il registro e convalidare richieste senza l'account originario.
 
 ### TM-033 · Account collegati direttamente all'ente
+
+**Ambito confermato fino alla 1.0 inclusa.** Solo predisposizione del
+modello dati. Nessuna voce, schermata, scelta di ruolo o funzione di
+Direzione, inclusa la creazione per conto altrui descritta in TM-034.
+Ogni reparto gestisce i propri turni anche su più presidi. Un utente
+può passare tra i reparti autorizzati mantenendo separate le gestioni.
 
 **Requisito.** Prevedere nel modello degli account incarichi di Direzione
 e Amministrazione a livello di ente, indipendenti dall'appartenenza a un

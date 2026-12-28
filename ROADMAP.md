@@ -27,11 +27,10 @@
 | Priorità 0.4 | TM-032 · Anagrafica iniziale | Prima estrazione IPA | Integrare fonti, validare, importare e collaudare la gestione delegata |
 | 0.4 proposta | TM-034 · Creazione e titolarità | Autodichiarazione approvata | Creazione immediata e accesso separato ai reparti esistenti |
 | 0.4 proposta | TM-028 · Creazione guidata | Flusso approvato | Definire i campi e riprendere la configurazione dal reparto |
-| 0.4 proposta | TM-030 · Logo del reparto | Da progettare | Anteprima, icona alternativa e modifica successiva |
 | 0.4 proposta | TM-029 · Anagrafica unica | Da progettare | Collegare più reparti allo stesso ente e ai presidi condivisi |
 | 0.4 proposta | TM-031 · Ente, presidi e unità | Requisiti registrati | Verificare unicità concorrente, sedi condivise, chiusure e riaperture |
-| Progettazione account | TM-033 · Incarichi di ente | Requisito registrato | Prevedere account indipendenti dai reparti |
-| Successivi | TM-029 e TM-033 · Direzione e Amministrazione | Sviluppo futuro | Separare consultazione e pianificazione su più unità autorizzate |
+| Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
+| Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
 | 0.4 proposta | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |
 
