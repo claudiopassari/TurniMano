@@ -25,6 +25,7 @@
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | 0.4 | TM-027 e TM-034 · Account e ruolo | Demo locale | Nome in barra e dichiarazione del ruolo |
 | 0.4 | TM-032 · Catalogo IPA | Parziale, 216 enti | Estendere copertura e convalidare gli enti prima della produzione |
+| 0.4.1 proposta | TM-036 · Enti e sedi | Prima delle qualifiche | Misurare copertura del 90%, eliminare sedi predefinite e preservare lo storico |
 | 0.4 | TM-028 e TM-035 · Creazione guidata | Primo passo operativo | Modifica e ripresa della guida dal reparto |
 | 0.4 | TM-029 e TM-031 · Sedi | Locale | Periodi per reparto e riuso delle sedi. Chiusura globale futura |
 | 0.5 proposta | Qualifiche | Da discutere | Secondo passo della guida |

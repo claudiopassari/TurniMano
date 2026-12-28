@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 35 · 29 dicembre 2026 · Versione 0.4
+Revisione 36 · 29 dicembre 2026 · Versione 0.4
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -789,3 +789,25 @@ persiste i reparti in IndexedDB. I passaggi 2–7 conservano la posizione
 di lettura. Il modello ambulatoriale precompila attività, orario e minimo.
 Duplicazione limitata a queste impostazioni. Catalogo e limiti in README.
 Test Chromium superati. Nessun aggiornamento dello schema delle note.
+
+### TM-036 · Copertura del catalogo e creazione delle sedi
+
+**Riscontro.** San Raffaele assente dai 216 enti IPA selezionati.
+Nella 0.4 solo Pini e CTO vengono precaricati anche nell'archivio locale.
+
+**Requisito.** Nessun presidio precompilato, inclusi Pini e CTO.
+Creare le sedi necessarie al primo utilizzo e riutilizzarle nello stesso
+ente. Conservare sedi già associate, periodi storici e reparti esistenti.
+Tenere gli esempi separati. Soglia per la selezione da catalogo nazionale
+pari ad almeno il 90% degli enti italiani interessati.
+
+**Proposta.** Confrontare gli enti gestori attivi pubblici e privati con
+un elenco ufficiale datato, contando una sola volta ciascun gestore.
+Verificare la ricerca anche per nomi di uso comune e denominazioni
+precedenti. Se la soglia è incerta, consentire l'inserimento manuale
+locale con controllo duplicati senza bloccare la creazione del reparto.
+Tenere distinta la convalida dell'anagrafica centrale prevista da TM-032.
+
+**Prove.** Cercare San Raffaele di Milano, verificare archivio iniziale
+vuoto per Pini, aggiungere due sedi e riusarne una in un secondo reparto.
+Nella migrazione non eliminare presidi usati né riutilizzare i loro codici.
