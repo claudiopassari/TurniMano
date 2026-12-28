@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 19 · 28 dicembre 2026 · Versione 0.2
+Revisione 20 · 28 dicembre 2026 · Versione 0.2
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -488,6 +488,49 @@ con PS fissi, notti, sale con requisiti e variazione pubblicata.
 Verificare conflitti, scoperture esplicite, agenda aggiornata e ripristino
 su una seconda postazione. Chiarire costi, portabilità, autorizzazioni e
 chi assicura assistenza e manutenzione dopo la consegna.
+
+### TM-025 · Struttura navigabile · Impostazione approvata
+
+**Domanda.** Come valutare la navigazione prima di sviluppare ogni modulo?
+
+**Decisione.** Prototipo su GitHub Pages con accesso simulato, dati
+fittizi, scelta del reparto e dieci sezioni. Menu laterale su computer
+e navigazione a una mano su smartphone. Mantenere la palette TM-023.
+Segnalare i moduli in progettazione. Nessuna credenziale reale.
+
+**Mappa proposta per la 0.3.** Dall'accesso si raggiungono registrazione,
+verifica e recupero simulati. I miei reparti mostra ruolo e sedi per ogni
+scheda, inviti, creazione guidata TM-018 e adesione. Dal profilo si
+gestiscono preferenze e uscita. Avvisi e cambio reparto sempre accessibili.
+
+| Scheda | Contenuto previsto |
+|---|---|
+| Dashboard | Prossimo turno, scoperture e richieste in attesa |
+| Calendario | I miei turni, reparto, sedi, bozza e pubblicato |
+| Personale | Organico, scheda individuale, competenze ed esoneri |
+| Attività | Fasce orarie, sedi, requisiti e coperture minime |
+| Assenze | Ferie, permessi, richieste e relativo esito |
+| Desiderata | Preferenze e scadenze |
+| Scambi | Proposte, risposta e autorizzazione del PS |
+| Statistiche | Ore, notti, festivi ed equità |
+| Archivio | Storico, esportazioni e accesso al collaudo backup 0.2 |
+| Impostazioni | Reparto, regole, festività, inviti, deleghe e notifiche |
+
+**Consiglio.** Su telefono usare Oggi, Calendario, Richieste e Altro.
+Riunire assenze, desiderata e scambi sotto Richieste. Mostrare l'agenda
+giornaliera con passaggio al mese. Su computer privilegiare il mese.
+Nel portale personale evidenziare i turni pubblicati. Separare le azioni
+del Super Admin dal menu del reparto.
+
+**Rischi e prove.** Distinguere bozza e pubblicato con testo e icona.
+Al cambio reparto azzerare i filtri incompatibili. Provare reparto vuoto,
+nomi lunghi, ritorno indietro, tastiera, zoom 200%, contrasto WCAG AA e
+comandi tattili di almeno 44 px. Verificare che il prototipo non alteri
+le bozze locali. Le viste simulate per ruolo non garantiscono permessi reali.
+
+**Strumenti.** Componenti web modulari nel repository, Playwright per
+percorsi e schermate, Cloud Desktop per verifiche manuali. Visualize per
+eventuali confronti in chat. Figma facoltativo per bozze condivise.
 
 ## Modello per ogni nuova scheda
 

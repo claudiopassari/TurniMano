@@ -21,6 +21,7 @@
 | Strategia | TM-024 · Nucleo indipendente | Approvata | Rivalutare TurniCare e manutenzione prima del generatore |
 | 0.2 | TM-014 · Copie interne ed esterne | Implementate nella demo | Rotazione 7/4/12 e controllo del file |
 | 0.2 | TM-014 · Anteprima e ripristino | Implementati nella demo | Confronto, annullamento, doppia conferma e ritorno |
+| 0.3 | TM-025 · Interfaccia navigabile | Impostazione approvata, attesa PROCEDI | Accesso simulato, reparti, dieci sezioni e verifica desktop e mobile |
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | Successivi | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |
