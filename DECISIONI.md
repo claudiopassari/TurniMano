@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 01 · 28 dicembre 2026 · Fase 0
+Revisione 02 · 28 dicembre 2026 · Fase 0
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -142,8 +142,6 @@ senza obblighi permanenti di manutenzione per Claudio.
 al subentrante pubblicazione, ripristino e gestione utenti. Se una prova
 fallisce, completare il passaggio mancante e ripeterla.
 
-## Domande aperte
-
 ### TM-010 · Continuità del lavoro
 
 **Domanda.** Il gestionale dovrà funzionare integralmente anche dopo
@@ -159,7 +157,13 @@ di modificare bozze su una postazione autorizzata, fare backup e ripristini.
 C prevede un servizio sostitutivo per mantenere anche gli account condivisi
 e il portale se si lascia Firebase.
 
-**Preferenza per la prima versione — B.** Il reparto può preparare i turni
+**Decisione di Claudio · 28 dicembre 2026 — B.** Su una postazione
+autorizzata e già predisposta si potranno consultare i dati locali,
+modificare e generare turni in bozza, esportare in Excel e PDF,
+creare e ripristinare backup anche senza Internet. Autenticazione online,
+sincronizzazione e portale condiviso richiedono il servizio remoto.
+
+**Motivazione e gestione dei conflitti.** Il reparto può preparare i turni
 senza gestire un secondo server. La pubblicazione online resta sospesa.
 Alla riconnessione, se la revisione è cambiata, conservare entrambe le
 versioni e chiedere al responsabile di confrontarle prima di pubblicare.
@@ -168,6 +172,8 @@ versioni e chiedere al responsabile di confrontarle prima di pubblicare.
 una modifica, riaprire il gestionale e ripristinare il backup in un altro
 profilo già predisposto. Verificare che la bozza sia identica e che il
 calendario pubblicato sia rimasto invariato.
+
+## Domande aperte
 
 ### TM-011 · Inviti e posta
 
