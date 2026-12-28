@@ -9,9 +9,10 @@
 | 0.1 | TM-013 · Archivio locale | Implementato e provato in Chromium | Due reparti, riapertura, errore e conflitto |
 | 0.1 | Verifica multipiattaforma | Aperta | Firefox, Safari, Chrome ed Edge su dispositivi compatibili |
 | Analisi | TM-015 · Multisede | Approvata | Anagrafica unica e pianificazione tra sedi |
-| Analisi | TM-016–022 · Configurazione | In discussione | Definire organico prima del formato backup |
-| Interfaccia | TM-023 · Palette clinica | Indirizzo ricevuto | Verificare contrasto e leggibilità |
-| Valutazione | TM-024 · Collaborazione | Aperta | Confrontare flussi e manutenzione prima del generatore |
+| Analisi | TM-016 · Organico | Approvata | Verificare le tre scelte del creatore e il cambio successivo |
+| Analisi | TM-017–022 · Configurazione | In discussione | Partire dalla verifica email e dalla ripresa della registrazione |
+| Interfaccia | TM-023 · Palette clinica | Approvata | Verificare contrasto e leggibilità |
+| Strategia | TM-024 · Nucleo indipendente | Approvata | Rivalutare TurniCare e manutenzione prima del generatore |
 | 0.2 | TM-014 · Copie interne ed esterne | Specifiche approvate, attesa PROCEDI | Rotazione 7/4/12 e controllo del file |
 | 0.2 | TM-014 · Anteprima e ripristino | Dopo le copie | Confronto, annullamento, doppia conferma e ritorno |
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |

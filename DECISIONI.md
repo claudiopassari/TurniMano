@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 10 · 28 dicembre 2026 · Versione 0.1
+Revisione 11 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -302,9 +302,7 @@ Segnalare sovrapposizioni e tempi di trasferimento insufficienti secondo
 regole validate, senza rivelare dati riservati all'altro pianificatore.
 Rinominare o disattivare una sede deve preservare lo storico.
 
-## Domande aperte
-
-### TM-016 · Profilo, deleghe e organico
+### TM-016 · Profilo, deleghe e organico · Approvata
 
 **Domanda.** Chi crea il reparto entra anche tra i medici assegnabili?
 
@@ -312,11 +310,15 @@ Rinominare o disattivare una sede deve preservare lo storico.
 facente funzione. Indica che si possono aggiungere altri coordinatori.
 Nel test precedente il coordinatore compariva anche nella griglia.
 
-**Consiglio.** Separare incarico, permessi TM-006 e qualifica professionale.
-Rendere esplicito il collegamento a una scheda del personale già esistente
-o nuova. Per il facente funzione proporre una delega con scadenza.
+**Decisione.** Separare account, permessi TM-006 e scheda professionale.
+Chi crea il reparto sceglie se creare la propria scheda, collegarne una
+esistente o restare solo amministratore. La scelta è modificabile.
+
+**Controlli proposti.** Per il facente funzione valutare una delega a termine.
 Verificare che revocarla conservi turni e storico e che un amministratore
 senza scheda operativa non entri nel conteggio delle coperture.
+
+## Domande aperte
 
 ### TM-017 · Attivazione e identità
 
@@ -415,22 +417,25 @@ che un rifiuto lasci intatta l'assegnazione e la sua fonte.
 
 ## Direzione grafica e scelta del prodotto
 
-### TM-023 · Identità visiva · Indirizzo di Claudio del 28 dicembre 2026
+### TM-023 · Identità visiva · Approvata
 
 **Obiettivo.** Interfaccia clinica pulita, a schede, con ampie superfici
 bianco perla, verde menta da studio dentistico, azzurro e rosa pastello.
 TurniCare come riferimento organizzativo e Theme Hospital per la palette.
 
-**Proposta da provare.** Schede bianche su fondo perla, menta per la
-selezione, azzurro per le informazioni e rosa per le variazioni. Testi
-scuri, icone ed etichette per distinguere gli stati anche senza colore.
+**Decisione.** Schede bianche #FFFFFF arrotondate con ombre leggere su
+fondo perla #F5F8F7. Menta #AFE8D2 per selezioni e conferme, acqua #48B9A5
+per accenti, azzurro #CDE8FA per informazioni, rosa #F8D8E3 per variazioni
+e crema #FFF0C2 per avvisi. Testi e icone petrolio #23464E.
+Quattro livelli di luminosità. Distinguere gli stati anche con etichette.
 Verificare contrasto e leggibilità su telefono e griglia mensile.
 
-### TM-024 · Collaborazione o sviluppo indipendente · Aperta
+### TM-024 · Collaborazione o sviluppo indipendente · Approvata
 
 **Domanda.** A quali condizioni adottare una soluzione esterna?
 
-**Consiglio.** Proseguire con il nucleo locale. Prima di investire nel
+**Decisione.** Sviluppare autonomamente il nucleo locale, mantenendo
+aperta la collaborazione con TurniCare. Prima di investire nel
 generatore, confrontare entrambe le strade su un mese fittizio multisede
 con PS fissi, notti, sale con requisiti e variazione pubblicata.
 Verificare conflitti, scoperture esplicite, agenda aggiornata e ripristino
