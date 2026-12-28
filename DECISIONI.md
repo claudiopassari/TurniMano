@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 26 · 28 dicembre 2026 · Versione 0.3
+Revisione 27 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -621,6 +621,17 @@ sul presidio. Chiedere al passo Personale se il creatore svolge turni.
 
 **Prove.** Due reparti condividono il presidio senza accessi reciproci.
 Verificare omonimie, rinomina e revoca delle deleghe della Direzione.
+
+### TM-030 · Logo del reparto
+
+**Richiesta.** Affiancare a nome e acronimo un simbolo identificativo
+del reparto, distinto dal logo dell'ente sanitario.
+
+**Proposta.** Al primo passo consentire di caricare il logo, scegliere
+un'icona o usare la sigla. Mostrare l'anteprima e consentire la modifica
+dalle impostazioni. Conservare il nome leggibile nella scheda e nella barra.
+Se il file è illeggibile, mantenere i campi compilati e offrire la sigla
+o un'icona generica. Verificare proporzioni e leggibilità su smartphone.
 
 ## Modello per ogni nuova scheda
 

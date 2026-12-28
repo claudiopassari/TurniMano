@@ -25,6 +25,7 @@
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | 0.3.1 proposta | TM-027 · Nome account nella barra | Attesa PROCEDI | Verificare nomi lunghi, cambio reparto e ruolo su telefono e computer |
 | 0.4 proposta | TM-028 · Creazione guidata | Flusso approvato | Definire i campi e riprendere la configurazione dal reparto |
+| 0.4 proposta | TM-030 · Logo del reparto | Da progettare | Anteprima, icona alternativa e modifica successiva |
 | 0.4 proposta | TM-029 · Anagrafica unica | Da progettare | Collegare più reparti allo stesso ente e ai presidi condivisi |
 | Successivi | TM-029 · Direzione | Da discutere | Separare consultazione e pianificazione su più unità autorizzate |
 | 0.4 proposta | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
