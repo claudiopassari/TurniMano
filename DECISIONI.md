@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 16 · 28 dicembre 2026 · Versione 0.1
+Revisione 17 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -414,6 +414,12 @@ chiude l'ambulatorio e che le ore di ferie non coprano un turno.
 ### TM-021 · Abilitazioni e scadenze
 
 **Domanda.** Quali requisiti individuali producono avvisi o blocchi?
+
+**Decisione approvata.** Ogni reparto configura liberamente competenze,
+attività consentite, certificazioni ed esoneri, con relative validità,
+avvisi e vincoli. Antincendio e movimentazione carichi sono escluse
+dalle voci iniziali. Gli utenti autorizzati possono aggiungerle a mano.
+Verificare che l'aggiunta in un reparto lasci invariati gli altri.
 
 **Approfondimento aperto.** Quali dati mostrare, quali attività richiedono
 autonomia o affiancamento e quali attestati condizionano i turni?

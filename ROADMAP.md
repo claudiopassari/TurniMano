@@ -14,7 +14,8 @@
 | Analisi | TM-018 · Configurazione guidata | Approvata | Verificare ripresa e blocco della sola generazione |
 | Primo avvio | TM-019 · Priorità approvate | Da sviluppare | Importare da Excel, controllare i riposi tra mesi e preservare i turni manuali all'annullamento |
 | Analisi | TM-020 · Calendario e giustificativi | Approvata | Verificare chiusure per sede e attività e conteggi separati |
-| Analisi | TM-021–022 · Funzioni operative | In discussione | Definire abilitazioni e approvazioni |
+| Analisi | TM-021 · Abilitazioni | Configurabilità approvata | Definire i campi della scheda e verificare le voci per reparto |
+| Analisi | TM-022 · Approvazioni e avvisi | In discussione | Definire chi autorizza gli scambi e chi riceve gli avvisi |
 | Successivi | TM-019 · Approfondimenti | Da discutere | Equità, archivio stampe e sostituzioni |
 | Interfaccia | TM-023 · Palette clinica | Approvata | Verificare contrasto e leggibilità |
 | Strategia | TM-024 · Nucleo indipendente | Approvata | Rivalutare TurniCare e manutenzione prima del generatore |
