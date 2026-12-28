@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 08 · 28 dicembre 2026 · Versione 0.1
+Revisione 09 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -276,7 +276,7 @@ Confronto del 28 dicembre 2026. Fonti pubbliche consultate direttamente
 [Modulo di creazione](https://turnicare.it/crea-reparto) e
 [presentazione](https://turnicare.it/). Nessun modulo inviato.
 Le osservazioni interne provengono dal dossier v1.0, sezioni 17.2–17.5.
-Nessuna nuova verifica autenticata. Le proposte seguenti restano aperte.
+Aggiornamento autenticato nella sezione TM-020 e seguenti. Le proposte seguenti restano aperte.
 
 ### TM-015 · Unità organizzativa e sedi
 
@@ -353,6 +353,58 @@ Il sito presenta anche suggerimenti per sostituzioni. Efficacia non verificata.
 e alla protezione dei turni fissi quando si annulla una generazione.
 Rivedere a mano gli omonimi prima dell'import. Rimandare report avanzati,
 archivio stampe e suggerimenti a confronti dedicati.
+
+## Integrazione al confronto · Verifica del 28 dicembre 2026
+
+Consultate in sola lettura Dashboard, Config, Operatori e Istruzioni
+del [gestionale TurniCare](https://turnicare.it/app/). Reparto già attivo.
+Nessuna riconfigurazione, creazione, prova di invio o importazione.
+
+- TM-015. Nella configurazione esaminata le sedi compaiono nei nomi
+  dei turni. Non ho individuato un elenco di sedi autonomo in questa vista.
+- TM-018. La configurazione distingue turni e giustificativi con ore proprie.
+  Confermati minimi e massimi per qualifica e limiti di ferie e riposi.
+  Le ore impostate e il testo di aiuto differiscono. Verificare sempre
+  regole e contratto applicabili prima di proporre valori predefiniti.
+- TM-019. La scheda attuale offre desiderata XLS e turni PDF NeMo per
+  infermieri o OSS. L'import storico citato nel dossier resta da verificare.
+  Non è dimostrata la compatibilità con i file PS dei due presidi.
+
+### TM-020 · Calendario locale e giustificativi
+
+**Domanda.** Prevedere festività ricorrenti ed eccezioni per singola sede?
+
+**Evidenza.** Festività locale annuale e logo per PDF a livello di reparto.
+
+**Consiglio.** Ereditare il calendario comune e consentire eccezioni per
+sede e attività. Separare ore riconosciute e copertura effettiva. Provare
+una chiusura ambulatoriale con PS attivo e verificare che una giornata
+di ferie non copra un turno. Rinviare la personalizzazione grafica.
+
+### TM-021 · Abilitazioni e scadenze
+
+**Domanda.** Quali requisiti individuali producono avvisi o blocchi?
+
+**Evidenza.** Operatori mostra part-time, incarichi, turni abilitati
+e certificazioni. La dashboard mostra avvisi di scadenza. La guida
+descrive esoneri notturni e limiti sulla seconda notte.
+
+**Consiglio.** Consentire requisiti con validità temporale. Distinguere
+dato mancante da scadenza accertata. Verificare alla data del turno,
+senza registrare motivi sanitari. Applicare blocchi solo se convalidati.
+Provare una scadenza a metà mese e un rinnovo senza alterare lo storico.
+
+### TM-022 · Approvazioni e avvisi
+
+**Domanda.** Quali regole di approvazione e promemoria delegare al reparto?
+
+**Evidenza.** Sono visibili esito con riserva, automatismi per desiderata
+e scambi, email per categoria e riepilogo mattutino. Invio non testato.
+
+**Consiglio.** Iniziare con controllo umano degli scambi e motivazione
+degli avvisi. Mantenere separata l'autorizzazione istituzionale dei PS.
+Un accordo fra colleghi non deve cambiare il PS ufficiale. Verificare
+che un rifiuto lasci intatta l'assegnazione e la sua fonte.
 
 ## Modello per ogni nuova scheda
 
