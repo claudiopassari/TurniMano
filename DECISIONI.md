@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 36 · 29 dicembre 2026 · Versione 0.4
+Revisione 37 · 29 dicembre 2026 · Versione 0.4
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -811,3 +811,17 @@ Tenere distinta la convalida dell'anagrafica centrale prevista da TM-032.
 **Prove.** Cercare San Raffaele di Milano, verificare archivio iniziale
 vuoto per Pini, aggiungere due sedi e riusarne una in un secondo reparto.
 Nella migrazione non eliminare presidi usati né riutilizzare i loro codici.
+
+### TM-037 · Catalogo iniziale e qualifiche
+
+**Decisione.** Usiamo subito i 216 enti disponibili. Per quelli mancanti
+si procede manualmente con controllo duplicati. Il 90% resta un obiettivo
+e cessa di essere un prerequisito di TM-036. Sedi manuali per tutti.
+
+**Domanda.** A cosa serve la qualifica e come la usa TurniCare?
+La scheda operatore la raccoglie e i turni prevedono minimi e massimi
+per qualifica. Vedi le osservazioni su TM-018.
+
+**Proposta da discutere.** Un elenco configurabile per reparto, condiviso
+tra creazione e modifica. Verificare anche autonomia e abilitazioni
+prima di contare una persona nella copertura del turno.
