@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 24 · 28 dicembre 2026 · Versione 0.3
+Revisione 25 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -579,6 +579,26 @@ turni abilitati ed equità. In TurniMano sono ancora anteprime.
 Mantenere l'agenda personale e valutare una vista mensile per chi pianifica
 con sedi distinte, coperture per qualifica e turni PS ufficiali protetti.
 Verificare su un mese fittizio prima di scegliere il generatore (TM-024).
+
+### TM-028 · Creazione rapida e configurazione progressiva · Proposta
+
+**Domanda.** Quali dati chiedere prima di aprire il reparto?
+
+**Confronto.** Il modulo pubblico TurniCare raccoglie dati del coordinatore,
+reparto, struttura e tipo. Seguono documenti e account. Rimanda turni e
+inviti al gestionale. Verifica senza invio. La demo TurniMano 0.3 richiede
+di percorrere sette schermate precompilate prima della creazione simulata.
+
+**Consiglio.** Con account verificato chiedere in una schermata nome
+reparto, struttura e prima sede. Tipo facoltativo, altre sedi aggiungibili.
+Riutilizzare il profilo e offrire la scelta TM-016. Creare al passo uno.
+Proporre i sei passi restanti dalla dashboard con ripresa automatica TM-018.
+Usare gli stessi moduli che serviranno per le modifiche successive.
+
+**Prove.** Evitare duplicazioni al doppio clic. Dopo un'interruzione
+ritrovare il reparto e riprendere dal primo punto incompleto. Verificare
+che un amministratore senza scheda operativa non copra turni e che il
+generatore spieghi cosa manca. Nessuna modifica applicativa autorizzata.
 
 ## Modello per ogni nuova scheda
 

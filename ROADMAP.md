@@ -24,6 +24,7 @@
 | 0.3 | TM-025 · Interfaccia navigabile | Prototipo navigabile | Accesso simulato, reparti, dieci sezioni e verifica desktop e mobile |
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | 0.3.1 proposta | TM-027 · Nome account nella barra | Attesa PROCEDI | Verificare nomi lunghi, cambio reparto e ruolo su telefono e computer |
+| 0.4 proposta | TM-028 · Creazione guidata | In discussione | Creare al primo passo e riprendere la configurazione dal reparto |
 | 0.4 proposta | Account, reparti e permessi | Da progettare in dettaglio | Simulazioni separate dagli accessi reali |
 | Successivi | Pianificazione, portale e automazione | Da validare | Regole di reparto e pubblicazione controllata |
 
