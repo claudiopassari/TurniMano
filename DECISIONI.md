@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 22 · 28 dicembre 2026 · Versione 0.2
+Revisione 23 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -586,3 +586,26 @@ formato e integrità del file prima della lettura. Il controllo di integrità
 non autentica l'autore. Bloccare la scrittura se la revisione è cambiata.
 Confrontare le note per riga, rinviando permessi reali, turni e scoperture
 ai relativi moduli. Provare anche il ritorno dopo il ripristino.
+
+### TM-025 · Piano tecnico prima del codice 0.3
+
+**Accesso e reparti.** Provare il percorso senza raccogliere credenziali.
+Usare identità fittizie, un invito e una creazione guidata di esempio.
+Le scelte durano nella pagina. In caso di ricarica tornare a un percorso
+valido senza recuperare dati di un reparto diverso.
+
+**Navigazione e agenda.** Usare indirizzi interni per tornare indietro,
+dati dimostrativi separati, selezione del giorno e vista personale.
+Controllare date a cavallo dei mesi, reparto vuoto e permessi simulati.
+Le altre schede illustrano il contenuto futuro senza invii o approvazioni.
+
+**Continuità.** Spostare la pagina 0.2 senza cambiare origine né database.
+Ripetere le prove di recupero e verificare sia tastiera sia schermi stretti.
+
+**Esito 0.3.** Prototipo navigabile autorizzato con PROCEDI.
+Accesso senza credenziali, reparti e invito fittizi, sette passaggi
+precompilati. In calendario si cambia giorno, mese e vista personale.
+Le altre schede anticipano i moduli futuri. Le date sono relative al
+giorno corrente. Dati del prototipo in memoria. Archivio collega alla
+pagina separata backup.html sullo stesso dominio. Nessun collegamento
+a Firebase, nessuna gestione reale di utenti o autorizzazioni.

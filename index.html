@@ -1,83 +1,15 @@
 <!doctype html>
 <html lang="it">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TurniMano · Bozze di reparto</title>
-<link rel="stylesheet" href="./app/style.css">
-<header>
-  <div class="bar">
-    <strong><span>✚</span> TurniMano</strong>
-    <small>Collaudo · v0.2</small>
-  </div>
-</header>
-<main>
-  <p class="label">CHIRURGIA DELLA MANO</p>
-  <h1>Bozze di reparto</h1>
-  <p>Usa solo dati fittizi. Le bozze restano in questo browser.</p>
-  <div id="work" class="grid">
-    <section>
-      <nav aria-label="Reparto di prova">
-        <button data-id="a" aria-pressed="true">Reparto A</button>
-        <button data-id="b" aria-pressed="false">Reparto B</button>
-      </nav>
-      <label for="draft" id="title">Nota di prova · Reparto A</label>
-      <textarea id="draft" rows="6" disabled
-        placeholder="Es. Lunedì mattina · Sala 1 · Medico 03"></textarea>
-      <div role="status" id="status">Apertura archivio…</div>
-      <div id="version"></div>
-      <div id="actions" hidden>
-        <pre id="other" hidden></pre>
-        <button id="retry">Riprova</button>
-      </div>
-    </section>
-    <aside>
-      <h2>Backup di reparto</h2>
-      <p>Ultima modifica di ogni periodo attivo. Fino a 7 giorni,
-        4 settimane e 12 mesi.</p>
-      <fieldset id="tools" disabled>
-        <button id="list">Sfoglia le copie</button>
-        <button id="pin">Salva copia manuale</button>
-        <button id="export">Scarica file</button>
-        <button id="import">Apri file</button>
-        <input hidden type="file" id="file" accept=".json,application/json">
-      </fieldset>
-      <p id="feedback" role="status"></p>
-      <p>Una copia manuale per reparto. Il file scaricato è indipendente
-        dal browser e non cifrato.</p>
-      <details>
-        <summary>Prova il recupero</summary>
-        <p>La prossima modifica resterà in memoria. Premi Riprova
-          prima di chiudere la pagina.</p>
-        <button id="fail" disabled>Simula errore di scrittura</button>
-      </details>
-    </aside>
-  </div>
-  <section id="archive" hidden>
-    <div class="toolbar">
-      <button id="back">Torna al principale</button>
-      <button id="compare">Confronta</button>
-      <button id="use">Usa come principale</button>
-    </div>
-    <p class="label" id="mode" tabindex="-1"></p>
-    <p id="notice" role="alert"></p>
-    <div id="copies"></div>
-    <div id="preview" hidden>
-      <h2 id="description"></h2>
-      <p id="dates"></p>
-      <pre id="content"></pre>
-      <div id="comparison" hidden>
-        <h2 id="changes"></h2>
-        <pre id="diff"></pre>
-      </div>
-    </div>
-  </section>
-  <footer>
-    <p>Archivio locale · Cancellando i dati del sito perderai bozze e copie interne.</p>
-    <a href="https://github.com/claudiopassari/TurniMano/blob/main/ROADMAP.md">
-      Stato del progetto</a> ·
-    <a href="https://github.com/claudiopassari/TurniMano/blob/main/DECISIONI.md">
-      Decisioni</a>
-  </footer>
-</main>
-<script type="module" src="./app/main.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f7">
+  <title>TurniMano · Accesso demo</title>
+  <link rel="stylesheet" href="ui/layout.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>Attiva JavaScript per esplorare TurniMano.</noscript>
+  <script type="module" src="ui/start.js"></script>
+</body>
 </html>

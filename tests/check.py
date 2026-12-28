@@ -8,7 +8,7 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8781/'
 def open_page(context):
     page = context.new_page()
     page.set_default_timeout(5000)
-    page.goto(url)
+    page.goto(url + 'backup.html')
     page.wait_for_selector('#draft:enabled')
     return page
 

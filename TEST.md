@@ -25,3 +25,13 @@ prova copia manuale, download, riapertura, confronto, uscita e annullamento,
 errore simulato, ripristino, ritorno, reparto errato, alterazione del file
 e conflitto fra schede. Eseguire esclusivamente con profili di prova.
 Prove TM-014 superate con Chromium su Linux. Verifiche sugli altri browser aperte.
+
+## TM-025 · Versione 0.3
+
+Eseguire `python tests/layout.py http://127.0.0.1:8781/`.
+Usare lo stesso indirizzo base con check.py e backups.py, che aprono
+backup.html. Provare la demo con dati fittizi e senza credenziali.
+Chromium Linux a 320, 390, 768 e 1280 px. Controllare navigazione,
+tastiera, calendario, cambio reparto, invito e creazione guidata.
+Le verifiche automatiche non attestano conformità WCAG completa.
+Restano i dispositivi fisici, lo zoom e le tecnologie assistive.

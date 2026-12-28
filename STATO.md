@@ -4,10 +4,10 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.2 · Bozze e backup locali di prova**
+**Versione 0.3 · Portale dimostrativo e dieci sezioni navigabili**
 
 - **Completato** — Esame del flusso di lavoro e verifica della demo con dati fittizi.
-- **Prossimo passo** — Verificare i backup sui dispositivi reali e progettare la creazione guidata del reparto.
+- **Prossimo passo** — Valutare la navigazione su dispositivi reali e definire i campi della creazione guidata.
 - **Da validare** — Regole di assegnazione, gestione degli scambi e modalità di pubblicazione.
 
 Questa pagina documenta l’avanzamento del progetto. Per i turni in servizio valgono le comunicazioni ufficiali del reparto.

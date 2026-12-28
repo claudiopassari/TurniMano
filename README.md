@@ -1,11 +1,16 @@
-# TurniMano · 0.2
+# TurniMano · 0.3
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
 ## Architettura e dati
 
-- index.html contiene la pagina accessibile con due reparti simulati.
+- index.html avvia la demo 0.3. ui/start.js gestisce gli indirizzi interni,
+  ui/access.js il portale e ui/ward.js le dieci sezioni. database/demo.js
+  contiene dati fittizi. Nessun accesso reale, invio o scrittura delle scelte.
+  La creazione guidata usa esempi precompilati. Ricaricando si azzera la demo.
+- backup.html mantiene il collaudo 0.2 separato. Le istruzioni seguenti
+  riguardano le sue note locali. Aprire Archivio dal menu del reparto.
 - app/style.css dispone le istruzioni sotto la scheda su schermi piccoli.
 - app/main.js governa la selezione, gli avvisi e il recupero degli errori.
 - database/drafts.js apre IndexedDB e gestisce le transazioni.

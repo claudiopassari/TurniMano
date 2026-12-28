@@ -9,7 +9,7 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8782/'
 def test(context):
     page = context.new_page()
     page.set_default_timeout(4000)
-    page.goto(url)
+    page.goto(url + 'backup.html')
     field = page.locator('#draft')
     click = page.click
     answers = []
@@ -82,7 +82,7 @@ def test(context):
     expect(page.locator('#feedback')).to_contain_text('non valido')
     preview('Manuale')
     other = context.new_page()
-    other.goto(url)
+    other.goto(url + 'backup.html')
     other.fill('#draft', 'altra scheda')
     expect(other.locator('#status')).to_contain_text('Salvata')
     attempt()
@@ -104,7 +104,7 @@ def migration(context):
       }
       req.onsuccess = () => {req.result.close(); resolve()}
     })""")
-    page.goto(url)
+    page.goto(url + 'backup.html')
     expect(page.locator('#draft')).to_have_value('v1')
     page.click('#list')
     expect(page.locator('#copies')).to_contain_text('Versione 0.1')

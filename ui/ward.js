@@ -1,0 +1,139 @@
+import { sections, requests, shifts, people, activities } from '../database/demo.js'
+import { link, row, panel, format, dateAt, icon } from './common.js'
+
+const mobile = {
+  oggi: ['Oggi', 'house'],
+  calendario: sections.calendario,
+  richieste: ['Richieste', 'clipboard-list'],
+  altro: ['Altro', 'menu']
+}
+
+export function navigation(page, id, compact = false) {
+  let active = page
+  if (compact && !Object.hasOwn(mobile, page)) {
+    active = requests.includes(page) ? 'richieste' : 'altro'
+  }
+  const items = Object.entries(compact ? mobile : sections)
+  return items.map(([key, [title, symbol]]) => {
+    const current = active === key ? 'aria-current="page"' : ''
+    return `<a href="#${id}/${key}" ${current}>${icon(symbol)}${title}</a>`
+  }).join('')
+}
+
+function agenda(items, day) {
+  const entries = items.filter(item => item[0] === day)
+  if (!entries.length) return '<p>Nessun turno demo per questa data.</p>'
+  return entries.map(([, time, task, site, name]) =>
+    row(task + ' · ' + site, time + ' · ' + name, 'clock')
+  ).join('')
+}
+
+function dashboard(id, items) {
+  const route = id + '/calendario/'
+  const next = items.find(([day, time, , , name]) =>
+    name === people[0] && (day > 0 || new Date().getHours() < parseInt(time)))
+  if (!next) return panel('Reparto in configurazione',
+    'Completa il personale prima di generare i turni.')
+  const [day, time, task, site] = next
+  const summary = `<section class="next">
+    <div class="label">Il tuo prossimo turno · Pubblicato</div>
+    <h2>${time}</h2><strong>${task} · ${site}</strong>
+    <p>${format(day)}</p>
+    ${link(route + day + '/me', 'I miei turni', 'calendar-days')}
+  </section>`
+  const alerts = panel('Da verificare',
+    row('1 scambio in attesa', 'Richiesta di prova', 'arrow-left-right',
+      id + '/scambi') +
+    row('Nessuna scopertura oggi', 'Dati dimostrativi', 'check'))
+  return `<div class="split">${summary}${alerts}</div>`
+    + panel('Oggi in reparto', agenda(items, 0)
+      + link(route + '0', 'Apri calendario', 'calendar-days'))
+}
+
+// Le celle del mese e l'agenda condividono la stessa data locale.
+function calendar(id, day, mine, all) {
+  const list = mine ? all.filter(x => x[4] === people[0]) : all
+  const base = id + '/calendario/'
+  const path = n => base + n + (mine ? '/me' : '')
+  const date = dateAt(day)
+  const first = day - date.getDate() + 1
+  const pad = (dateAt(first).getDay() + 6) % 7
+  let cells = '<div></div>'.repeat(pad)
+  let n = first
+  while (dateAt(n).getMonth() === date.getMonth()) {
+    const count = list.filter(x => x[0] === n).length
+    const selected = n === day ? 'aria-current="date"' : ''
+    cells += `<a href="#${path(n)}" ${selected}
+      aria-label="${format(n)}, turni: ${count}">
+      ${n-first+1}${count ? '<em></em>' : ''}</a>`
+    n++
+  }
+  const month = format(day, { month: 'long', year: 'numeric' })
+  const arrow = (offset, direction, label) =>
+    `<a aria-label="${label}" href="#${path(offset)}">
+       ${icon('chevron-' + direction)}</a>`
+  const grid = `<section class="month"><div class="line">
+    ${arrow(first-1, 'left', 'Mese precedente')}
+    <h2>${month}</h2>${arrow(n, 'right', 'Mese successivo')}</div>
+    <div class="days">
+    ${'LMMGVSD'.split('').map(d => '<b>'+d+'</b>').join('')}
+    ${cells}</div><small>Punto verde · Turni pubblicati</small>
+  </section>`
+  const detail = panel(format(day), agenda(list, day)
+    + link(path(0), 'Oggi', 'calendar-days'))
+  return `<div class="tabs">
+    ${link(base + day, 'Reparto', '', mine ? '' : 'current')}
+    ${link(base + day + '/me', 'I miei turni', '', mine ? 'current' : '')}
+    </div><div class="split dates">${grid}${detail}</div>`
+}
+
+function preview(page, id, items) {
+  const examples = {
+    personale: people.map(name => [name, 'Medico chirurgo']),
+    attivita: activities.map((name, i) => [name, items[i]?.[1]]),
+    assenze: [['Ferie', 'Nessuna richiesta inviata']],
+    desiderata: [['Preferenze di turno', 'Nessuna preferenza inserita']],
+    scambi: [['Scambio in attesa', 'Domani · Sala operatoria · 08:00']],
+    statistiche: [['Turni di esempio', String(items.length)]],
+    impostazioni: [['Reparto e sedi', 'Orari e regole'],
+      ['Inviti e deleghe', 'Ruoli e permessi'], ['Notifiche', 'Avvisi ed email']]
+  }
+  if (page === 'archivio') {
+    return panel('Bozze e backup locali', `
+      <p>Collaudo 0.2 separato, con i reparti di prova A e B.</p>
+      <a class="primary" href="backup.html">Apri collaudo</a>`)
+  }
+  if (page === 'avvisi') {
+    return items.length ? row('Scambio da verificare', 'Domani · Sala operatoria',
+      'bell', id + '/scambi') : '<p>Nessun avviso.</p>'
+  }
+  if (page === 'altro' || page === 'richieste') {
+    const keys = page === 'altro' ? Object.keys(sections).slice(2) : requests
+    return '<section>' + keys.map(key =>
+      link(id + '/' + key, ...sections[key], 'row')).join('') + '</section>'
+  }
+  const rows = items.length || page === 'impostazioni' ? examples[page] : []
+  return panel('Anteprima · Funzioni in progettazione',
+    rows.map(([name, text]) => row(name, text, sections[page][1])).join('')
+    || 'Nessun dato nel nuovo reparto.')
+}
+
+export function ward(page, id, offset, filter) {
+  const items = shifts(id)
+  const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
+  let content
+  if (page === 'oggi') content = dashboard(id, items)
+  else if (page === 'calendario') {
+    const day = Number(offset)
+    const valid = Number.isInteger(day) && Math.abs(day) < 365000
+    content = calendar(id, valid ? day : 0, filter === 'me', items)
+  } else content = preview(page, id, items)
+
+  return `<div class="shell">
+    <nav aria-label="Sezioni">${navigation(page, id)}</nav>
+    <main><div class="label">${format(0)} · Demo</div>
+      <h1>${title}</h1>${content}
+    </main>
+    <nav aria-label="Navigazione mobile">${navigation(page, id, true)}</nav>
+  </div>`
+}
