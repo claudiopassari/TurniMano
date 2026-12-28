@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 25 · 28 dicembre 2026 · Versione 0.3
+Revisione 26 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -580,7 +580,13 @@ Mantenere l'agenda personale e valutare una vista mensile per chi pianifica
 con sedi distinte, coperture per qualifica e turni PS ufficiali protetti.
 Verificare su un mese fittizio prima di scegliere il generatore (TM-024).
 
-### TM-028 · Creazione rapida e configurazione progressiva · Proposta
+### TM-028 · Creazione rapida e configurazione progressiva · Flusso approvato
+
+**Decisione.** Creazione al primo passo e sei passi successivi riprendibili.
+Prevedere nome completo e acronimo del reparto. Consentire di partire da
+zero, da un modello o dalla configurazione di un proprio reparto senza dati
+personali. Personale inseribile a mano, tramite Excel o tramite invito.
+Restano da precisare obbligatorietà e collocazione dei campi.
 
 **Domanda.** Quali dati chiedere prima di aprire il reparto?
 
@@ -599,6 +605,22 @@ Usare gli stessi moduli che serviranno per le modifiche successive.
 ritrovare il reparto e riprendere dal primo punto incompleto. Verificare
 che un amministratore senza scheda operativa non copra turni e che il
 generatore spieghi cosa manca. Nessuna modifica applicativa autorizzata.
+
+### TM-029 · Ente sanitario condiviso e Direzione
+
+**Requisito.** Ogni ente ha una sola anagrafica condivisa dai suoi reparti.
+Uno stesso reparto può operare in più presidi, ciascuno condivisibile tra
+reparti. Predisporre la futura gestione dei turni da parte della Direzione.
+
+**Domanda.** Come evitare duplicati e collegamenti impropri?
+**Consiglio.** Cercare l'ente prima di proporne uno nuovo. Verificare
+identità e collegamento prima di concedere accessi. Usare identificativi
+stabili, indipendenti da nomi e acronimi. Distinguere consultazione e
+pianificazione per le sole unità autorizzate. Tipo di struttura facoltativo
+sul presidio. Chiedere al passo Personale se il creatore svolge turni.
+
+**Prove.** Due reparti condividono il presidio senza accessi reciproci.
+Verificare omonimie, rinomina e revoca delle deleghe della Direzione.
 
 ## Modello per ogni nuova scheda
 
