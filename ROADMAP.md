@@ -25,7 +25,7 @@
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | 0.3.1 proposta | TM-027 · Nome account nella barra | Attesa PROCEDI | Verificare nomi lunghi, cambio reparto e ruolo su telefono e computer |
 | Priorità 0.4 | TM-032 · Anagrafica iniziale | Prima estrazione IPA | Integrare fonti, validare, importare e collaudare la gestione delegata |
-| 0.4 proposta | TM-034 · Creazione e titolarità | Da decidere | Distinguere il referente da chi prepara la bozza per suo conto |
+| 0.4 proposta | TM-034 · Creazione e titolarità | Modalità approvate | Definire la verifica del referente in assenza di Direzione attiva |
 | 0.4 proposta | TM-028 · Creazione guidata | Flusso approvato | Definire i campi e riprendere la configurazione dal reparto |
 | 0.4 proposta | TM-030 · Logo del reparto | Da progettare | Anteprima, icona alternativa e modifica successiva |
 | 0.4 proposta | TM-029 · Anagrafica unica | Da progettare | Collegare più reparti allo stesso ente e ai presidi condivisi |

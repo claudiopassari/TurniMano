@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 31 · 28 dicembre 2026 · Versione 0.3
+Revisione 32 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -95,8 +95,8 @@ e ricaricare i permessi. Se la verifica fallisce, tornare alla homepage.
 **Consiglio.** Un proprietario unico trasferibile evita ambiguità.
 Le deleghe consentono di distribuire le responsabilità operative.
 
-**Decisione di Claudio.** Il creatore è inizialmente l'unico amministratore
-e proprietario. Da una pagina dedicata può concedere permessi selettivi.
+**Decisione aggiornata da TM-034.** Il referente verificato è l'unico
+titolare del reparto attivo. Può delegare permessi da una pagina dedicata.
 La proprietà può passare a un altro responsabile.
 
 **Verifica e recupero.** Se il trasferimento si interrompe, mantenere
@@ -744,15 +744,18 @@ invariati gli eventuali ruoli di reparto e gli accessi ad altri enti.
 un responsabile e possono avere più amministratori con funzioni delegate.
 Gli incarichi di Direzione restano una predisposizione futura (TM-033).
 
-**Domanda aperta.** Chi può creare un reparto e chi ne diventa titolare?
-TM-006 attribuisce la titolarità iniziale al creatore. La seguente
-alternativa richiede conferma prima di modificare quella regola.
+**Domanda.** Chi può creare un reparto e chi ne diventa titolare?
 
-**Consiglio.** Il referente verificato può creare il proprio reparto.
+**Decisione approvata.** Un utente registrato può richiedere la creazione
+come referente. Dopo la verifica dell'incarico diventa titolare e può
+nominare amministratori delegati. Può essere il medico incaricato dei
+turni anche se la direzione clinica è affidata ad altri.
 In futuro la Direzione o un suo amministratore con delega esplicita potrà
 predisporlo per il referente. Attivarlo dopo accettazione del titolare.
 La qualifica medica e le deleghe su altri reparti non bastano.
-Senza Direzione attiva, consentire la richiesta al Super Admin.
+Chi prepara la bozza per conto della Direzione non acquisisce la titolarità.
+**Proposta da confermare.** Senza Direzione attiva, affidare al Super Admin
+la verifica dell'incarico.
 
 **Prove.** Rifiuto, invito scaduto o delega revocata lasciano la bozza
 inattiva. Impedire duplicati e verificare un solo titolare all'attivazione.
