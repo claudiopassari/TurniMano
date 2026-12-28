@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 37 · 29 dicembre 2026 · Versione 0.4
+Revisione 38 · 29 dicembre 2026 · Versione 0.4
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -825,3 +825,24 @@ per qualifica. Vedi le osservazioni su TM-018.
 **Proposta da discutere.** Un elenco configurabile per reparto, condiviso
 tra creazione e modifica. Verificare anche autonomia e abilitazioni
 prima di contare una persona nella copertura del turno.
+
+### TM-038 · Abilitazioni e vincoli operativi
+
+**Domande.** Quali dati servono ai turni? Chi li modifica e chi li vede?
+Come evitare giudizi personali?
+
+**Decisione.** Nella guida si configurano le qualifiche. Nella scheda
+personale si possono aggiungere incarichi, competenze, autonomia per
+attività, certificazioni ed esoneri. Incidono sui turni solo attraverso
+regole esplicite. Registrare condizioni operative documentabili,
+senza giudizi, punteggi o motivazioni sanitarie.
+
+Il responsabile e gli amministratori espressamente delegati gestiscono
+le schede del reparto. Ogni medico vede la propria e può chiedere
+rettifiche soggette ad approvazione. I colleghi vedono solo i dati
+professionali necessari per consultare i turni. Tracciare autore,
+data della modifica, decorrenza ed eventuale scadenza.
+
+**Verifiche previste.** Controllare accessi dopo revoca della delega,
+riservatezza nelle esportazioni e validità alla data del turno.
+Una richiesta pendente lascia invariati i dati approvati.
