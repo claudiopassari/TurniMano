@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 11 · 28 dicembre 2026 · Versione 0.1
+Revisione 12 · 28 dicembre 2026 · Versione 0.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -318,9 +318,7 @@ esistente o restare solo amministratore. La scelta è modificabile.
 Verificare che revocarla conservi turni e storico e che un amministratore
 senza scheda operativa non entri nel conteggio delle coperture.
 
-## Domande aperte
-
-### TM-017 · Attivazione e identità
+### TM-017 · Attivazione e identità · Approvata
 
 **Domanda.** Come gestire verifica interrotta e documenti di accesso?
 
@@ -328,10 +326,20 @@ senza scheda operativa non entri nel conteggio delle coperture.
 Google o email con conferma password, verifica, reinvio e prosecuzione.
 Presenta un avviso sui domini istituzionali. Portata effettiva non testata.
 
-**Consiglio.** Conservare il flusso account verificato prima del reparto
-(TM-004). Prevedere ripresa e reinvio senza duplicare account o reparto.
-Concordare con l'ente identità consentite e documenti applicabili, con
-versione e data delle prese visione. Provare link scaduto e doppio invio.
+**Decisione.** Registrazione con email e password oppure Google.
+Registrare separatamente accettazione delle condizioni e presa visione
+dell'informativa privacy, con data e versione di ciascun documento.
+Firebase Authentication gestirà verifica email e recupero password.
+Per creare o accedere a un reparto serve un indirizzo verificato.
+Di base sono ammessi tutti i domini. Ogni reparto potrà limitare
+l'accesso ai domini istituzionali consentiti.
+
+**Recupero e prove.** Riprendere automaticamente la registrazione interrotta
+e consentire il reinvio del link scaduto. Verificare che il doppio invio
+non duplichi account o reparti e che i limiti valgano per il solo reparto
+che li ha impostati.
+
+## Domande aperte
 
 ### TM-018 · Configurazione guidata e controlli
 
