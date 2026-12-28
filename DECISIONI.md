@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 29 · 28 dicembre 2026 · Versione 0.3
+Revisione 30 · 28 dicembre 2026 · Versione 0.3
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -725,3 +725,15 @@ mancanti e privati. Distinguere enti da presidi, rinomine e fusioni.
 Ripetere il caricamento senza duplicati, conservare storico e produrre
 un rapporto delle eccezioni. Verificare che il subentrante possa
 aggiornare il registro e convalidare richieste senza l'account originario.
+
+### TM-033 · Account collegati direttamente all'ente
+
+**Requisito.** Prevedere nel modello degli account incarichi di Direzione
+e Amministrazione a livello di ente, indipendenti dall'appartenenza a un
+reparto. La gestione dei turni di tutti i reparti dell'ente è futura.
+
+**Proposta.** Collegare ogni account personale all'ente con incarico,
+ambito, validità e revoca. Distinguere consultazione e pianificazione.
+Il solo collegamento non concede accessi. Al cambio di direttore revocare
+l'incarico precedente e conservarne lo storico. Verificare che restino
+invariati gli eventuali ruoli di reparto e gli accessi ad altri enti.
