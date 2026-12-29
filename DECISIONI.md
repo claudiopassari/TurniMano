@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 49 · 29 dicembre 2026 · Versione 0.5
+Revisione 50 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -986,3 +986,16 @@ Storico confrontabile su 1, 3, 6 o 12 mesi, con 3 mesi iniziali.
 ufficiale. La priorità non autorizza le ferie. Aggiornare la stessa
 voce alla conferma, bloccando le assegnazioni incompatibili senza
 duplicare l'assenza. Un riposo concordato non consuma ferie.
+
+### TM-050 · Saldo ferie indicativo, 6.8
+
+**Indirizzo condiviso.** Promemoria facoltativo per il medico, privo
+di valore amministrativo. Il saldo non determina approvazioni o rifiuti.
+
+**Proposta.** Il medico inserisce il residuo ufficiale con data di
+riferimento. Sottrarre solo i giorni fruiti successivi non già conteggiati.
+Mostrare a parte ferie future autorizzate e richieste in attesa.
+Consentire il riallineamento al saldo ufficiale, senza duplicare addebiti.
+Verificare annullamenti e ferie a cavallo della data di aggiornamento.
+**Domanda.** Partire dal saldo aggiornabile dal medico o stimare anche
+la maturazione mensile secondo regole da verificare?

@@ -39,6 +39,7 @@
 | Desiderata | TM-047 · Visibilità | Approvata | Modalità anonima predefinita. Definire gli avvisi di copertura |
 | Desiderata | TM-048 · Conflitti | Approvata | Avviso, storico e decisione manuale. Periodo definito in TM-049 |
 | Desiderata | TM-049 · Priorità | Approvate | Chiarire gestione delle ferie in attesa di autorizzazione |
+| Ferie | TM-050 · Saldo personale indicativo | In progettazione | Definire aggiornamento e maturazione |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
