@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 60 · 29 dicembre 2026 · Versione 0.5
+Revisione 61 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1158,3 +1158,23 @@ segnalarlo secondo TM-053 e TM-058.
 Giorni di lavoro consecutivi, notti consecutive, numero mensile di
 guardie e reperibilità conteggiate separatamente, fine settimana
 consecutivi lavorati e successioni tra attività. Nessuna soglia presunta.
+
+### TM-061 · Regole di reparto e confronto con TurniCare, 7.7
+
+**Orientamento favorevole.** Ereditare le regole del reparto con
+personalizzazioni per medico. Considerare giorni consecutivi, ore al
+giorno e alla settimana, turni giornalieri, frequenza e distanza tra
+guardie e reperibilità, weekend lavorati o liberi, rotazione dei festivi,
+successioni e riposi aggiuntivi. Soglie da definire con il reparto.
+
+**Confronto.** La [presentazione di TurniCare](https://turnicare.it/)
+descrive vincoli obbligatori in generazione, controlli sulle modifiche
+manuali e punteggi per ore, weekend, festivi, distanza dall'ultimo turno
+uguale e desiderata. Nella demo esaminata risultano ore settimanali,
+turni abilitati e massimo mensile di notti per operatore. Da verificare
+se ogni regola sia personalizzabile singolarmente. Resta valida TM-060.
+
+**Proposta 7.8.** Confrontare i carichi tra medici abilitati tenendo
+conto di monte ore e periodo di servizio. Includere le assegnazioni
+ufficiali una sola volta e valutare separatamente notti, weekend e festivi.
+Considerare anche i mesi precedenti per evitare squilibri a ogni cambio mese?
