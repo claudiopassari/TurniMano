@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 47 · 29 dicembre 2026 · Versione 0.5
+Revisione 48 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -961,3 +961,16 @@ libera la giornata, senza nomi né motivazioni.
 gruppi il conteggio può comunque permettere di intuire l'identità.
 **Domanda aperta.** In caso di possibile carenza di personale,
 avvisare e consentire l'invio per valutazione del referente?
+
+### TM-048 · Conflitti tra desiderata, 6.6
+
+**Decisione.** Avvisare il medico di una possibile carenza consentendo
+comunque l'invio. Segnalare il conflitto al responsabile con la copertura
+stimata, possibili soluzioni e storico individuale di richieste ed esiti.
+Il responsabile decide senza priorità automatica per ordine di arrivo.
+La vista dei colleghi mantiene le regole TM-047.
+
+**Proposta.** Mostrare gli ultimi tre mesi con periodo modificabile.
+Distinguere numero di richieste, rifiuti e giornate richieste e concesse.
+Separare gli accoglimenti parziali. Escludere ritiri e richieste pendenti
+dai rifiuti. Provare una richiesta di tre giorni accolta per due.
