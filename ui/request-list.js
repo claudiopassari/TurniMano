@@ -48,7 +48,9 @@ function actions(row, personal) {
 function card(unit, r, me) {
   const p = staff(unit).find(p => p.id === r.person)
   const task = unit.tasks?.find(t => t.id === r.task)
-  const label = types[r.kind] + (task ? ' · ' + task.name : '')
+  const label = preference(r.kind) && !task
+    ? (r.kind === 'prefer' ? 'Preferisco lavorare' : 'Preferisco riposare')
+    : types[r.kind] + (task ? ' · ' + task.name : '')
   const last = r.days[r.days.length - 1]
   const range = r.days.length > 1 ? ' – ' + date(last) + ' · ' + r.days.length + ' giorni' : ''
   const hours = r.from ? ' · ' + r.from + ' – ' + r.to + (r.to < r.from ? ' (+1)' : '') : ''

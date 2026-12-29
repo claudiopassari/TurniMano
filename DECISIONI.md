@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 72 · Versione 0.9.0 · Richieste, assenze e desiderata
+Revisione 74 · Versione 0.10.0 · Dalle desiderata ai turni della Direzione
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1542,6 +1542,9 @@ limiti applicabili prima di usare la pianificazione in servizio.
 
 ### TM-072 · Richieste del reparto · 29 dicembre 2026
 
+TM-073 aggiorna il percorso di inserimento e valutazione. Restano
+valide le distinzioni fra richiesta, accordo e autorizzazione.
+
 **Mandato e confronto prima del codice.** Dopo la 0.8.0 Claudio ha
 autorizzato il modulo indisponibilità, ferie e desiderata. Un solo
 ingresso per TM-022 e TM-045–052, con dati fittizi in IndexedDB.
@@ -1601,3 +1604,91 @@ isolamento fra utenti, invio di email o autorizzazione istituzionale.
   al generatore e con quale priorità? Proposta di distinguere vincoli
   operativi, avvisi normativi e preferenze, con spiegazione per medico.
   Prima di implementare servono conferma delle soglie e nuovo PROCEDI.
+
+### TM-073 · Desiderata dal calendario · 29 dicembre 2026
+
+TM-074 precisa il doppio ruolo del responsabile e la sequenza operativa.
+
+**Da dove si parte per programmare il mese?** Claudio indica come primo
+passo la raccolta delle desiderata dei medici, anche a calendario vuoto.
+Segue la valutazione del responsabile. Questa modifica precede TM-059–064.
+
+- Il medico apre Desiderata nel proprio calendario, sceglie una volta
+  il tipo e tocca i giorni, anche non consecutivi. Ogni data prende
+  subito il colore del tipo scelto. Il profilo identifica il medico.
+  Nessuna selezione del nominativo o trascrizione delle date.
+- Il responsabile vede sul calendario dell'unità le richieste di tutti,
+  i conflitti e il loro effetto sulla copertura. Da lì programma i turni.
+
+**Scelta approvata.** Mantenere attivo il tipo fino al cambio,
+salvare al tocco e consentire di annullare una selezione ancora in attesa.
+Rispetto a un invio finale si evita un passaggio e si vede subito l'esito.
+Chiedere l'orario solo per le richieste a ore. Distinguere con una sigla
+ferie, indisponibilità e preferenze di lavoro o riposo, se abilitate.
+Mostrare lo stato separatamente. Un tocco non cancella ferie autorizzate.
+Se il salvataggio fallisce, indicare il giorno da riprovare.
+
+**Prova prevista.** Dal calendario, cinque tocchi per chiedere ferie
+il 3, 8 e 15. Mostrare al responsabile le richieste coincidenti.
+Segnalare un rischio di scopertura solo se i dati lo consentono.
+Toccando la data si vedono nomi, fasce interessate e azioni disponibili.
+Conservare la riservatezza fra colleghi e gli incarichi già assegnati.
+Sviluppo autorizzato insieme a TM-074. I profili restano simulati.
+
+### TM-074 · Dal calendario personale alle disposizioni · 29 dicembre 2026
+
+**Quale risultato deve funzionare per primo?** Il responsabile inserisce
+le proprie desiderata come ogni medico, poi risolve i conflitti dell'unità
+prima di trasmettere le richieste alla Direzione.
+
+1. Ogni medico usa il proprio account e seleziona i giorni come in TM-073.
+   La demo locale può simulare questo passaggio. Per raccogliere richieste
+   da dispositivi diversi servono account reali e dati condivisi.
+2. Sul calendario dell'unità il programma cerca una soluzione che preservi
+   la copertura. Mostra le alternative, le priorità e lo storico degli esiti
+   secondo TM-048 e TM-049. Decide il responsabile. L'ordine di arrivo
+   non dà precedenza.
+3. Il reparto trascrive le desiderata concordate sul foglio della Direzione.
+   Il passaggio resta cartaceo.
+4. Al ritorno si registrano i turni disposti a mano o da PDF, previa
+   verifica delle voci riconosciute. Solo dopo si pianifica quanto resta
+   scoperto, come stabilito in TM-053.
+
+**Prova proposta.** Su tre medici idonei ne servono due. Il responsabile
+e un collega chiedono lo stesso giorno libero. Mostrare che accogliendo
+entrambe le richieste mancherebbe un medico, proporre alternative e
+registrare la scelta. Con tre medici disponibili e un solo posto da
+coprire, le stesse richieste sono compatibili. In assenza del fabbisogno,
+segnalare che la copertura è da verificare.
+
+**PROCEDI ricevuto per i punti 1 e 2 · 29 dicembre 2026.**
+Obiettivo di prova TM-073 e TM-074 in un unico rilascio. Salvataggio
+al tocco, ritiro al secondo tocco della stessa richiesta giornaliera
+pendente, protezione delle scelte già accolte e dei periodi. Nella demo
+si può scegliere il proprio profilo dal calendario. Il responsabile
+valuta le proposte nello stesso giorno. La simulazione non modifica
+gli incarichi. Verificare anche più tocchi rapidi, parità, fasce notturne,
+giorni senza fabbisogno e modifiche concorrenti.
+
+**Esito 0.10.0.** I reparti locali con personale aprono Desiderata
+dal portale. Il profilo demo scelto una volta resta collegato al reparto.
+Ogni giorno toccato è una richiesta distinta anche per i limiti mensili.
+Il modulo avanzato conserva i periodi. Le preferenze di lavoro e riposo
+per l'intera giornata seguono l'opzione di reparto prevista da TM-046.
+
+**Come scegliere fra soluzioni equivalenti?** Criterio di prova della
+demo da verificare con il reparto. Simulare una rinuncia alla volta.
+Privilegiare la soluzione che elimina il conflitto, poi quella che
+migliora maggiormente la copertura. A parità suggerire di spostare la
+richiesta meno prioritaria, poi quella di chi ha ricevuto meno rifiuti
+e infine di chi ha ottenuto più giorni nei tre mesi precedenti.
+In caso di ulteriore parità mostrare tutte le opzioni equivalenti.
+Per ferie e giorni liberi singoli cercare una data nei sette giorni
+seguenti, solo fra le fasce configurate senza rischi rilevati.
+Se è già presente un incarico, mostrare eventuali sostituti.
+
+I suggerimenti non spostano richieste o incarichi. Il calcolo considera
+una fascia alla volta e non garantisce la copertura simultanea di più
+servizi. Il cambio di profilo simula più medici nello stesso archivio.
+Per account distinti e sincronizzazione servirà la fase Firebase.
+Prossimo confronto TM-053 sulle disposizioni ricevute dalla Direzione.

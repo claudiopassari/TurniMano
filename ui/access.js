@@ -40,7 +40,9 @@ export function portal(page, members) {
   const back = link('reparti', 'I miei reparti', 'arrow-left')
   const item = id => {
     const data = unit(id) ? summary(unit(id)) : wards[id]
-    return row(data[0], data.slice(1).join(' · '), 'hospital', id + '/oggi')
+    const hasPeople = unit(id)?.staff?.length
+    const page = hasPeople ? '/calendario/0/desiderata' : '/oggi'
+    return row(data[0], data.slice(1).join(' · '), 'hospital', id + page)
   }
   if (page === 'inviti') {
     return back + '<h1>Unisciti a un reparto</h1>' +

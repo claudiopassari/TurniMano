@@ -1,3 +1,5 @@
+import { calendarTabs, monthGrid, marker } from './month.js'
+import { wishPage } from './wishes.js'
 import { requestsPage } from './requests.js'
 import { activitiesPage } from './activities.js'
 import { daily, visibleSlots } from './planning.js'
@@ -5,7 +7,7 @@ import { personnel } from "./staff.js"
 import { unit } from '../database/registry.js'
 import { overview, guide } from './guide.js'
 import { sections, requests, shifts, people, activities } from '../database/demo.js'
-import { link, row, panel, format, dateAt, icon } from './common.js'
+import { link, row, panel, format, icon } from './common.js'
 
 const mobile = {
   oggi: ['Oggi', 'house'],
@@ -75,33 +77,23 @@ function calendar(id, day, mine, all) {
   const list = mine ? all.filter(x => x[4] === people[0]) : all
   const base = id + '/calendario/'
   const path = n => base + n + (mine ? '/me' : '')
-  const date = dateAt(day)
-  const first = day - date.getDate() + 1
-  const pad = (dateAt(first).getDay() + 6) % 7
-  let cells = '<div></div>'.repeat(pad)
-  let n = first
-  while (dateAt(n).getMonth() === date.getMonth()) {
+  const cell = (n, number) => {
     const count = item ? visibleSlots(item, n, mine).length
       : list.filter(x => x[0] === n).length
     const selected = n === day ? 'aria-current="date"' : ''
-    cells += `<a href="#${path(n)}" ${selected}
-      aria-label="${format(n)}, turni: ${count}">
-      ${n-first+1}${count ? '<em></em>' : ''}</a>`
-    n++
+    const mark = item && !mine ? marker(item, n) : null
+    const label = format(n) + ', turni: ' + count + (mark?.label || '')
+    return `<a href="#${path(n)}" ${selected} aria-label="${label}">
+      ${number}${count ? '<em></em>' : ''}${mark?.badge || ''}</a>`
   }
-  const month = format(day, { month: 'long', year: 'numeric' })
-  const arrow = (offset, direction, label) =>
-    `<a aria-label="${label}" href="#${path(offset)}">
-       ${icon('chevron-' + direction)}</a>`
-  const grid = `<section class="month"><div class="line">
-    ${arrow(first-1, 'left', 'Mese precedente')}
-    <h2>${month}</h2>${arrow(n, 'right', 'Mese successivo')}</div>
-    <div class="days">
-    ${'LMMGVSD'.split('').map(d => '<b>'+d+'</b>').join('')}
-    ${cells}</div><small>${item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'}</small>
-  </section>`
+  const note = item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'
+  const legend = item && !mine ? `<small>Numero · Desiderata &nbsp;
+    <b>!</b> Conflitto &nbsp; <b>?</b> Da verificare &nbsp; ✓ Valutate</small>` : ''
+  const grid = monthGrid(day, path, cell, legend + '<small>' + note + '</small>')
   const detail = item ? daily(item, day, mine) : panel(format(day), agenda(list, day)
     + link(path(0), 'Oggi', 'calendar-days'))
+  if (item) return calendarTabs(id, day, mine ? '/me' : '') +
+    `<div class="split dates localMonth">${grid}${detail}</div>`
   return `<div class="tabs">
     ${link(base + day, 'Reparto', '', mine ? '' : 'current')}
     ${link(base + day + '/me', 'I miei turni', '', mine ? 'current' : '')}
@@ -169,7 +161,9 @@ export function ward(page, id, offset, filter) {
   else if (page === 'calendario') {
     const day = Number(offset)
     const valid = Number.isInteger(day) && Math.abs(day) < 365000
-    content = calendar(id, valid ? day : 0, filter === 'me', items)
+    const offsetDay = valid ? day : 0
+    content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
+      : calendar(id, offsetDay, filter === 'me', items)
   } else content = preview(page, id, items)
 
   return `<div class="shell">

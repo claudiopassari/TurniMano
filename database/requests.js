@@ -38,7 +38,7 @@ export function prepare(unit, data) {
   const pref = preference(kind)
   if (pref) {
     ensure(policy(unit).preferences, 'Preferenze disattivate nel reparto.')
-    ensure(unit.tasks?.some(t => t.id === data.task), 'Seleziona un’attività.')
+    ensure(data.task === 0 || unit.tasks?.some(t => t.id === data.task), 'Seleziona un’attività.')
   }
   const task = pref ? data.task : 0
   const timed = kind !== 'holiday' && (data.from || data.to ||
@@ -50,9 +50,14 @@ export function prepare(unit, data) {
   const r = { person, kind, task, days, from, to, level,
     status: 'pending', granted: [], created: today(), history: [] }
   limitCheck(unit, r)
-  const conflict = entries(unit).some(other =>
-    live(other) && other.person === person && preference(other.kind) === pref
-    && collisions(r, other))
+  const conflict = entries(unit).some(other => {
+    if (!live(other) || other.person !== person) return false
+    const sameGroup = preference(other.kind) === pref
+    const wantsWork = kind === 'prefer' || other.kind === 'prefer'
+    if (!sameGroup && !wantsWork) return false
+    // Una preferenza di lavoro è incompatibile con un'assenza sovrapposta.
+    return collisions(sameGroup ? r : { ...r, task: 0 }, other)
+  })
   ensure(!conflict, 'Esiste già una richiesta sovrapposta. Verifica le date.')
   return r
 }
@@ -81,38 +86,44 @@ export function risks(unit, r) {
         absent.add(x.person)
       }
     }
-    const task = unit.tasks.find(t => t.id === slot.task)
-    const possible = []
-    const adjacent = nearby(unit, slot)
-    let count = 0
-    let autonomous = 0
-    let paired = false
-    let trainees = 0
-    for (const p of staff(unit)) {
-      if (absent.has(p.id)) continue
-      const state = suitability(unit, slot, p, adjacent)
-      if (state.errors.length) continue
-      if (state.autonomous) autonomous++
-      if (state.trainee) {
-        trainees++
-        if (ids.includes(p.id)) paired = true
-      }
-      if (!state.trainee || task.countTrainees) count++
-      if (!ids.includes(p.id)) possible.push({ person: p, state })
-    }
-    const need = Math.max(slot.rule.autonomy, paired ? 1 : 0)
-    if (!autonomous && task.countTrainees) count -= trainees
+    const estimate = capacity(unit, slot, absent)
+    const { count, short, alternatives } = estimate
     const booked = ids.includes(r.person)
-    const short = count < slot.rule.min || autonomous < need
-    if (booked || short) {
-      const alternatives = possible.filter(({ state }) => {
-        if (autonomous < need) return state.autonomous
-        return !state.trainee || (task.countTrainees && autonomous > 0)
-      })
-      result.push({ slot, booked, short, count, alternatives })
-    }
+    if (booked || short) result.push({ slot, booked, short, count, alternatives })
   }
   return result
+}
+
+// La stima del calendario e quella del modulo usano gli stessi criteri.
+export function capacity(unit, slot, absent) {
+  const ids = bookings(unit, slot).map(b => b.person)
+  const task = unit.tasks.find(t => t.id === slot.task)
+  const possible = []
+  const adjacent = nearby(unit, slot)
+  let count = 0
+  let autonomous = 0
+  let paired = false
+  let trainees = 0
+  for (const p of staff(unit)) {
+    if (absent.has(p.id)) continue
+    const state = suitability(unit, slot, p, adjacent)
+    if (state.errors.length) continue
+    if (state.autonomous) autonomous++
+    if (state.trainee) {
+      trainees++
+      if (ids.includes(p.id)) paired = true
+    }
+    if (!state.trainee || task.countTrainees) count++
+    if (!ids.includes(p.id)) possible.push({ person: p, state })
+  }
+  const need = Math.max(slot.rule.autonomy, paired ? 1 : 0)
+  if (!autonomous && task.countTrainees) count -= trainees
+  const missing = Math.max(0, slot.rule.min - count, need - autonomous)
+  const alternatives = possible.filter(({ state }) => {
+    if (autonomous < need) return state.autonomous
+    return !state.trainee || (task.countTrainees && autonomous > 0)
+  })
+  return { count, missing, short: missing > 0, alternatives, autonomous, need }
 }
 
 function log(r, action, actor) {

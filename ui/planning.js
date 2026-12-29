@@ -1,3 +1,6 @@
+import { review } from '../database/review.js'
+import { decide } from '../database/requests.js'
+import { reviewPanel } from './review.js'
 import { wishes, entries, effectiveDays, live, preference, touches } from '../database/availability.js'
 import { registry } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
@@ -117,6 +120,7 @@ export function daily(unit, offset, mine) {
   })
   const target = unit.id + '/richieste/' + (mine ? 'mie/' : 'reparto/') + day
   return panel(format(offset), `<div id="daily" data-day="${day}">
+    ${mine ? '' : reviewPanel(unit, review(unit, day, true))}
     <small>Prova locale · Nessuna pubblicazione o verifica normativa.</small>
     ${names.length ? `<small class="attention">Indisponibilità ·
       ${names.join(', ')}</small>` : ''}
@@ -149,11 +153,20 @@ export function bindPlanning(main, unit, render) {
     if (root.inert) return
     root.inert = true
     try {
-      await action()
+      const result = await action()
       if (!root.isConnected) return
       const top = window.scrollY
       render()
       window.scrollTo(0, top)
+      if (typeof result === 'string') {
+        const updated = document.querySelector('#daily')
+        const note = document.createElement('small')
+        note.setAttribute('role', 'status')
+        note.className = 'reviewResult'
+        note.textContent = 'Richiesta aggiornata · ' + result
+        updated.prepend(note)
+        note.scrollIntoView({ block: 'nearest' })
+      }
     } catch (issue) {
       root.inert = false
       error.textContent = issue.message
@@ -181,6 +194,12 @@ export function bindPlanning(main, unit, render) {
   }
   root.onclick = e => {
     const el = e.target
+    if (el.matches('[data-review]')) {
+      const action = el.dataset.review
+      const number = Number(el.closest('[data-pending]').dataset.pending)
+      if (action === 'declined' && !confirm('Rifiutare questa richiesta?')) return
+      return commit(() => decide(unit.id, number, action))
+    }
     if (el.id === 'holiday') return commit(() => toggleHoliday(unit.id, day))
     if (el.matches('[data-reset]')) return vary(el, null)
     if (el.matches('[data-skip]')) return vary(el, { skip: true })

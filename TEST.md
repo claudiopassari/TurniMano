@@ -209,3 +209,23 @@ normativi, regole individuali, gestione delle assenze e generazione.
 
 Le prove usano dati fittizi e profili simulati nel browser. Non verificano
 autorizzazioni reali, conteggi contrattuali o conformità normativa.
+
+## 0.10.0 · TM-073 e TM-074
+
+- Su Chromium, Firefox e WebKit, `tests/wishes.py` conta cinque clic
+  dal calendario di reparto per tre ferie non consecutive con profilo
+  già collegato. Da Desiderata bastano il tipo e i tre giorni.
+  Verificati sette tocchi consecutivi, cambio mese, ricarica, ritiro,
+  protezione dell'accordo, permesso notturno, cambio profilo e regole.
+- Con tre medici e minimo due, il secondo assente genera l'avviso.
+  Il test controlla la proposta in base alla priorità, il rifiuto
+  e l'accordo interno nello stesso calendario. Senza fasce si indica
+  che la copertura resta da verificare.
+- Ripetuti `tests/activities.py` e `tests/leave.py` sui tre motori.
+  In Chromium anche `tests/feedback.py` e `tests/layout.py`.
+- Node. `tests/review.js` copre anche parità, ordine di arrivo,
+  storico, data alternativa, notte e protezione degli esiti acquisiti.
+  Ripetuti periods.js, agenda.js e availability.js.
+- axe-core in Chromium. Nessuna violazione segnalata nelle cinque
+  viste controllate fra 320 e 1240 px. La simulazione non sostituisce
+  prove su telefoni fisici, Edge, Safari o account reali.

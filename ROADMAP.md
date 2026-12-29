@@ -46,8 +46,10 @@
 | 0.9.0 | TM-047 · Visibilità | Vista personale simulata | Conteggio anonimo iniziale, modalità privata o condivisa |
 | 0.9.0 | TM-048 e TM-049 · Conflitti e priorità | Implementati | Stima, incarichi protetti, storico e limiti mensili |
 | 0.9.0 | TM-050–052 · Saldi indicativi | Demo personale | Ferie, permessi e recuperi. Straordinari rinviati |
-| Prossimo confronto | TM-059–064 · Preparazione del generatore | Da validare | Regole operative e soglie prima della generazione |
-| Pianificazione | TM-053 · Direttive e attività residue | Inserimento manuale locale | Importazione PDF e generazione residua da implementare |
+| 0.10.0 · Raccolta | TM-073 e TM-074 · Calendario personale | Demo locale | Tutti i medici, compreso il responsabile, inseriscono le proprie desiderata. Profili simulati nella demo |
+| 0.10.0 · Conflitti | TM-048, TM-049 e TM-074 · Calendario di reparto | Stima per fascia | Proposta automatica e decisione del responsabile. Segue la trascrizione sul foglio cartaceo |
+| 3 · Direzione | TM-053 · Turni ricevuti | Inserimento manuale locale | Verificare l'inserimento manuale e sviluppare l'importazione controllata del PDF |
+| 4 · Turni residui | TM-059–064 · Preparazione del generatore | Da validare | Pianificare solo ciò che la Direzione lascia da assegnare |
 | Attività | TM-054 e TM-055 · Configurazione per sede | 0.8.0 locale | Nome, sigla, colore e sedi. Ambulatori distinti |
 | Attività | TM-056 · Orari | 0.8.0 locale | Programmazione libera e ricorrente, eccezioni e festivi |
 | Attività | TM-057 · Fabbisogni | 0.8.0 locale | Copertura minima e affiancamenti per attività |

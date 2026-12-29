@@ -1,9 +1,26 @@
-# TurniMano · 0.9.0
+# TurniMano · 0.10.0
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.9.0
+## Prova della versione 0.10.0
+
+Per provare **Desiderata**, apri un reparto locale con personale da
+[I miei reparti](https://claudiopassari.github.io/TurniMano/#reparti).
+Scegli una volta il profilo demo. Tocca Ferie, poi il 3, l'8 e il 15.
+La scelta si salva subito nel browser. Tocca di nuovo lo stesso giorno
+con lo stesso tipo per ritirare una richiesta giornaliera in attesa.
+Ogni giorno selezionato conta come una richiesta. Le richieste di più
+giorni come unico periodo restano disponibili in Richieste.
+
+Scegli **Reparto** per vedere il mese e tocca una data. Il numero indica
+le desiderata. Un punto esclamativo indica un possibile conflitto e un
+punto interrogativo una copertura da verificare. Puoi concordare le
+ferie, accogliere un giorno libero o rifiutare una richiesta. Una proposta
+di data alternativa non sposta mai una richiesta. Tutte le decisioni
+restano locali. Per provare un altro medico cambia il profilo demo.
+
+### Primo reparto
 
 Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
 Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
@@ -14,8 +31,7 @@ esistenti. In Modifica reparto potrai gestire le chiusure e le riaperture.
 Inserisci il nome, l'eventuale acronimo e scegli fra Responsabile del reparto
 e Delegato del reparto.
 
-Nei [reparti locali](https://claudiopassari.github.io/TurniMano/#reparti)
-si apre Personale. Digita cognome e nome, poi premi + o Invio.
+Alla creazione si apre Personale. Digita cognome e nome, poi premi + o Invio.
 Con Tab passi da un campo all'altro. Dopo l'aggiunta puoi digitare
 subito il cognome successivo. Se hai un elenco, incolla due colonne
 da Excel nel primo campo, controlla l'anteprima e conferma.
@@ -88,7 +104,7 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
    Il prototipo non verifica tutti i vincoli individuali o
    i limiti legali o contrattuali. Nessuna pubblicazione ufficiale.
 
-## Richieste e assenze
+## Richieste avanzate e assenze
 
 Apri un reparto locale e scegli **Richieste**. In **Reparto** seleziona
 un medico, il tipo e la data. Se serve attiva Più giorni o Fascia oraria.
@@ -123,9 +139,11 @@ Non vengono inviati messaggi o richieste a persone o enti esterni.
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.9.0. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.10.0. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
+- ui/month.js disegna il mese. ui/wishes.js gestisce i tocchi,
+  ui/review.js mostra le alternative calcolate da database/review.js.
 - ui/create.js gestisce il modulo, ui/entity-search.js la ricerca,
   ui/removal.js la conferma di eliminazione e ui/guide.js le impostazioni.
   ui/profiles.js gestisce le qualifiche, database/qualifications.js

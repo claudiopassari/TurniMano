@@ -1,3 +1,4 @@
+import { bindWishes, resetBrush } from './wishes.js'
 import { bindRequests } from './requests.js'
 import { bindActivities } from './activities.js'
 import { bindPlanning } from './planning.js'
@@ -8,7 +9,7 @@ import { connect, unit, remember, registry } from '../database/registry.js'
 import { form, bindForm } from './create.js'
 import { summary } from './guide.js'
 import { wards, sections } from '../database/demo.js'
-import { icon, link } from './common.js'
+import { icon, link, escape as esc } from './common.js'
 import { login, portal } from './access.js'
 import { ward } from './ward.js'
 
@@ -20,9 +21,15 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.9.0</small>'
+  let tools = '<small>Demo · v0.10.0</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
+    const me = unit(id)?.staff?.find(p => p.mine)
+    if (me) {
+      const label = esc(me.first + ' ' + me.last)
+      tools = link(id + '/personale/' + me.id, '<span>' + label + '</span>',
+        'user-round', 'account')
+    }
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
     tools = link('reparti',
       `<span>${name}<small>${site} · ${role}</small></span>`,
@@ -83,7 +90,11 @@ function render() {
   window.scrollTo(0, 0)
   if (item && page === 'richieste') bindRequests(main, item, render)
   if (item && page === 'attivita') bindActivities(main, item)
-  if (item && page === 'calendario') bindPlanning(main, item, render)
+  if (main.querySelector('#wishBoard')) bindWishes(main, item, render)
+  else {
+    resetBrush()
+    if (item && page === 'calendario') bindPlanning(main, item, render)
+  }
   if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)
 }
 

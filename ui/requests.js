@@ -20,9 +20,8 @@ function content(unit, view, day, state) {
   const me = view === 'mie' ? personal(unit) : null
   if (view === 'mie' && !me) {
     return `<section><h2>Collega il tuo profilo demo</h2>
-      <p>Apri il tuo nome in Personale. In «Recapiti, profilo e foto»
-      seleziona «Collega al mio profilo demo» e salva la scheda.</p>
-      ${link(unit.id + '/personale', 'Apri Personale', 'users')}</section>`
+      <p>In Desiderata scegli il tuo nome una sola volta.</p>
+      ${link(unit.id + '/calendario/0/desiderata', 'Apri Desiderata', 'calendar-days')}</section>`
   }
   if (!staff(unit).length) {
     return `<section>Aggiungi prima un medico al reparto.
