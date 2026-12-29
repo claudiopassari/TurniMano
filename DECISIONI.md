@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 41 · 29 dicembre 2026 · Versione 0.5
+Revisione 42 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -880,3 +880,20 @@ basati sul nome. Verificare che un secondo import non duplichi le schede.
 **Domanda aperta.** Cosa serve per salvare una scheda? Si propongono
 nome e cognome, sigla univoca suggerita e modificabile, qualifica
 completabile in seguito. Email necessaria per l'invito.
+
+### TM-042 · Scheda personale 6.1 approvata
+
+**Decisione.** Per salvare bastano nome e cognome, anche composti.
+Sigla automatica univoca nel reparto e modificabile. Qualifica integrabile
+in seguito. Titolo, matricola, telefono e foto facoltativi. In assenza
+di foto mostrare le iniziali. Email necessaria per invitare il collega.
+Telefono visibile ai colleghi solo con il consenso dell'interessato.
+Esclusi codice fiscale, residenza, sesso e data di nascita.
+
+**Prove previste.** Distinguere omonimi e verificare che la revoca
+del consenso nasconda il numero anche nelle viste condivise.
+
+**6.2 in discussione.** Quante ore deve pianificare il reparto per
+ogni medico? Proposta di un valore settimanale comune modificabile
+per persona e periodo, con sedi ammesse e date di partecipazione.
+Chiarire come conteggiare i turni PS già assegnati per evitare doppi conteggi.
