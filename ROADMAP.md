@@ -43,7 +43,8 @@
 | Pianificazione | TM-053 · Direttive e attività residue | Logica approvata | Verificare importazione PDF |
 | Attività | TM-054 e TM-055 · Configurazione per sede | 7.1 approvata | Nome, sigla, colore e sedi. Ambulatori distinti |
 | Attività | TM-056 · Orari | 7.2 approvata | Programmazione libera e ricorrente, eccezioni e festivi |
-| Attività | 7.3 · Fabbisogni | In discussione | Definire copertura minima e conteggio degli affiancamenti |
+| Attività | TM-057 · Fabbisogni | 7.3 approvata | Copertura minima e affiancamenti per attività |
+| Attività | 7.4 · Compatibilità | In discussione | Verificare sovrapposizioni consentite |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |

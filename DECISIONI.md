@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 56 · 29 dicembre 2026 · Versione 0.5
+Revisione 57 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1085,3 +1085,21 @@ massimo e requisiti di qualifica e autonomia. Contare una sola volta
 ogni medico già assegnato, anche dalla direzione. Chi è in affiancamento
 può concorrere al minimo o deve essere aggiuntivo? Rendere la scelta
 configurabile per attività, rispettando sempre TM-044.
+
+### TM-057 · Fabbisogni, 7.3 approvata
+
+**Decisione.** Per attività, sede e fascia oraria indicare il minimo
+di medici, il massimo facoltativo e gli eventuali requisiti di qualifica,
+abilitazione e autonomia. Contare una volta i medici già assegnati
+dalla direzione. Per ogni attività scegliere se chi è in affiancamento
+concorre al minimo o è aggiuntivo. Resta obbligatoria la presenza
+di un medico autonomo per l'intero affiancamento secondo TM-044.
+
+**Verifica.** Con minimo due e almeno un autonomo, un autonomo e un
+medico in affiancamento coprono il minimo solo se la regola lo consente.
+
+**Proposta 7.4.** Escludere sovrapposizioni automatiche per lo stesso
+medico salvo coppie di attività espressamente compatibili. Escludere
+sempre la presenza fisica simultanea in sedi diverse. Segnalare
+conflitti tra direttive ufficiali senza alterarle. Quali eccezioni
+sono effettivamente previste in reparto?
