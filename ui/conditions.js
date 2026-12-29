@@ -1,5 +1,6 @@
+import { byName } from '../database/qualifications.js'
 import { registry, today } from '../database/registry.js'
-import { statuses, places, limits, saveSettings } from '../database/people.js'
+import { clean, statuses, places, limits, saveSettings } from '../database/people.js'
 import { escape as esc } from './common.js'
 import {
   input, select, period, dates, actions, onSave, value,
@@ -155,14 +156,22 @@ export function bindConditions(form, unit) {
   refresh()
   rules.onchange = refresh
   form.querySelector('#moreRules').addEventListener('click', refresh)
-  form.elements.profile.onchange = () => {
-    const id = value(form, 'profile')
+  const field = form.elements.profile
+  field.oninput = () => {
+    const name = clean(field.value)
+    const role = name && byName(unit, name)
+    const id = role?.id
+    const hint = form.querySelector('#qualificationHint')
+    if (!name) hint.textContent = ''
+    else if (!role) hint.textContent = 'Sarà aggiunta al reparto al salvataggio.'
+    else hint.textContent = role.active ? 'Già nel reparto' : 'Qualifica inattiva'
     const fields = form.querySelectorAll('#inherited small')
     fields.forEach((f, i) => {
       const task = unit.tasks[i]
       f.textContent = task.name + ' · ' + (task.defaults[id] || statuses[0])
     })
   }
+  field.oninput()
 }
 
 function readRule(row) {

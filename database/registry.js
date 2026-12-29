@@ -54,6 +54,8 @@ export function transaction(change) {
     }
     read.onsuccess = () => {
       state = read.result || initial()
+      // Riserva i reparti demo e non riciclare mai gli ID eliminati.
+      state.nextUnit ??= Math.max(2, ...state.units.map(u => u.id)) + 1
       // Migrazione 0.4. I due codici di esempio restano riservati.
       if (!state.localEntities) {
         const used = new Set(state.units.flatMap(u => u.periods.map(p => p.site)))
@@ -87,7 +89,7 @@ export function entity(id) {
 
 export function siteNames(record, date = today()) {
   const active = record.periods.filter(p =>
-    p.start <= date && (!p.end || date <= p.end))
+    (!p.start || p.start <= date) && (!p.end || date <= p.end))
   return active.map(p => registry.sites.find(s => s.id === p.site).name)
     .join(' · ') || 'Nessuna sede attiva oggi'
 }
@@ -100,7 +102,7 @@ export function ensure(condition, message) {
 function periods(state, input, previous) {
   const result = []
   for (const { name, start, end } of input.periods) {
-    ensure(key(name) && start && (!end || end >= start),
+    ensure(key(name) && (!end || !start || end >= start),
       'Controlla nome, apertura e ultimo giorno di attività.')
     let site = state.sites.find(s =>
       s.entity === input.entity && key(s.name) === key(name))
@@ -133,7 +135,7 @@ export function saveUnit(input, id) {
       && u.id !== id && key(u.name) === key(input.name))
     ensure(!duplicate, 'Reparto già presente. Aprilo da I miei reparti.')
     const item = current || {
-      id: state.units.length + 3, step: 1, owner: 'demo',
+      id: state.nextUnit++, step: 2, owner: 'demo',
       config: {}
     }
     item.version = (item.version || 0) + 1
@@ -144,6 +146,15 @@ export function saveUnit(input, id) {
     item.periods = periods(state, input, current?.periods)
     if (!current) state.units.push(item)
     return item.id
+  })
+}
+
+export function deleteUnit(id) {
+  return transaction(state => {
+    const target = state.units.find(u => u.id === id)
+    ensure(target && id >= 3, 'Reparto locale non disponibile.')
+    // I presidi e gli enti sono condivisi. Le schede appartengono al reparto.
+    state.units = state.units.filter(u => u.id !== id)
   })
 }
 
@@ -184,6 +195,6 @@ export function saveProfiles(id, rows) {
     item.profileHistory.push({
       date: new Date().toISOString(), profiles: item.profiles
     })
-    item.step = profiles.some(r => r.active) ? 2 : 1
+    item.step = 2
   })
 }

@@ -4,7 +4,8 @@ import { escape as esc, link, panel, row } from './common.js'
 
 const stages = [
   ['Reparto e sedi', 'settings', 'Modifica i dati salvati.'],
-  ['Qualifiche', 'users', 'Definisci le figure professionali del reparto.'],
+  // L'indice 1 resta riservato ai vecchi collegamenti alle qualifiche.
+  null,
   ['Personale', 'users', 'Inserisci i collaboratori e le loro competenze.'],
   ['Attività', 'stethoscope', 'Indica le attività per ciascun presidio.'],
   ['Orari e fabbisogni', 'clock', 'Definisci fasce e presenze minime.'],
@@ -14,16 +15,16 @@ const stages = [
 
 export function summary(item) {
   const name = item.name + (item.code ? ' · ' + item.code : '')
-  return [esc(name), esc(siteNames(item)), esc(item.role)]
+  const role = item.role === 'Amministratore'
+    ? 'Delegato del reparto' : 'Responsabile del reparto'
+  return [esc(name), esc(siteNames(item)), role]
 }
 
 export function overview(item) {
-  const step = item.step
-  const roles = item.profiles?.filter(p => p.active).length || 0
+  const step = Math.max(2, item.step || 2)
   const people = item.staff?.length || 0
-  const done = Number(roles > 0) + Number(people > 0)
-  const counts = [roles === 1 ? "1 attiva" : roles + " attive",
-    people === 1 ? "1 scheda" : people + " schede"]
+  const count = people === 1 ? '1 scheda' : people + ' schede'
+  const staff = item.id + '/personale'
   const route = item.id + '/guida/'
   return `<section class="next">
     <div class="label">Salvato su questo dispositivo</div>
@@ -31,15 +32,21 @@ export function overview(item) {
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
     ${link('modifica/' + item.id, 'Modifica reparto', 'settings')}
   </section>` + panel('Configura il reparto', `
-    <progress max="6" value="${done}" aria-label="Configurazione"></progress>
-    <p>${done} di 6 sezioni avviate · Puoi completarle in più momenti.</p>
-    ${link(route + step, 'Riprendi · ' + stages[step][0], 'arrow-right', 'primary')}
-    ${stages.slice(1).map(([name, icon], i) =>
-      row(name, counts[i] || "Anteprima", icon, route + (i+1))).join('')}`)
+    ${people ? link(route + step, 'Riprendi · ' + stages[step][0],
+      'arrow-right', 'primary') : `
+      <p>Inizia dal personale. Puoi indicare la qualifica in ogni scheda.</p>
+      <div class="tools">
+        ${link(staff + '/nuovo', 'Aggiungi persona', 'plus', 'primary')}
+        ${link(staff + '/importa', 'Importa Excel', 'clipboard-list', 'light')}
+      </div>`}
+    ${row('Personale', count, 'users', staff)}
+    ${stages.slice(3).map(([name, icon], i) =>
+      row(name, 'Anteprima', icon, route + (i+3))).join('')}`)
 }
 
 export function guide(item, step) {
   if (step === 1) return profiles(item)
+  if (step === 2) return '<h1>Configurazione</h1>' + overview(item)
   const [name, , intro] = stages[step]
   const { activity, hours, minimum } = item.config
   const route = item.id + '/guida/'
@@ -48,13 +55,13 @@ export function guide(item, step) {
   if (step === 3) example = item.tasks?.map(t => t.name).join(" · ") || activity || ""
   if (hours && step === 4) example = hours + ' · Minimo ' + minimum
   if (step === 6) example = 'Generazione in progettazione.'
-  return `<div class="label">Configurazione · ${step} di 6 · Anteprima</div>
+  return `<div class="label">Configurazione · ${step - 1} di 5 · Anteprima</div>
     <h1>${name}</h1>
     ${step === 3 ? link(item.id + "/personale/regole", "Configura abilitazioni", "users") : ""}
     ${panel(intro, `<strong>${esc(example)}</strong>
       <p>Modulo in progettazione. Puoi riprendere la guida da qui.</p>
       <div class="line">
-        ${link(step === 1 ? back : route + (step-1), 'Indietro', 'arrow-left')}
+        ${link(route + (step-1), 'Indietro', 'arrow-left')}
         ${step < 6 ? link(route + (step+1), 'Avanti', 'arrow-right', 'primary') : ''}
       </div>`)}
     ${link(back, 'Torna alla dashboard', 'house')}`

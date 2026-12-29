@@ -35,6 +35,7 @@
 | 0.6–0.7 | TM-043 · Ore e sedi | Impostazioni locali | Verificare il criterio PS effettivo prima dei conteggi |
 | 0.6–0.7 | TM-044 · Abilitazioni | Configurabili | Regole per qualifica ed eccezioni individuali. Controlli sui turni futuri |
 | 0.6–0.7 | TM-065 · Collaudo | Chromium, Firefox e WebKit | Verificare su dispositivi fisici e browser di destinazione |
+| 0.7.1 | TM-066 · Creazione e primo medico | Implementata in locale | Scelta ente, presidi senza date, due ruoli, qualifiche nella scheda ed eliminazione singola locale |
 | 0.8 proposta | TM-055 · Attività per sede | Prossimo confronto | Estendere le attività mantenendo abilitazioni e identificativi |
 | Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |

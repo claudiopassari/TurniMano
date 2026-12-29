@@ -1,4 +1,5 @@
 // Anagrafica locale. Nessuna dipendenza da account o componenti grafici.
+import { assignQualification } from './qualifications.js'
 import { ensure, key, today, transaction } from './registry.js'
 
 export const statuses = ['Da verificare', 'Autonomo',
@@ -147,9 +148,14 @@ export function editUnit(id, update) {
 export function savePeople(id, entries) {
   return editUnit(id, unit => {
     unit.staff ??= []
-    for (const { person, confirmed } of entries) {
+    const previous = unit.profiles
+    for (const { person: input, confirmed, qualification } of entries) {
+      const person = { ...input }
       const current = unit.staff.find(p => p.id === person.id)
       ensure(!person.id || current, 'Scheda non disponibile.')
+      if (qualification !== undefined) {
+        person.profile = assignQualification(unit, qualification, current?.profile)
+      }
       const others = unit.staff.filter(p => p.id !== person.id)
       validatePerson(unit, person, others, confirmed)
       const record = {
@@ -166,6 +172,12 @@ export function savePeople(id, entries) {
       })
       if (current) Object.assign(current, record)
       else unit.staff.push(record)
+    }
+    if (unit.profiles !== previous) {
+      unit.profileHistory ??= []
+      unit.profileHistory.push({
+        date: new Date().toISOString(), profiles: unit.profiles
+      })
     }
     unit.step = 2
   })

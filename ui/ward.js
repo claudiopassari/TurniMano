@@ -137,7 +137,7 @@ export function ward(page, id, offset, filter) {
   if (item && page === 'guida') {
     const step = Number(offset)
     return `<div class="portal"><main>${guide(item,
-      Number.isInteger(step) && step > 0 && step < 7 ? step : item.step
+      Number.isInteger(step) && step > 0 && step < 7 ? step : Math.max(2, item.step || 2)
     )}</main></div>`
   }
   if (item && ['oggi', 'impostazioni'].includes(page)) content = overview(item)

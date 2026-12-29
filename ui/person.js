@@ -1,15 +1,23 @@
 import {
   clean, uniqueCode, staff, savePeople, fullName, sameName
 } from '../database/people.js'
+import { suggestions } from '../database/qualifications.js'
 import { escape as esc } from './common.js'
-import { value, input, select, period, dates, actions, onSave } from './fields.js'
+import { value, input, period, dates, actions, onSave } from './fields.js'
 import { conditions, bindConditions, readConditions } from './conditions.js'
 
 function details(unit, p) {
-  const options = (unit.profiles || []).filter(r => r.active || r.id === p.profile)
-    .map(r => [r.id, r.name + (r.active ? '' : ' · inattiva')])
-  const profile = select('Qualifica', 'profile',
-    [['', 'Da completare'], ...options], p.profile || '')
+  const saved = unit.profiles || []
+  const current = saved.find(r => r.id === p.profile)
+  const options = [...saved.filter(r => r.active), ...suggestions(unit)]
+    .map(r => `<option value="${esc(r.name)}"></option>`)
+  const profile = `<label>Qualifica (facoltativa)
+    <input name="profile" value="${esc(current?.name || '')}"
+      placeholder="Scegli o scrivi" list="jobTitles" maxlength="80"
+      aria-describedby="qualificationHint">
+    <datalist id="jobTitles">${options.join('')}</datalist>
+    <small role="status" id="qualificationHint"></small>
+  </label>`
   return `<section>
     <h2>Dati personali</h2>
     <p>Per iniziare bastano nome e cognome. Usa solo dati di prova.</p>
@@ -155,13 +163,15 @@ export function bindPerson(form, unit, person) {
     const record = {
       id: person?.id, first, last, photo: photo(),
       code: get('code') || uniqueCode(first, last, others),
-      profile: Number(get('profile')), title: get('title'),
+      title: get('title'),
       serial: get('serial'), email: get('email').toLowerCase(),
       phone: get('phone'), consent: Boolean(get('phone')) && fields.consent.checked,
       mine: fields.mine.checked, ...dates(form), ...readConditions(form, unit)
     }
     const confirmed = fields.confirmName.checked ||
       (person && fullName(record) === fullName(person))
-    return savePeople(unit.id, [{ person: record, confirmed }])
+    return savePeople(unit.id, [{
+      person: record, confirmed, qualification: get('profile')
+    }])
   })
 }

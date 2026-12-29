@@ -1,10 +1,7 @@
-import { key, saveProfiles } from '../database/registry.js'
+import { saveProfiles } from '../database/registry.js'
 import { escape as esc, link } from './common.js'
 
-const defaults = [
-  'Dirigente medico', 'Medico specializzando', 'Infermiere',
-  'Coordinatore infermieristico', 'OSS', 'Fisioterapista'
-]
+import { defaults, suggestions } from '../database/qualifications.js'
 
 function field({ id, name, active }, saved = false) {
   return `<div class="profession" data-id="${id}" data-saved="${saved}">
@@ -17,13 +14,12 @@ function field({ id, name, active }, saved = false) {
 
 export function profiles(item) {
   const saved = item.profiles || []
-  const choices = defaults.map((name, i) => ({ id: i + 1, name }))
-    .filter(p => !saved.some(s => s.id === p.id || key(s.name) === key(p.name)))
-  return `<div class="label">Configurazione · 1 di 6</div>
+  const choices = suggestions(item)
+  return `<div class="label">Impostazioni del personale</div>
     <h1>Qualifiche</h1>
     <form id="profiles"><section>
-      <h2>Quali figure professionali lavorano nel reparto?</h2>
-      <p>Spunta le qualifiche attive. Puoi cambiare i nomi o togliere
+      <h2>Gestisci le qualifiche</h2>
+      <p>Le nuove qualifiche si aggiungono anche dalle schede. Puoi cambiare i nomi o togliere
         la spunta per disattivare una qualifica mantenendo lo storico.</p>
       <div id="professions">
         ${saved.map(p => field(p, true)).join('')}
@@ -31,7 +27,7 @@ export function profiles(item) {
       </div>
       <button type="button" class="light" id="custom">+ Altra qualifica</button>
       <p id="error" role="alert"></p>
-      <div class="line">${link(item.id + '/oggi', 'Annulla')}
+      <div class="line">${link(item.id + '/personale', 'Annulla')}
         <button id="confirm">Salva qualifiche</button>
       </div>
     </section></form>
@@ -68,7 +64,7 @@ export function bindProfiles(item) {
     button.disabled = true
     try {
       await saveProfiles(item.id, rows)
-      if (form.isConnected) location.replace('#' + item.id + '/oggi')
+      if (form.isConnected) location.replace('#' + item.id + '/personale')
     } catch (error) {
       form.querySelector('#error').textContent = error.message
       button.disabled = false

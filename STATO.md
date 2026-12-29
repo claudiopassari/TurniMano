@@ -4,10 +4,12 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.7 · Creazione guidata e personale**
+**Versione 0.7.1 · Creazione guidata e personale**
 
-Il lotto 0.6–0.7 permette di creare il reparto in quattro passaggi,
-definire qualifiche e aggiungere persone manualmente o da Excel.
+La creazione termina dopo ente, presidi, nome e ruolo. Il primo medico
+si aggiunge dalla dashboard. Le qualifiche nascono anche dalle schede
+e dalle righe Excel confermate. Ogni reparto locale può essere eliminato
+singolarmente.
 Orari, sedi, abilitazioni ed eccezioni sono configurabili. Account
 simulati e dati fittizi nel solo browser. I backup di prova riguardano
 solo le note. La generazione dei turni è ancora in progettazione.

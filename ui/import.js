@@ -1,3 +1,4 @@
+import { checkQualification } from '../database/qualifications.js'
 import { key, today } from '../database/registry.js'
 import {
   clean, staff, validatePerson, savePeople, uniqueCode, sameName, fullName
@@ -18,12 +19,13 @@ export function importForm(unit) {
       Sono obbligatori solo Nome e Cognome.</p>
     <button class="light" id="template" type="button">Scarica modello Excel</button>
     <p>Colonne facoltative: ${headers.slice(2).join(', ')}.
-      Usa le qualifiche attive del reparto. Le ore individuali
+      Le qualifiche nuove vengono aggiunte alla conferma. Le ore individuali
       decorrono da oggi. Per matricole e telefoni usa celle di testo.</p>
     <label>File .xlsx · massimo 2 MB
       <input id="book" type="file" accept=".xlsx"></label>
     <small>Solo nuove schede. Nessuna modifica alle persone già in elenco.</small>
     <p role="status" id="status"></p>
+    <p id="newRoles" hidden></p>
     <div id="preview"></div></section>
     ${actions(unit, 'Conferma importazione')}</form>`
 }
@@ -74,9 +76,8 @@ function parse(unit, rows) {
   return rows.slice(1).map(({ cells, n }) => {
     const data = columns.map(i => clean(cells[i] || ''))
     const [first, last, role, code, serial, email, weekly, title, phone] = data
-    const profile = unit.profiles?.find(p => p.active && key(p.name) === key(role))
     const person = {
-      first, last, serial, title, phone, profile: profile?.id || 0,
+      first, last, serial, title, phone, profile: 0,
       email: email.toLowerCase(), code: code || uniqueCode(first, last, others),
       start: '', end: '', rules: [], terms: []
     }
@@ -87,7 +88,7 @@ function parse(unit, rows) {
     const match = others.find(p => sameName(p, person))
     const result = { n, person, match, role }
     try {
-      if (role && !profile) throw Error('Qualifica non attiva nel reparto.')
+      person.profile = checkQualification(unit, role)
       if (phone.length > 40 || title.length > 30) {
         throw Error('Telefono o titolo troppo lungo.')
       }
@@ -116,6 +117,7 @@ function card({ n, person, role, error, match }) {
 
 export function bindImport(form, unit) {
   const status = form.querySelector('#status')
+  const newRoles = form.querySelector('#newRoles')
   const preview = form.querySelector('#preview')
   const file = form.querySelector('#book')
   const submit = form.querySelector('#submit')
@@ -126,7 +128,17 @@ export function bindImport(form, unit) {
     return rows.filter(r => !r.error && numbers.has(r.n))
   }
   function count() {
-    const n = selected().length
+    const chosen = selected()
+    const n = chosen.length
+    const names = new Map()
+    for (const { role, person } of chosen) {
+      if (role && !person.profile && !names.has(key(role))) {
+        names.set(key(role), role)
+      }
+    }
+    newRoles.hidden = !names.size
+    newRoles.textContent = 'Qualifiche da aggiungere · ' +
+      [...names.values()].join(', ')
     const errors = rows.filter(r => r.error).length
     status.textContent = `Selezione ${n} su ${rows.length} · Errori ${errors}`
     submit.disabled = !n
@@ -140,6 +152,7 @@ export function bindImport(form, unit) {
     const book = file.files[0]
     rows = []
     preview.replaceChildren()
+    newRoles.hidden = true
     form.querySelector('#error').textContent = ''
     submit.disabled = true
     if (!book) return
@@ -159,7 +172,7 @@ export function bindImport(form, unit) {
   }
   onSave(form, unit, () => {
     const entries = selected().map(r => ({
-      person: r.person, confirmed: Boolean(r.match)
+      person: r.person, confirmed: Boolean(r.match), qualification: r.role
     }))
     if (!entries.length) throw Error('Seleziona almeno una scheda.')
     return savePeople(unit.id, entries)

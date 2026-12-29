@@ -1,7 +1,7 @@
 import { summary } from './guide.js'
 import { unit, registry } from '../database/registry.js'
 import { wards } from '../database/demo.js'
-import { link, row, icon, panel } from './common.js'
+import { link, row, icon, panel, escape as esc } from './common.js'
 
 const stages = {
   accesso: ['Accedi', 'Usa il profilo di prova per esplorare i reparti.',
@@ -54,9 +54,15 @@ export function portal(page, members) {
       link('accesso', 'Esci dalla demo', 'log-out'))
   }
   const ids = registry?.units.map(item => item.id) || []
+  const local = ids.map(id => `<div class="localUnit">
+    ${item(id)}
+    <button class="removeUnit" data-delete="${id}"
+      aria-label="Elimina reparto ${esc(unit(id).name)}">Elimina reparto</button>
+    </div>`).join('')
   return `<div class="label">Area personale</div>
     <h1>I miei reparti</h1><p>Seleziona il reparto in cui lavorare.</p>
-    ${ids.length ? panel('Sul dispositivo', ids.map(item).join('')) : ''}
+    <div id="removalStatus" role="status"></div>
+    ${ids.length ? panel('In questo browser', local) : ''}
     ${panel('Reparti di esempio', Array.from(members, item).join(''))}
     <div class="line">
       ${link('crea', 'Crea reparto', 'plus', 'primary')}

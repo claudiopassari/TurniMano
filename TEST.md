@@ -81,3 +81,36 @@ node tests/periods.js
 
 Restano da provare Chrome, Edge, Firefox e Safari sui dispositivi reali.
 La simulazione su Linux non certifica compatibilità o accessibilità completa.
+
+## 0.7.1 · TM-066
+
+Con il server locale e le dipendenze della 0.7 eseguire per ogni motore
+sia il percorso TM-066 sia la suite del personale.
+
+```sh
+for browser in chromium firefox webkit
+do
+  python tests/feedback.py http://127.0.0.1:8781/ "$browser"
+  python tests/personnel.py http://127.0.0.1:8781/ "$browser"
+done
+```
+
+- Su Linux con Chromium 156, Firefox 153 e WebKit 26.5, verificato
+  il percorso a 360 px con tocco simulato e tastiera. Ricerca per tre
+  parole, modifica del testo dopo la scelta, presidi duplicati, due
+  ruoli senza preselezione, primo medico direttamente dalla dashboard.
+- Provate qualifiche con maiuscole diverse, annullamento della scheda,
+  qualifica disattivata e importazione con righe escluse. Le nuove
+  qualifiche sono riepilogate una volta ciascuna prima del salvataggio.
+- Annullamento e successiva conferma di eliminazione del secondo di tre
+  reparti. Una seconda finestra con conferma obsoleta rileva il conflitto.
+  Riapertura, verifica delle schede nel primo reparto e della sede comune
+  nel terzo. Il quarto reparto ottiene un nuovo identificativo.
+- In Chromium ripetuti i test di archivio, copie, migrazione, creazione,
+  modifica e layout. Controllo con Node dei periodi. Verifica visiva e
+  axe-core a 320 e 390 px su ricerca, selezione, presidi, ruolo, dashboard,
+  scheda personale, elenco reparti e conferma di eliminazione. Nessuna
+  violazione automatica segnalata nelle schermate esaminate.
+
+Restano da verificare i dispositivi fisici, in particolare la tastiera
+su Android e iOS, e i browser finali su Windows e macOS.

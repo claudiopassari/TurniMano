@@ -1,21 +1,35 @@
-# TurniMano · 0.7
+# TurniMano · 0.7.1
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova del lotto 0.6–0.7
+## Prova della versione 0.7.1
 
 Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
-Scegli o aggiungi l'ente, indica i presidi, il nome e il tuo ruolo.
-Dopo la creazione apri Qualifiche oppure vai direttamente in Personale.
-Per una prima scheda bastano nome e cognome. Salva prima di uscire.
-Le schede nei reparti dimostrativi sono esempi fissi.
+Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
+con un tocco oppure con le frecce e Invio. Il campo mostra il nome scelto
+e la conferma. Per cambiare ente modifica il testo e scegli di nuovo.
+Indica solo i presidi in cui opera il reparto. Puoi riutilizzare i nomi
+esistenti. In Modifica reparto potrai gestire le chiusure e le riaperture.
+Inserisci il nome, l'eventuale acronimo e scegli fra Responsabile del reparto
+e Delegato del reparto.
+
+Dalla dashboard scegli Aggiungi persona. Per una prima scheda bastano
+nome e cognome. Puoi scegliere o scrivere la qualifica. Se nuova, viene
+aggiunta al reparto quando salvi. Per rinominarla o disattivarla apri
+Personale → Qualifiche. Le schede dimostrative sono esempi fissi.
+
+Per rimuovere un reparto locale, in I miei reparti scegli Elimina reparto.
+Verifica il nome, l'ente e il numero di schede prima della conferma
+definitiva. Le altre unità, l'ente e i presidi rimangono disponibili.
+I reparti di esempio sono fissi e i backup delle note non recuperano
+un reparto eliminato.
 
 Per più persone scarica il modello in Personale → Importa Excel.
 Usa il primo foglio .xlsx, entro 2 MB, 1.000 persone e 50 colonne.
 Incolla valori senza formule. Conservali come testo per telefoni e
-matricole. Usa i nomi delle qualifiche attive. Controlla l'anteprima
-e conferma solo le righe desiderate. Gli omonimi sono deselezionati.
+matricole. Controlla le nuove qualifiche nell'anteprima e conferma solo
+le righe desiderate. Riattiva le qualifiche inattive prima di riutilizzarle. Gli omonimi sono deselezionati.
 L'importazione aggiunge nuove schede in una transazione unica.
 
 In Orari e abilitazioni scegli il valore comune, il criterio per le ore
@@ -26,11 +40,13 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.7. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.7.1. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js le dieci sezioni. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
-- ui/create.js gestisce il modulo, ui/profiles.js le qualifiche,
-  ui/guide.js la configurazione successiva in sei sezioni.
+- ui/create.js gestisce il modulo, ui/entity-search.js la ricerca,
+  ui/removal.js la conferma di eliminazione e ui/guide.js la dashboard.
+  ui/profiles.js gestisce le qualifiche, database/qualifications.js
+  applica gli stessi criteri per schede individuali e importazioni.
   La bozza resta nella scheda fino a chiusura, annullamento o conferma.
   database/registry.js salva in IndexedDB (TurniMano-reparti) sul dispositivo.
   La cancellazione dei dati del sito elimina anche i reparti. Nessuna

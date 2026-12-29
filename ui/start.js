@@ -1,3 +1,4 @@
+import { bindRemoval } from './removal.js'
 import { bindStaff } from "./staff.js"
 import { bindProfiles } from "./profiles.js"
 import { connect, unit, remember, registry } from '../database/registry.js'
@@ -16,7 +17,7 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.7</small>'
+  let tools = '<small>Demo · v0.7.1</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
@@ -56,12 +57,13 @@ function render() {
   }
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
+  if (route === 'reparti') bindRemoval(main, render)
   if (creating && registry) bindForm(edit)
   if (main.querySelector("#profiles")) bindProfiles(item)
   if (item && page === "personale") bindStaff(main, item, day)
   const step = page === "personale" ? 2 : Number(day)
   if (item && ["guida", "personale"].includes(page) && Number.isInteger(step)
-    && step > 0 && step < 7 && step !== item.step) {
+    && step > 1 && step < 7 && step !== item.step) {
     remember(id, step).catch(() => {
       main.insertAdjacentHTML('afterbegin',
         '<p role="alert">Posizione non salvata. Ricarica la pagina.</p>')

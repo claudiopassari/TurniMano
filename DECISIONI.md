@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 65 · 29 dicembre 2026 · Versione 0.7
+Revisione 66 · 29 dicembre 2026 · Versione 0.7.1
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1281,3 +1281,63 @@ per evitare che sia interpretata come cella vuota. I test sono in TEST.md.
 **Prossimo confronto.** TM-055, attività per sede. Riutilizzare gli
 identificativi delle attività già indicate per le abilitazioni e provare
 due sedi con fasce diverse senza perdere le eccezioni individuali.
+
+### TM-066 · Prova della 0.7 da smartphone
+
+Osservazioni ricevute. Le soluzioni proposte sono da confermare prima
+dello sviluppo. Priorità suggerita prima delle attività per presidio.
+
+**Dove vanno i reparti e come eliminarne uno?** La 0.7 li salva in
+IndexedDB nel profilo del browser. Manca l'eliminazione singola.
+Proposta per la demo locale in «I miei reparti» con nome del reparto,
+numero di schede coinvolte e conferma esplicita. Conservare ente,
+presidi condivisi e altri reparti. Evitare il riuso degli identificativi
+e la riapertura di bozze obsolete. Provare la cancellazione del secondo
+di tre reparti e la successiva creazione di un quarto.
+
+**Come riconoscere l'ente selezionato?** Richiesto un solo campo con
+ricerca per più parole ed elenco a discesa. Proposta di scelta esplicita
+anche con un solo risultato, denominazione completa nel campo e conferma
+visibile. Modificare il testo annulla la selezione. Provare nomi simili,
+tastiera, tocco e ritorno al passo precedente.
+
+**Servono le date per aggiungere un presidio?** Richiesto un elenco
+con aggiunta e rimozione durante la creazione. Proposta di considerare
+le sedi iniziali operative senza attribuire una data di apertura ignota.
+Gestire chiusure, riaperture e variazioni in modifica. Conservare le
+date già registrate e verificare una sede condivisa fra due reparti.
+
+**Chi crea il reparto?** Richieste due sole scelte. Propongo due opzioni
+visibili, «Responsabile del reparto» e «Delegato del reparto», senza
+preselezione. Il ruolo indica la funzione gestionale e resta distinto
+dalla professione. Verificare che i permessi esistenti restino invariati.
+
+**Perché configurare prima le qualifiche?** Richiesto di iniziare dalle
+persone. Qualifica facoltativa con suggerimenti e possibilità di crearla
+nella scheda. Al salvataggio aggiungerla all'elenco del reparto. Nessuna
+creazione se si annulla. Mantenere la gestione avanzata nelle impostazioni.
+Per Excel proporre le nuove qualifiche una sola volta in anteprima.
+Controllare duplicati, voci disattivate e regole associate alle precedenti.
+
+**Criterio di collaudo proposto.** Su smartphone partire da «Crea reparto»
+e arrivare al primo medico senza passare dalle impostazioni. Verificare
+che ogni scelta sia riconoscibile e correggibile anche tornando indietro.
+
+**TM-066 approvata · 0.7.1.** Il mandato riguarda la revisione in un
+unico lotto. Conservare il valore interno del ruolo per i reparti esistenti.
+Usare un progressivo persistente per i nuovi reparti. Altrimenti, dopo
+la cancellazione, il conteggio dei reparti può produrre un ID già in uso.
+Controllare la revisione anche in eliminazione. Inserire le nuove qualifiche
+nella stessa transazione delle schede per evitare voci orfane se il
+salvataggio fallisce. In caso di qualifica inattiva mantenere lo storico
+e richiedere la riattivazione esplicita per nuovi utilizzi.
+
+**Esito 0.7.1.** Implementate la selezione esplicita dell'ente con
+conferma nel campo, la creazione senza date per i presidi iniziali,
+le due scelte di ruolo e l'aggiunta delle qualifiche al salvataggio.
+La dashboard apre direttamente l'inserimento o l'importazione.
+La gestione delle qualifiche rimane in Personale. La cancellazione
+locale richiede una conferma che mostra ente, reparto e numero di schede.
+I presidi iniziali senza decorrenza sono considerati attivi fino a
+eventuale chiusura. Le decorrenze già registrate rimangono invariate.
+Prove e limiti in TEST.md. Prossimo confronto previsto su TM-055.
