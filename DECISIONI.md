@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 53 · 29 dicembre 2026 · Versione 0.5
+Revisione 54 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1025,11 +1025,29 @@ eventuali eccedenze delle ore pianificate.
 
 **Decisione.** La provenienza riguarda la singola disposizione e può
 variare nel tempo anche per la stessa attività. Il reparto registra
-le direttive e i relativi giustificativi manualmente o, se possibile,
+le voci di calendario disposte dalla direzione manualmente o, se possibile,
 da PDF. Una funzione separata pianifica quanto resta da assegnare.
 Se la direzione ha già disposto tutto, non generare ulteriori turni.
 Resta escluso il portale della direzione nella 1.0.
 
 **Verifica proposta.** Controllare le voci importate prima di confermarle,
 segnalare codici sconosciuti e duplicati e proteggere le assegnazioni
-ufficiali. Chiarire quali voci sono chiamate giustificativi.
+ufficiali. Vedi TM-054 per il glossario.
+
+### TM-054 · Glossario del calendario
+
+**Decisione.** Voce di calendario è il termine generale per gli elementi
+importati o inseriti a mano. La fonte della disposizione (direzione o
+reparto) è indipendente dal metodo di inserimento.
+
+- Attività — servizio da svolgere, come ambulatorio o guardia.
+- Turno — periodo di servizio con data, orario e sede.
+- Assegnazione — abbinamento di un medico a un turno e alla sua attività.
+- Riposo — periodo libero previsto dalla turnazione.
+- Assenza — periodo di assenza dal servizio, come ferie o permesso.
+- Giustificativo — causale o documento che giustifica un'assenza.
+- Desiderata — richieste da valutare, distinte dalle voci confermate.
+
+**Proposta 7.1.** Definire ogni attività una sola volta e configurare
+orari e fabbisogni per sede. Verificare che due sedi possano avere
+orari diversi per la stessa attività.
