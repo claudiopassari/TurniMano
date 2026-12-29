@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 57 · 29 dicembre 2026 · Versione 0.5
+Revisione 58 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1103,3 +1103,28 @@ medico salvo coppie di attività espressamente compatibili. Escludere
 sempre la presenza fisica simultanea in sedi diverse. Segnalare
 conflitti tra direttive ufficiali senza alterarle. Quali eccezioni
 sono effettivamente previste in reparto?
+
+### TM-058 · Compatibilità e trasferimenti, 7.4 approvata
+
+**Decisione.** Bloccare le sovrapposizioni per lo stesso medico salvo
+compatibilità esplicite tra attività. Vietare comunque la presenza fisica
+simultanea in sedi diverse. Prevedere tempi configurabili di trasferimento
+tra presidi. Gli esempi di compatibilità restano da validare.
+
+**Requisito.** Rispettare i limiti legali e contrattuali applicabili.
+Una compatibilità organizzativa non autorizza deroghe.
+
+**Proposta 7.5.** Verificare anche turni importati, modifiche e scambi,
+includendo i periodi adiacenti. Segnalare i conflitti ufficiali senza
+alterare la fonte. Bloccare la pubblicazione interna per violazioni
+accertate. Esplicitare controlli incompleti e gestire solo eccezioni
+documentate applicabili, con relativi recuperi.
+
+**Fonti da validare per ciascun profilo.** D.Lgs. 66/2003, artt. 4, 7,
+8, 9, 13 e 17. Per la dirigenza del SSN consultare il
+[CCNL 23 gennaio 2024](https://www.aranagenzia.it/documento_pubblico/contratto-collettivo-nazionale-di-lavoro-dellarea-sanita-triennio-2019-2021/),
+art. 27 e norme su guardia e pronta disponibilità, con il
+[rinnovo 2022–2024](https://www.aranagenzia.it/documento_pubblico/contratto-collettivo-nazionale-di-lavoro-dellarea-sanita-triennio-2022-2024/).
+Verificare il testo vigente e gli accordi applicabili prima di codificare.
+Provare una chiamata durante il riposo a cavallo del mese e una
+prestazione continuativa suddivisa tra attività differenti.
