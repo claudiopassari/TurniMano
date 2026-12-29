@@ -43,3 +43,11 @@ La prova usa Chromium e un profilo isolato. Verificare ricerca, recupero
 del modulo, sigla, date sovrapposte, cambio nome, copia del modello,
 separazione dei reparti, posizione della guida e conflitto tra schede.
 I test precedenti per note, ripristino e navigazione restano applicabili.
+
+## 0.5 · TM-039
+
+Su Chromium con profili temporanei, eseguire tests/units.py,
+tests/migration.py e tests/layout.py passando come argomento la URL
+del server locale. Verificati riuso degli enti, sedi pregresse, qualifiche,
+conflitto tra finestre e layout generale a 320, 390, 768 e 1280 px.
+Restano le prove sugli altri browser e sui dispositivi reali.

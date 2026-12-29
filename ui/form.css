@@ -63,3 +63,15 @@ button:disabled { opacity: .6; cursor: default }
 }
 #choices button { max-width: 100%; overflow-wrap: anywhere }
 #draftInfo { margin-top: 16px }
+.profession {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  border-top: 1px solid var(--edge);
+}
+.profession input[type=checkbox] {
+  width: 24px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+#custom { margin: 12px 0 20px }

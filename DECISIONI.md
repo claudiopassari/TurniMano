@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 38 · 29 dicembre 2026 · Versione 0.4
+Revisione 39 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -846,3 +846,13 @@ data della modifica, decorrenza ed eventuale scadenza.
 **Verifiche previste.** Controllare accessi dopo revoca della delega,
 riservatezza nelle esportazioni e validità alla data del turno.
 Una richiesta pendente lascia invariati i dati approvati.
+
+### TM-039 · Versione unica 0.5
+
+**Domanda.** Servono specializzazioni o distretti anatomici?
+**Scelta.** Rinviarli finché una copertura lo richiederà. Le future
+competenze saranno indipendenti dalle qualifiche. Unire sedi e qualifiche.
+**Rischi e rimedi.** Conservare i riferimenti alle sedi usate, riservare
+i vecchi codici e verificare i duplicati prima della scrittura. Conservare
+le revisioni delle qualifiche per reparto. In caso di conflitto tra schede
+interrompere il salvataggio e richiedere il ricaricamento.

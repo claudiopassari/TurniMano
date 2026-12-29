@@ -8,7 +8,11 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8790/'
 def create(page, name):
     page.goto(url + '#crea')
     page.fill('#query', 'Pini CTO')
-    page.click('#choices button:text("Pini")')
+    if name.startswith('Prova'):
+        expect(page.locator('#choices button')).to_have_count(0)
+        page.fill('#periods input[list]', 'Pini')
+    else:
+        page.click('#choices button:text("Pini")')
     page.fill('#name', name)
     page.select_option('#role', 'Amministratore')
 
@@ -20,7 +24,8 @@ def run(context):
     page.fill('#code', 'PN')
     page.locator('fieldset input[type=date]').first.fill('2020-01-01')
     page.select_option('#config', 'clinic')
-    page.click('#choices button:text("CTO")')
+    page.click('#add')
+    page.locator('#periods input[list]').last.fill('CTO')
     page.reload()
     expect(page.locator('fieldset')).to_have_count(2)
     page.click('#save')
@@ -76,11 +81,40 @@ def run(context):
     page.click('summary')
     page.fill('#missing', 'Ente simulato')
     page.click('#request')
-    expect(page.locator('#outcome')).to_contain_text('Salvata in locale')
+    expect(page.locator('#outcome')).to_contain_text('salvato in locale')
     page.click('#request')
-    expect(page.locator('#outcome')).to_contain_text('già salvata')
+    expect(page.locator('#outcome')).to_contain_text('già presente')
     page.goto(url + '#3/oggi')
     expect(page.locator('.switch')).to_contain_text('CTO · Pini')
+
+
+    page.goto(url + '#3/guida/1')
+    page.locator('.profession input[type=checkbox]').first.check()
+    page.click('#custom')
+    custom = page.locator('.profession input[type=text]').last
+    custom.fill('DIRIGENTE MEDICO')
+    page.click('#confirm')
+    expect(page.locator('#error')).to_contain_text('duplicata')
+    custom.fill('Tecnico')
+    page.click('#confirm')
+    expect(page.locator('progress')).to_have_attribute('value', '2')
+    page.reload()
+    page.click('a[href="#3/guida/1"]')
+    page.locator('.profession input[type=checkbox]').first.uncheck()
+    page.locator('.profession input[type=text]').nth(1).fill('Tecnico A')
+    page.click('#confirm')
+    page.wait_for_selector('progress')
+    page.goto(url + '#3/guida/1')
+    expect(page.locator('.profession input').first).not_to_be_checked()
+    expect(page.locator('.profession input[type=text]').nth(1)).to_have_value('Tecnico A')
+    page.goto(url + '#crea')
+    page.fill('#query', 'Ente simulato')
+    expect(page.locator('#entities')).to_have_value('locale-1')
+    page.fill('#periods input[list]', 'Sede nuova')
+    page.fill('#name', 'Unità locale')
+    page.select_option('#role', 'Responsabile')
+    page.click('#save')
+    expect(page.locator('.next')).to_contain_text('Ente simulato')
 
 
 with sync_playwright() as driver:

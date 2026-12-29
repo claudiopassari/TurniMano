@@ -1,3 +1,4 @@
+import { profiles } from "./profiles.js"
 import { entity, siteNames } from '../database/registry.js'
 import { escape as esc, link, panel, row } from './common.js'
 
@@ -18,6 +19,7 @@ export function summary(item) {
 
 export function overview(item) {
   const step = item.step
+  const done = item.profiles?.some(p => p.active) ? 2 : 1
   const route = item.id + '/guida/'
   return `<section class="next">
     <div class="label">Salvato su questo dispositivo</div>
@@ -25,14 +27,15 @@ export function overview(item) {
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
     ${link('modifica/' + item.id, 'Modifica reparto', 'settings')}
   </section>` + panel('Reparto in configurazione', `
-    <progress max="7" value="1" aria-label="1 passaggio completato"></progress>
-    <p>1 di 7 completato · I passaggi successivi sono in anteprima.</p>
+    <progress max="7" value="${done}" aria-label="Configurazione"></progress>
+    <p>${done} di 7 · Dal terzo passaggio in anteprima.</p>
     ${link(route + step, 'Riprendi · ' + stages[step][0], 'arrow-right', 'primary')}
     ${stages.slice(1).map(([name, icon], i) =>
       row(name, 'Passaggio ' + (i+2), icon, route + (i+1))).join('')}`)
 }
 
 export function guide(item, step) {
+  if (step === 1) return profiles(item)
   const [name, , intro] = stages[step]
   const { activity, hours, minimum } = item.config
   const route = item.id + '/guida/'

@@ -1,14 +1,15 @@
-# TurniMano · 0.4
+# TurniMano · 0.5
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.4. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.5. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js le dieci sezioni. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
-- ui/create.js gestisce il modulo, ui/guide.js le anteprime dei passi 2–7.
+- ui/create.js gestisce il modulo, ui/profiles.js le qualifiche,
+  ui/guide.js le anteprime dei passi 3–7.
   La bozza resta nella scheda fino a chiusura, annullamento o conferma.
   database/registry.js salva in IndexedDB (TurniMano-reparti) sul dispositivo.
   La cancellazione dei dati del sito elimina anche i reparti. Nessuna
@@ -64,7 +65,7 @@ mantenere il database v2 e la sua apertura compatibile con le copie.
 - In caso di conflitto ricaricare e confrontare di nuovo. Se manca spazio
   la scrittura è annullata. Non cancellare i dati del sito per liberarlo.
 
-## Catalogo dimostrativo 0.4
+## Catalogo dimostrativo 0.5
 
 [AgID, IPA Enti](https://indicepa.gov.it/ipa-dati/dataset/enti)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), estrazione
@@ -77,5 +78,5 @@ e comune vuoto. Le sedi operative sono inserite localmente per reparto.
 Per rigenerare enti.json usare dalla radice
 `python tools/catalog.py IPA-L7-L8.json Elenco-comuni-italiani.csv`
 con la lista JSON dei record IPA e il CSV ISTAT in codifica Latin-1.
-Le richieste di enti mancanti restano locali senza invio. La protezione
+Gli enti aggiunti sono utilizzabili in locale. La protezione
 dai duplicati riguarda lo stesso archivio locale e i nomi normalizzati.

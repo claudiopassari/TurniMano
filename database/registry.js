@@ -1,5 +1,5 @@
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
-let db
+let db, official
 export let registry
 export let catalog
 
@@ -16,10 +16,8 @@ export function today() {
 function initial() {
   return {
     revision: 0,
-    sites: [
-      { id: 1, entity: 'asstgp', name: 'Pini' },
-      { id: 2, entity: 'asstgp', name: 'CTO' }
-    ],
+    sites: [],
+    localEntities: [],
     units: [],
     requests: [],
     // Riservato ad incarichi futuri, senza concessione di permessi.
@@ -30,7 +28,7 @@ function initial() {
 export async function connect() {
   const response = await fetch(new URL('./enti.json', import.meta.url))
   if (!response.ok) throw new Error('catalog')
-  catalog = await response.json()
+  official = await response.json()
   db = await new Promise((resolve, reject) => {
     const req = indexedDB.open('TurniMano-reparti', 1)
     req.onupgradeneeded = () => req.result.createObjectStore('local')
@@ -51,10 +49,18 @@ function transaction(change) {
     tx.onabort = () => reject(reason || new Error('Salvataggio non riuscito.'))
     tx.oncomplete = () => {
       registry = state
+      catalog = official.concat(state.localEntities)
       resolve(result)
     }
     read.onsuccess = () => {
       state = read.result || initial()
+      // Migrazione 0.4. I due codici di esempio restano riservati.
+      if (!state.localEntities) {
+        const used = new Set(state.units.flatMap(u => u.periods.map(p => p.site)))
+        state.sites = state.sites.filter(s =>
+          s.id > 2 || s.entity !== 'asstgp' || used.has(s.id))
+        state.localEntities = []
+      }
       if (!change) return
       try {
         if (state.revision !== registry.revision) {
@@ -99,7 +105,8 @@ function periods(state, input, previous) {
     let site = state.sites.find(s =>
       s.entity === input.entity && key(s.name) === key(name))
     if (!site) {
-      site = { id: state.sites.length + 1, entity: input.entity, name }
+      const id = Math.max(2, ...state.sites.map(s => s.id)) + 1
+      site = { id, entity: input.entity, name }
       state.sites.push(site)
     }
     const overlap = result.some(p => p.site === site.id
@@ -146,13 +153,37 @@ export function remember(id, step) {
   })
 }
 
-export function requestEntity(name) {
+export function addEntity(name) {
   return transaction(state => {
     ensure(key(name), 'Indica la denominazione.')
     ensure(!catalog.some(e => key(e.name) === key(name)),
       'Ente già presente. Usa la ricerca.')
-    ensure(!state.requests.some(e => key(e) === key(name)),
-      'Richiesta già salvata.')
-    state.requests.push(name)
+    const id = 'locale-' + (state.localEntities.length + 1)
+    state.localEntities.push({ id, name, local: true })
+    return id
+  })
+}
+
+// Una revisione completa permette di ricostruire nomi e stati precedenti.
+export function saveProfiles(id, rows) {
+  return transaction(state => {
+    const item = state.units.find(u => u.id === id)
+    const names = new Set()
+    const profiles = rows.filter(r => r.active || r.saved)
+    for (const row of profiles) {
+      const name = key(row.name)
+      ensure(name, 'Inserisci un nome per ogni qualifica.')
+      ensure(!names.has(name), 'Qualifica duplicata. Controlla anche le inattive.')
+      names.add(name)
+    }
+    const previous = item.profiles || []
+    ensure(previous.every(p => profiles.some(r => r.id === p.id)),
+      'Disattiva le qualifiche già salvate per conservarne lo storico.')
+    item.profiles = profiles.map(({id, name, active}) => ({id, name, active}))
+    item.profileHistory ??= []
+    item.profileHistory.push({
+      date: new Date().toISOString(), profiles: item.profiles
+    })
+    item.step = profiles.some(r => r.active) ? 2 : 1
   })
 }

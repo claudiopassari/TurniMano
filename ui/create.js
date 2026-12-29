@@ -1,10 +1,10 @@
 import { draftFor } from '../database/form-draft.js'
 import {
-  registry, catalog, entity, key, requestEntity, today, saveUnit
+  registry, catalog, entity, key, addEntity, today, saveUnit
 } from '../database/registry.js'
 import { link, escape as esc } from './common.js'
 
-const options = values => Array.from(new Set(values)).sort()
+const options = values => Array.from(new Set(values.filter(Boolean))).sort()
   .map(value => `<option>${esc(value)}</option>`).join('')
 
 function search() {
@@ -18,9 +18,9 @@ function search() {
     <select id="entities" required></select>
     <p id="chosen" aria-live="polite"></p>
     <details><summary>Ente assente?</summary>
-    <p>La richiesta resta sul dispositivo. Nessun invio al gestore.</p>
+    <p>Aggiungi un ente solo su questo dispositivo. Potrai riutilizzarlo.</p>
     <label>Denominazione dell’ente<input id="missing" maxlength="160"></label>
-    <button id="request" type="button">Salva richiesta locale</button>
+    <button id="request" type="button">Aggiungi e seleziona</button>
     <p id="outcome" role="status">${registry.requests.map(esc).join(' · ')}</p>
     </details>`
 }
@@ -153,7 +153,7 @@ function setupSearch() {
       previous = select.value
     }
     get('chosen').textContent = e
-      ? e.name + ' · ' + e.province + ' · IPA ' + e.id
+      ? e.name + (e.local ? ' · Locale' : ' · ' + e.province + ' · IPA ' + e.id)
       : 'Seleziona un ente per aggiungere i presidi.'
   }
   region.onchange = () => {
@@ -165,8 +165,15 @@ function setupSearch() {
   get('query').oninput = province.onchange = filter
   get('request').onclick = async () => {
     try {
-      await requestEntity(get('missing').value.trim())
-      get('outcome').textContent = 'Salvata in locale · ' + registry.requests.join(' · ')
+      const id = await addEntity(get('missing').value.trim())
+      if (!select.isConnected) return
+      region.value = ''
+      get('query').value = ''
+      region.onchange()
+      select.value = id
+      select.onchange()
+      select.dispatchEvent(new Event('input', { bubbles: true }))
+      get('outcome').textContent = 'Ente salvato in locale e selezionato.'
     } catch (error) {
       get('outcome').textContent = error.message
     }

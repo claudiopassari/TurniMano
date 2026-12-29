@@ -1,3 +1,4 @@
+import { bindProfiles } from "./profiles.js"
 import { connect, unit, remember, registry } from '../database/registry.js'
 import { form, bindForm } from './create.js'
 import { summary } from './guide.js'
@@ -14,7 +15,7 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.4</small>'
+  let tools = '<small>Demo · v0.5</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
@@ -51,6 +52,7 @@ function render() {
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
   if (creating && registry) bindForm(edit)
+  if (main.querySelector("#profiles")) bindProfiles(item)
   const step = Number(day)
   if (item && page === 'guida' && Number.isInteger(step)
     && step > 0 && step < 7 && step !== item.step) {

@@ -25,10 +25,10 @@
 | Successivi | TM-010 · Avvio offline | Da pianificare | Riapertura senza rete su postazione predisposta |
 | 0.4 | TM-027 e TM-034 · Account e ruolo | Demo locale | Nome in barra e dichiarazione del ruolo |
 | 0.4 | TM-032 · Catalogo IPA | Parziale, 216 enti | Estendere copertura e convalidare gli enti prima della produzione |
-| 0.4.1 pianificata | TM-036 e TM-037 · Enti e sedi | Prima delle qualifiche | 216 enti, inserimento manuale con controllo duplicati, sedi senza preselezione e storico conservato |
+| 0.5 | TM-036 e TM-037 · Enti e sedi | Prima delle qualifiche | 216 enti, inserimento manuale con controllo duplicati, sedi senza preselezione e storico conservato |
 | 0.4 | TM-028 e TM-035 · Creazione guidata | Primo passo operativo | Modifica e ripresa della guida dal reparto |
 | 0.4 | TM-029 e TM-031 · Sedi | Locale | Periodi per reparto e riuso delle sedi. Chiusura globale futura |
-| 0.5 pianificata | TM-038 · Qualifiche | Secondo passo della guida | Configurazione per reparto |
+| 0.5 | TM-038 e TM-039 · Qualifiche | Secondo passo della guida | Configurazione per reparto |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
