@@ -45,7 +45,7 @@
 | Attività | TM-056 · Orari | 7.2 approvata | Programmazione libera e ricorrente, eccezioni e festivi |
 | Attività | TM-057 · Fabbisogni | 7.3 approvata | Copertura minima e affiancamenti per attività |
 | Attività | TM-058 · Compatibilità e trasferimenti | 7.4 approvata | Controllare sovrapposizioni ed eccezioni |
-| Regole | 7.5 · Limiti legali e contrattuali | In discussione | Validare fonti, profili, riposi e gestione delle violazioni |
+| Regole | TM-059 · 7.5 | Avvisi legali non bloccanti | Verificare fonti e profili. Definire il trattamento dei limiti contrattuali |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |

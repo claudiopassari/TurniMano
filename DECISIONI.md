@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 58 · 29 dicembre 2026 · Versione 0.5
+Revisione 59 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1116,8 +1116,8 @@ Una compatibilità organizzativa non autorizza deroghe.
 
 **Proposta 7.5.** Verificare anche turni importati, modifiche e scambi,
 includendo i periodi adiacenti. Segnalare i conflitti ufficiali senza
-alterare la fonte. Bloccare la pubblicazione interna per violazioni
-accertate. Esplicitare controlli incompleti e gestire solo eccezioni
+alterare la fonte. Proposta di blocco della pubblicazione superata da TM-059.
+Esplicitare controlli incompleti e gestire solo eccezioni
 documentate applicabili, con relativi recuperi.
 
 **Fonti da validare per ciascun profilo.** D.Lgs. 66/2003, artt. 4, 7,
@@ -1128,3 +1128,16 @@ art. 27 e norme su guardia e pronta disponibilità, con il
 Verificare il testo vigente e gli accordi applicabili prima di codificare.
 Provare una chiamata durante il riposo a cavallo del mese e una
 prestazione continuativa suddivisa tra attività differenti.
+
+### TM-059 · Avvisi sui limiti di legge, 7.5
+
+**Decisione.** Un possibile superamento di un limite di legge genera
+un messaggio senza impedire generazione, modifica, salvataggio, scambio
+o pubblicazione. Restano validi gli obblighi di legge. Proseguire
+non costituisce autorizzazione a derogare. Restano distinti i vincoli
+tecnici e organizzativi e la protezione delle direttive ricevute.
+
+**Proposta.** Indicare medico, turni, valore rilevato, soglia e fonte.
+Distinguere dati insufficienti da anomalie rilevate. Verificare che
+l'avviso resti consultabile dopo la pubblicazione e si aggiorni quando
+si correggono gli orari. Applicare lo stesso criterio ai limiti del CCNL?
