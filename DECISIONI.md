@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 39 · 29 dicembre 2026 · Versione 0.5
+Revisione 40 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -856,3 +856,13 @@ competenze saranno indipendenti dalle qualifiche. Unire sedi e qualifiche.
 i vecchi codici e verificare i duplicati prima della scrittura. Conservare
 le revisioni delle qualifiche per reparto. In caso di conflitto tra schede
 interrompere il salvataggio e richiedere il ricaricamento.
+
+### TM-040 · Creazione in quattro domande
+
+**Domanda.** Quando si può creare il reparto?
+**Decisione.** Dopo ente, presidi, nome con eventuale acronimo e ruolo
+del creatore, mostrare «Crea reparto». Si apre la dashboard.
+Le qualifiche avviano la configurazione della struttura. L'elenco può
+essere incompleto e si può integrare manualmente in più sessioni.
+**Verifica.** Creare senza qualifiche, riaprire dalla dashboard e
+aggiungere una figura in un secondo momento conservando le precedenti.
