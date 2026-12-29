@@ -47,7 +47,8 @@
 | Attività | TM-058 · Compatibilità e trasferimenti | 7.4 approvata | Controllare sovrapposizioni ed eccezioni |
 | Regole | TM-059 e TM-060 · 7.5 e 7.6 | Avvisi legali e contrattuali non bloccanti | Verificare fonti, profili e tre modalità delle regole interne |
 | Regole | TM-061 · 7.7 | Orientamento favorevole | Regole comuni e personalizzazioni individuali |
-| Equità | 7.8 · Periodo di confronto | Proposta | Valutare storico e assegnazioni ufficiali |
+| Equità | TM-062 · 7.8 | Approvata | Periodo mobile di tre mesi configurabile e turni ufficiali inclusi |
+| Equità | 7.9 · Pesi dei criteri | Proposta | Concordare priorità e personalizzazione |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |

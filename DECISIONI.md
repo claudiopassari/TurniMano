@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 61 · 29 dicembre 2026 · Versione 0.5
+Revisione 62 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1178,3 +1178,21 @@ se ogni regola sia personalizzabile singolarmente. Resta valida TM-060.
 conto di monte ore e periodo di servizio. Includere le assegnazioni
 ufficiali una sola volta e valutare separatamente notti, weekend e festivi.
 Considerare anche i mesi precedenti per evitare squilibri a ogni cambio mese?
+
+### TM-062 · Equità nella generazione automatica, 7.8 approvata
+
+**Decisione.** Confrontare i carichi dei medici abilitati su un periodo
+mobile configurabile, inizialmente di tre mesi. Considerare il monte ore
+individuale e il periodo di servizio. Includere una sola volta i turni
+assegnati dalla direzione. Distinguere ore, notti, fine settimana,
+festività e singole attività, comprese sala operatoria e ambulatorio.
+
+**Verifica.** Provare il cambio di mese, un medico appena entrato e
+una guardia ufficiale già presente in calendario. Evitare di attribuire
+al nuovo medico un arretrato relativo a mesi in cui era assente dal reparto.
+
+**Proposta 7.9.** A parità di copertura e nel rispetto dei vincoli,
+dare peso alto a equilibrio delle ore, notti, weekend e festivi,
+medio alla rotazione delle attività e basso alle preferenze facoltative.
+Tenere fuori dal punteggio le indisponibilità confermate. Consentire
+al responsabile di modificare i pesi e mostrare le ragioni della scelta.
