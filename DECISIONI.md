@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 44 · 29 dicembre 2026 · Versione 0.5
+Revisione 45 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -915,7 +915,7 @@ ore. Restano da verificare i valori e il criterio effettivo del reparto.
 Tutte le sedi sono consentite di base. Per persona e sede si può indicare
 consentita, preferenziale o esclusa, con decorrenza e scadenza facoltativa.
 
-### TM-044 · Abilitazioni e vincoli individuali, 6.3 · Proposta
+### TM-044 · Abilitazioni e vincoli individuali, 6.3 · Approvata
 
 **Domanda.** Quando serve confermare l'autonomia del singolo medico?
 Per attività ordinarie proporre regole per qualifica ed eccezioni
@@ -923,3 +923,19 @@ individuali. Se l'attività richiede abilitazione esplicita, un dato
 mancante impedisce l'assegnazione automatica e richiede verifica.
 Controllare affiancamento ed esoneri alla data del turno. Segnalare
 eventuali conflitti con il PS ufficiale senza modificare il turno.
+
+**Decisione.** Sezione facoltativa limitata alle attività configurate.
+Regole per qualifica con eccezioni individuali. Stati ammessi autonomo,
+solo in affiancamento, non abilitato e da verificare. Per tutta la durata
+dell'affiancamento serve almeno un medico autonomo nella stessa sede
+e attività. Esoneri e limiti personalizzabili per notti, festivi,
+reperibilità e quantità mensili, con decorrenza e scadenza facoltativa.
+Nessuna motivazione sanitaria. Provare una sovrapposizione solo parziale.
+
+### TM-045 · Indisponibilità e preferenze, 6.4 · Proposta
+
+**Domanda.** Consentire anche richieste ricorrenti? Proporre data singola
+o ricorrenza con scadenza, per giornata o fascia. L'indisponibilità
+approvata blocca nuove assegnazioni incompatibili. La preferenza orienta
+la scelta a parità di copertura e nel rispetto dei vincoli. Applicare
+TM-022 e segnalare conflitti con il PS senza modifiche automatiche.

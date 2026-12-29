@@ -33,7 +33,8 @@
 | Modulo personale | TM-041 · Inserimento | In progettazione | Scheda senza account, Excel, invito e collegamento successivo |
 | Modulo personale | TM-042 · Scheda | Campi approvati | Verificare omonimie e privacy. Definire ore e sedi |
 | Modulo personale | TM-043 · Ore e sedi | Logica approvata | Verificare monte ore e criterio PS effettivi |
-| Modulo personale | TM-044 · Abilitazioni | In discussione | Regole per qualifica ed eccezioni individuali |
+| Modulo personale | TM-044 · Abilitazioni | Approvata | Regole per qualifica ed eccezioni individuali |
+| Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
