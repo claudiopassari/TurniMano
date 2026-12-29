@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 63 · 29 dicembre 2026 · Versione 0.5
+Revisione 64 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1215,3 +1215,21 @@ con gli stessi dati e vincoli. Confrontare scoperture, avvisi, distribuzione
 dei carichi e desiderata accolti. Evidenziare le assegnazioni diverse.
 Conservare la prima bozza se non si trova un'alternativa. La scelta
 della bozza da modificare resta separata dalla pubblicazione.
+
+### TM-064 · Confronto e rigenerazione parziale, 7.10 approvata
+
+**Decisione.** Generare una bozza modificabile e conservare la precedente
+quando si richiede un'alternativa. Confrontare scoperture, desiderata,
+avvisi ed equità. Evidenziare le differenze prima della pubblicazione.
+Selezionare singole assegnazioni o filtrare per giorni, medici e attività.
+Si può mantenere la selezione e rigenerare il resto oppure rigenerare
+solo la selezione e mantenere il resto. Le direttive ufficiali confermate
+restano protette in entrambi i casi.
+
+**Verifica.** Controllare i vincoli sull'intero calendario e verificare
+che le assegnazioni escluse dal ricalcolo rimangano invariate.
+Se non emerge un'alternativa, conservare la bozza originale.
+
+**Proposta 7.11.** Quando serve ampliare la selezione per trovare una
+soluzione, spiegare il conflitto e suggerire quali altri turni includere.
+Chiedere conferma prima di estendere il ricalcolo.

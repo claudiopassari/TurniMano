@@ -49,7 +49,8 @@
 | Regole | TM-061 · 7.7 | Orientamento favorevole | Regole comuni e personalizzazioni individuali |
 | Equità | TM-062 · 7.8 | Approvata | Periodo mobile di tre mesi configurabile e turni ufficiali inclusi |
 | Equità | TM-063 · 7.9 | Approvata | Pesi configurabili e spiegazione delle assegnazioni |
-| Pianificazione | 7.10 · Confronto bozze | Proposta | Alternativa su richiesta e confronto prima della pubblicazione |
+| Pianificazione | TM-064 · 7.10 | Approvata | Confronto bozze e rigenerazione della selezione o del resto |
+| Pianificazione | 7.11 · Conflitti nel ricalcolo | Proposta | Suggerire come ampliare la selezione |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |
