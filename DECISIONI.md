@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 55 · 29 dicembre 2026 · Versione 0.5
+Revisione 56 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1067,3 +1067,21 @@ con inizio e fine, anche il giorno successivo. Prevedere una settimana
 tipo modificabile per singola data. Come gestire gli orari variabili?
 Verificare che un'eccezione sostituisca la fascia prevista senza
 duplicarla o modificare le assegnazioni ufficiali.
+
+### TM-056 · Orari delle attività, 7.2 approvata
+
+**Decisione.** Per attività e sede sono possibili sia la programmazione
+libera su date scelte sia le ricorrenze settimanali, quindicinali e mensili.
+La settimana tipo ammette più fasce al giorno e turni oltre mezzanotte.
+Prevedere variazioni su singole date, periodi di sospensione e regole
+specifiche per i festivi. Gli orari degli esempi restano illustrativi.
+
+**Verifica.** Spostare una sola fascia di una serie e controllare che le
+altre restino invariate. Segnalare conflitti con direttive confermate
+senza sovrascriverle. Verificare turni notturni a cavallo di due mesi.
+
+**Proposta 7.3.** Per ogni fascia indicare minimo di presenze, eventuale
+massimo e requisiti di qualifica e autonomia. Contare una sola volta
+ogni medico già assegnato, anche dalla direzione. Chi è in affiancamento
+può concorrere al minimo o deve essere aggiuntivo? Rendere la scelta
+configurabile per attività, rispettando sempre TM-044.
