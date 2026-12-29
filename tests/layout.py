@@ -50,7 +50,8 @@ def check(browser, width):
     page.click("#save")
     page.check('[value=Responsabile]')
     page.click("#save")
-    page.wait_for_selector('h2:text("Configura il reparto")')
+    page.wait_for_selector('#quick')
+    assert page.evaluate('document.body.scrollWidth <= innerWidth')
     assert not errors, errors
     page.close()
 

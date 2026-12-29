@@ -21,27 +21,17 @@ export function summary(item) {
 }
 
 export function overview(item) {
-  const step = Math.max(2, item.step || 2)
-  const people = item.staff?.length || 0
-  const count = people === 1 ? '1 scheda' : people + ' schede'
-  const staff = item.id + '/personale'
-  const route = item.id + '/guida/'
+  const id = item.id
+  const n = item.profiles?.filter(p => p.active).length || 0
   return `<section class="next">
-    <div class="label">Salvato su questo dispositivo</div>
     <h2>${summary(item)[0]}</h2>
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
-    ${link('modifica/' + item.id, 'Modifica reparto', 'settings')}
-  </section>` + panel('Configura il reparto', `
-    ${people ? link(route + step, 'Riprendi · ' + stages[step][0],
-      'arrow-right', 'primary') : `
-      <p>Inizia dal personale. Puoi indicare la qualifica in ogni scheda.</p>
-      <div class="tools">
-        ${link(staff + '/nuovo', 'Aggiungi persona', 'plus', 'primary')}
-        ${link(staff + '/importa', 'Importa Excel', 'clipboard-list', 'light')}
-      </div>`}
-    ${row('Personale', count, 'users', staff)}
-    ${stages.slice(3).map(([name, icon], i) =>
-      row(name, 'Anteprima', icon, route + (i+3))).join('')}`)
+    ${link('modifica/' + id, 'Modifica reparto', 'settings')}
+  </section>` + panel('Organizzazione', `
+    ${row('Qualifiche', n + ' attive', 'users', id + '/guida/1')}
+    ${row('Orari e abilitazioni', 'Regole comuni del reparto',
+      'clock', id + '/personale/regole')}`) +
+    link(id + '/archivio', 'Collaudo backup delle note', 'archive')
 }
 
 export function guide(item, step) {
@@ -64,5 +54,5 @@ export function guide(item, step) {
         ${link(route + (step-1), 'Indietro', 'arrow-left')}
         ${step < 6 ? link(route + (step+1), 'Avanti', 'arrow-right', 'primary') : ''}
       </div>`)}
-    ${link(back, 'Torna alla dashboard', 'house')}`
+    ${link(back, 'Torna al personale', 'house')}`
 }

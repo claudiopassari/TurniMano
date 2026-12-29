@@ -1,0 +1,172 @@
+/* L'elenco è la prima superficie di lavoro del reparto. */
+.shell .local { padding-top: 24px }
+.local h1 { font-size: 32px }
+.demoNote { margin-top: 4px }
+.rosterTools, .gridTools, .counter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.rosterTools, .gridTools { margin-top: 14px }
+.rosterTools a, .gridTools a { gap: 6px; font-size: 15px }
+.rosterTools input {
+  flex: 1;
+  background: white;
+  margin: 0 auto 0 0;
+  max-width: 390px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.sheet {
+  margin-top: 14px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+}
+.headings, #quick, .counter { background: #e6f7f1 }
+.headings button {
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--green);
+  padding: 0;
+  font-size: 15px;
+}
+.headings button:hover { text-decoration: underline }
+.columns input, .columns button { margin: 0; min-height: 44px }
+.columns button { padding: 6px 0 }
+.columns input { padding: 9px 10px }
+#hint, #entryError, .counter { padding: 6px 18px 0 }
+.counter { justify-content: space-between; padding-block: 4px 10px }
+#entryError:empty, #notice:empty { display: none }
+#notice { color: var(--green); font-weight: 750 }
+#entryError, #pasteError { color: #962745 }
+#candidates { max-height: 47vh; overflow-y: auto; margin: 14px 0 }
+#candidates label { margin: 0; padding: 6px 0 }
+.member {
+  min-height: 46px;
+  border-top: 1px solid var(--edge);
+  color: var(--ink);
+  font-weight: 550;
+  padding-block: 7px;
+}
+.member:focus-visible { outline-offset: -3px }
+.member:hover { text-decoration: none; background: #eff8fc }
+.member svg { justify-self: center; color: var(--green) }
+#roster > button { margin: 12px auto }
+
+/* Scheda completa, con gruppi facoltativi chiusi e salvataggio visibile. */
+.editor:has(#person) { margin-top: 10px }
+.editor #person section { margin-top: 12px; padding: 14px 20px }
+#person section > .pair > label { margin-top: 4px }
+#person details { border-top: 1px solid var(--edge) }
+#person summary { margin: 0; padding: 12px 0 }
+#person summary small { margin: 3px 0 0 18px }
+#person .tick { margin-top: 6px }
+#person > .line {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  margin-top: 0;
+}
+#person #error { scroll-margin-block: 90px }
+#person .week label { font-size: 14px }
+#person fieldset { margin-top: 6px }
+#person .periodCard { padding: 8px 0 }
+#person .periodCard + .periodCard { border-top: 1px solid var(--edge) }
+
+/* I nomi restano visibili quando le colonne superano lo schermo. */
+.gridTools label { margin: 0 auto 0 0; display: flex; align-items: center; gap: 8px }
+.gridTools select { width: auto; min-height: 42px; padding: 6px 10px }
+#matrixHint, #selection { margin: 8px 0 12px; font-size: 14px }
+.gridScroll {
+  overflow: auto;
+  max-height: 55vh;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: white;
+}
+#matrix table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: center;
+  font-size: 14px;
+}
+#matrix td, #matrix th { padding: 6px 10px; border-bottom: 1px solid var(--edge) }
+#matrix th { background: white; overflow-wrap: anywhere }
+#matrix th:first-child { position: sticky; left: 0; z-index: 1; text-align: left }
+#matrix thead th {
+  position: sticky;
+  top: 0;
+  background: #dff4ee;
+  min-width: 112px;
+  max-width: 175px;
+  z-index: 2;
+}
+#matrix thead th:first-child { z-index: 3 }
+#matrix th div, #matrix th label {
+  display: flex;
+  align-items: center;
+  width: clamp(135px, 22vw, 220px);
+  gap: 10px;
+  margin: 0;
+}
+#matrix th a { display: block; min-height: 0; color: var(--ink) }
+#matrix input[type=checkbox] {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  min-height: 25px;
+  margin: 0 auto;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+#matrix th input[type=checkbox] { margin: 0 }
+#matrix [data-hours] { min-width: 82px; margin: 0; padding: 6px 8px; min-height: 42px }
+#matrix [data-site] { width: 100%; padding: 6px; background: #e1f6ec; color: var(--green) }
+#matrix [data-state="1"] { background: #ffe4ed; color: #84304d }
+#matrix [data-state="2"] { background: #dceefd; color: #164868 }
+#matrix tr.changed th { box-shadow: inset 4px 0 var(--green) }
+#matrix tr:has(.pick:checked) > * { background: #eaf5fe }
+.gridSave { padding-top: 8px }
+.gridSave .line { margin-top: 2px }
+.gridSave #error { display: block }
+@media (max-width: 820px) {
+  .shell .local { padding-top: 14px }
+  .local h1 { font-size: 26px }
+  .rosterTools, .gridTools { margin-top: 8px; gap: 0 12px }
+  .rosterTools a, .gridTools a { font-size: 14px }
+  .rosterTools input { flex-basis: 100%; max-width: none }
+  .sheet { margin-top: 4px }
+  .columns { padding-inline: 10px; gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)) 44px }
+  #hint, #entryError, .counter { padding-inline: 10px }
+  #hint, .counter small { font-size: 13px }
+  .gridScroll {
+    max-height: calc(100dvh - 520px - env(safe-area-inset-bottom));
+    min-height: 180px;
+  }
+  .gridSave {
+    position: sticky;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    z-index: 3;
+    padding-block: 4px;
+  }
+  #selection { margin: 4px 0 }
+  .rosterTools a { gap: 4px }
+  .rosterTools a svg { width: 18px }
+  nav:last-child { z-index: 4 }
+  #matrix td, #matrix th { padding: 6px }
+  #matrix thead th { min-width: 118px }
+  .gridTools label { width: 100% }
+  #person section > .pair { gap: 0 }
+  .editor #person section { padding: 10px 14px }
+}

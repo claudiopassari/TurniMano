@@ -34,3 +34,25 @@ assert.throws(() => validatePerson(unit, person, []), /sovrapposti/)
 person.rules[1].start = '2026-04-01'
 validatePerson(unit, person, [])
 console.log('Periodi OK')
+
+const { readNames } = await import('../database/roster.js')
+const { matrixChanges } = await import('../database/matrix.js')
+const { today } = await import('../database/registry.js')
+assert.throws(() => readNames('Ada\tTest\tAltro'), /due colonne/)
+assert.deepEqual(readNames('Nome\tCognome\r\nAnna Maria\tDe Luca'),
+  [{ last: 'De Luca', first: 'Anna Maria' }])
+const ordinary = {
+  start: '2000-01-01', end: '', hours: '30', sites: { 3: 'Esclusa' }
+}
+const future = { ...ordinary, start: '2099-01-01', hours: '18' }
+const doctor = { id: 1, terms: [ordinary, future] }
+const group = { staff: [doctor] }
+const changes = new Map([[1, { hours: '24' }]])
+const revised = matrixChanges(group, changes)[0].person
+assert.equal(hoursAt(group, revised, '2000-01-01'), '30')
+assert.equal(hoursAt(group, revised, today()), '24')
+assert.equal(siteAt(revised, 3), 'Esclusa')
+assert.equal(hoursAt(group, revised, future.start), '18')
+assert.equal(hoursAt(group, doctor), '30')
+assert.throws(() => matrixChanges(group, new Map([[1, { hours: '169' }]])))
+console.log('Incolla e modifiche nel tempo OK')

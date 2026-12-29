@@ -15,7 +15,7 @@ function setRole(role) {
 
 export function form(item) {
   const back = item ? item.id + '/oggi' : 'reparti'
-  return link(back, item ? 'Dashboard' : 'I miei reparti', 'arrow-left') + `
+  return link(back, item ? 'Personale' : 'I miei reparti', 'arrow-left') + `
     <h1>${item ? 'Modifica reparto' : 'Crea reparto'}</h1>
     <p>Demo locale · Usa solo dati di prova.</p>
     <form id="unit" novalidate data-mode="${item ? 'edit' : 'new'}">

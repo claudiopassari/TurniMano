@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 66 · 29 dicembre 2026 · Versione 0.7.1
+Revisione 69 · Versione 0.7.2 · Personale e griglia
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1341,3 +1341,142 @@ locale richiede una conferma che mostra ente, reparto e numero di schede.
 I presidi iniziali senza decorrenza sono considerati attivi fino a
 eventuale chiusura. Le decorrenze già registrate rimangono invariate.
 Prove e limiti in TEST.md. Prossimo confronto previsto su TM-055.
+
+### TM-067 · Inserimento rapido dell’organico e date
+
+**Richiesta.** Inserire prima tutti i nominativi, poi assegnare qualifiche
+e orari da una matrice ordinabile per cognome, nome o qualifica. Conservare
+la scheda completa per l’inserimento individuale.
+
+**Come organizzare trenta medici?** Propongo di consentire l’incolla da
+Excel di nome e cognome oltre all’importazione del file. Una riga per
+persona, una colonna per qualifica e una scelta per riga. Un tocco su
+un’altra qualifica sposta la scelta. Ore settimanali comuni ereditate
+e modificabili per singolo o gruppo. Colonne per i giorni fissi se utili.
+Tenere visibili i nomi e le intestazioni durante lo scorrimento.
+
+**A cosa servono le date?** Nella 0.7.1 la partecipazione continuativa
+ammette date vuote. Per orari, sedi ed eccezioni la decorrenza proposta
+è oggi e la fine è facoltativa. Propongo di nascondere le date nella
+configurazione iniziale. Mostrare «Imposta periodo» solo per ingressi,
+uscite e variazioni con decorrenza o scadenza. Rendere visibili i periodi
+già programmati e preservare lo storico.
+
+**Rischi e prove.** Ordinare durante la modifica senza scambiare i dati
+di omonimi. Applicare una modifica ai soli selezionati con riepilogo,
+annullamento prima della conferma e protezione delle eccezioni esistenti.
+Verificare il ritorno alle ore ordinarie dopo una riduzione temporanea.
+
+**Domanda aperta.** Nella griglia iniziale servono solo le ore settimanali
+e i giorni fissi o anche le fasce orarie individuali? Le proposte
+attendono conferma. Nessuna modifica applicativa in questa revisione.
+
+### TM-068 · Orari e sedi nella scheda medico
+
+**Chiarimento su TM-067.** Il problema segnalato è la moltiplicazione
+dei moduli. La domanda sulle fasce individuali può attendere.
+In 0.7.1 ogni pressione su «Personalizza orario e sedi» aggiunge un
+periodo completo con decorrenza odierna e ripete tutte le sedi.
+Il controllo delle decorrenze duplicate avviene solo al salvataggio.
+
+**Come modificare solo una sede?** Propongo una configurazione ordinaria
+per medico. Mostrare in una riga le ore ereditate e le sedi operative.
+«Modifica» apre sempre la stessa configurazione. Ogni sede compare
+una volta. Cambiare il CTO lascia invariati Pini, orario e altri dati.
+Le modifiche temporanee hanno un comando separato con le sole date
+necessarie. Conservare le eccezioni presenti e le decorrenze storiche.
+
+**Prove prima della consegna.** Con trenta medici e due sedi, inserire
+i nomi senza ripetere dati comuni. Aprire e richiudere la stessa scheda
+più volte, anche con tocchi ripetuti. Modificare una sede, annullare,
+salvare e riaprire. Controllare che la griglia e la scheda coincidano
+e che restino intatti i periodi già programmati.
+
+### TM-069 · Quanti clic servono per gestire trenta medici?
+
+**Richiesta.** Rendere prioritario vedere e inserire nome e cognome.
+Mantenere le funzioni utili senza imporle durante il lavoro ordinario.
+
+**Prova eseguita.** Versione 0.7.1, commit f544019, archivio locale
+di prova vuoto. Chrome con area visibile di 1212 × 799 pixel, trenta
+medici fittizi, due presidi. Contati i clic sui comandi e nei campi.
+Digitazione, scorrimento automatico e ricaricamento esclusi.
+Misure del percorso manuale provato, senza scorciatoie da tastiera.
+
+| Operazione | Riscontro |
+|---|---|
+| Entrare nella demo | 1 clic |
+| Da I miei reparti alla dashboard di un nuovo reparto | 11 clic, con Pini e CTO e senza acronimo |
+| Aggiungere una persona dal pulsante disponibile | 4 clic, per aprire, entrare nei due campi e salvare |
+| Ripetere l'inserimento manuale per 30 medici | 120 clic, 30 schede ritrovate al ricaricamento |
+| Dall'elenco cercare, aprire, modificare il nome e salvare | 4 clic, poi il filtro si azzera |
+| Dall'elenco impostare un orario comune | 3 clic, valore applicato alle 30 schede senza perdere la restrizione di sede individuale |
+| Dall'elenco escludere il CTO per una persona | 4 clic e una scelta nel menu della sede |
+
+**Ostacoli riprodotti.** Una sola riga completa visibile in alto
+nell'organico. La prima inizia a circa 662 pixel. «Qualifica da completare»
+è ripetuto trenta volte per un dato facoltativo. Il pulsante di salvataggio
+inizia a 1.600 pixel in una nuova scheda. Cinque pressioni su «Personalizza»
+creano cinque copie di ciascuna delle due sedi. Il conflitto di date emerge
+solo al salvataggio.
+
+**Altre verifiche.** Dashboard e Impostazioni ripetono gli stessi comandi.
+Attività, Assenze, Desiderata, Scambi e Statistiche sono anteprime.
+Il calendario locale è consultabile senza turni. L'archivio di collaudo
+copre solo note. Ripetute con esito positivo le sette suite esistenti in
+Chromium e il controllo sui periodi in Node. Nessuna misura su telefono
+fisico. Le prove funzionali non misuravano la fatica di utilizzo.
+
+**Proposta da approvare prima dello sviluppo.** Aprire Personale con
+elenco compatto e riga di inserimento già visibile. Mostrare nome e
+cognome, distinguere gli omonimi solo quando serve. Lasciare disponibili
+scheda, griglia, Excel e impostazioni. Conservare il filtro e la posizione
+dopo una correzione. Separare le anteprime dal lavoro quotidiano.
+
+**Obiettivi da misurare sullo stesso percorso.** Primo salvataggio
+visibile senza scorrere. Al massimo tre clic per il primo nominativo,
+due per ogni successivo con ritorno automatico al nome. Consentire
+Tab e Invio e l'incolla di due colonne con anteprima e conferma.
+Per trenta righe incollate puntare a due clic, uno nel campo e uno per
+confermare, oltre al comando di incolla. Provare nomi composti, omonimi,
+annullamento, errore di scrittura e riapertura. Mantenere le conferme
+per azioni distruttive. Nessuna modifica applicativa in questa revisione.
+
+**Mandato 0.7.2 · TM-067–069.** Lavorare sulla rapidità di inserimento
+e sulla consultazione. Un unico rilascio, senza migrazioni distruttive.
+
+- Come evitare clic prima dei nomi? Aprire l'elenco nel reparto locale,
+  anche dai vecchi collegamenti alla dashboard. Separare le impostazioni.
+  Conservare l'esplorazione delle anteprime nei reparti dimostrativi.
+- Come evitare righe doppie o invertite? Mostrare Cognome e Nome,
+  riconoscere le intestazioni incollate, proporre l'anteprima e lasciare
+  gli omonimi da confermare. Non svuotare i campi se il salvataggio fallisce.
+- Come evitare danni nella griglia? Identificare i medici per ID, mantenere
+  le modifiche durante l'ordinamento e confermarle insieme. Proteggere
+  i periodi temporanei e le variazioni future. Differenziare l'orario
+  ereditato da quello personale. Provare due sedi e la chiusura di una sede.
+- Come conservare le informazioni secondarie? Un solo pannello ripiegabile
+  per l'orario abituale, periodi separati e dati facoltativi nella scheda.
+  Verificare annullamento, riapertura, filtri, concorrenza e misure TM-069.
+
+**Decisione ed esito del 29 dicembre 2026 · TM-067, TM-068, TM-069.**
+Approvato un unico intervento su inserimento, griglia e scheda. Nei
+reparti locali l'elenco sostituisce la dashboard iniziale descritta
+in TM-040 e TM-066. I vecchi collegamenti aprono l'elenco. Le anteprime
+restano nei reparti dimostrativi. Nessuna cancellazione di dati.
+
+Per aggiungere una persona bastano cognome e nome. Le sigle distinguono
+gli omonimi. La griglia propone le due qualifiche mediche già previste
+e quelle attive. Il primo utilizzo confermato registra la qualifica.
+Una persona ha una qualifica alla volta. Ore e sedi possono essere
+modificate per gruppo. I giorni fissi restano nella scheda.
+Le fasce individuali sono rinviate al confronto sugli orari.
+
+L'orario ordinario decorre da oggi quando lo si cambia. Le date servono
+solo a programmare un periodo o consultare la storia. Una variazione
+temporanea in corso si modifica nella scheda. In griglia sono protette
+le relative ore e sedi. Le sedi chiuse non compaiono fra quelle attive.
+
+Misurati 61 clic manuali per 30 medici, 1 con Tab e Invio e 2 oltre
+all'incolla per due colonne. Otto righe intere visibili. Il filtro rimane
+dopo una correzione. Vedi TEST.md per metodo, casi limite e piattaforme.

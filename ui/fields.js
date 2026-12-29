@@ -79,6 +79,15 @@ export function groupControls(form, id, container, render) {
     button.focus()
   }
   button.onclick = () => {
+    // Completa il campo richiesto prima di aprire un altro gruppo.
+    const empty = list.querySelector(':required:invalid')
+    if (empty) {
+      const section = empty.closest('details')
+      if (section) section.open = true
+      empty.focus()
+      empty.reportValidity()
+      return
+    }
     list.insertAdjacentHTML('beforeend', render())
     list.lastElementChild.querySelector('input, select').focus()
   }

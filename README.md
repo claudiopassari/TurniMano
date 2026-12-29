@@ -1,9 +1,9 @@
-# TurniMano · 0.7.1
+# TurniMano · 0.7.2
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.7.1
+## Prova della versione 0.7.2
 
 Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
 Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
@@ -14,10 +14,27 @@ esistenti. In Modifica reparto potrai gestire le chiusure e le riaperture.
 Inserisci il nome, l'eventuale acronimo e scegli fra Responsabile del reparto
 e Delegato del reparto.
 
-Dalla dashboard scegli Aggiungi persona. Per una prima scheda bastano
-nome e cognome. Puoi scegliere o scrivere la qualifica. Se nuova, viene
-aggiunta al reparto quando salvi. Per rinominarla o disattivarla apri
-Personale → Qualifiche. Le schede dimostrative sono esempi fissi.
+Nei [reparti locali](https://claudiopassari.github.io/TurniMano/#reparti)
+si apre Personale. Digita cognome e nome, poi premi + o Invio.
+Con Tab passi da un campo all'altro. Dopo l'aggiunta puoi digitare
+subito il cognome successivo. Se hai un elenco, incolla due colonne
+da Excel nel primo campo, controlla l'anteprima e conferma.
+L'ordine è Cognome e Nome. Per invertirlo includi le intestazioni.
+Gli omonimi richiedono una conferma. Usa solo dati inventati.
+
+Tocca un nome per aprire la scheda completa. Orario e sedi mostra una
+volta ogni presidio attivo. Apri Periodi e variazioni per un'eccezione.
+Per cambiare l'orario comune scegli Orari nell'elenco.
+
+In Griglia puoi ordinare per cognome, nome o qualifica. Seleziona le
+righe, modifica una cella di una riga selezionata e salva per applicare
+la modifica al gruppo. Una cella ore vuota eredita l'orario comune.
+Ogni tocco sulla sede passa da Sì a No a Preferenziale e poi a Sì.
+Le variazioni temporanee in corso proteggono ore e sedi dalle modifiche
+di gruppo. I giorni fissi rimangono nella scheda. Le qualifiche mediche
+proposte si aggiungono al reparto al primo utilizzo. Puoi creare altre
+qualifiche nella scheda o gestirle in Impostazioni → Qualifiche.
+Le unità di esempio restano dimostrative.
 
 Per rimuovere un reparto locale, in I miei reparti scegli Elimina reparto.
 Verifica il nome, l'ente e il numero di schede prima della conferma
@@ -25,7 +42,7 @@ definitiva. Le altre unità, l'ente e i presidi rimangono disponibili.
 I reparti di esempio sono fissi e i backup delle note non recuperano
 un reparto eliminato.
 
-Per più persone scarica il modello in Personale → Importa Excel.
+Per importare anche altri campi scarica il modello in Personale → Excel.
 Usa il primo foglio .xlsx, entro 2 MB, 1.000 persone e 50 colonne.
 Incolla valori senza formule. Conservali come testo per telefoni e
 matricole. Controlla le nuove qualifiche nell'anteprima e conferma solo
@@ -40,18 +57,22 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.7.1. ui/start.js gestisce gli indirizzi interni,
-  ui/access.js il portale e ui/ward.js le dieci sezioni. database/demo.js
+- index.html avvia la demo 0.7.2. ui/start.js gestisce gli indirizzi interni,
+  ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/create.js gestisce il modulo, ui/entity-search.js la ricerca,
-  ui/removal.js la conferma di eliminazione e ui/guide.js la dashboard.
+  ui/removal.js la conferma di eliminazione e ui/guide.js le impostazioni.
   ui/profiles.js gestisce le qualifiche, database/qualifications.js
   applica gli stessi criteri per schede individuali e importazioni.
   La bozza resta nella scheda fino a chiusura, annullamento o conferma.
   database/registry.js salva in IndexedDB (TurniMano-reparti) sul dispositivo.
   La cancellazione dei dati del sito elimina anche i reparti. Nessuna
   sincronizzazione o copia esterna dei reparti in questa versione.
-- ui/staff.js mostra l'organico. ui/person.js e ui/conditions.js
+- ui/staff.js apre elenco, griglia e schede. ui/directory.js e
+  ui/quick-entry.js gestiscono ricerca, ordine e inserimento continuo.
+  database/roster.js verifica i nomi. ui/matrix.js usa database/matrix.js
+  e database/schedule.js per le modifiche di gruppo e la decorrenza.
+  ui/person.js e ui/conditions.js
   gestiscono schede e regole con i controlli comuni di ui/fields.js.
   database/people.js contiene validazione, persistenza e calcoli per data.
 - ui/import.js legge le righe con database/workbook.js, eseguito in
@@ -59,7 +80,7 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
   è incluso senza modifiche in vendor con [licenza Apache 2.0](vendor/SheetJS-LICENSE.txt).
   Il browser lo carica solo quando si richiede il modello o si apre un Excel.
 - backup.html mantiene il collaudo 0.2 separato. Le istruzioni seguenti
-  riguardano le sue note locali. Aprire Archivio dal menu del reparto.
+  riguardano le sue note locali. Aprire il collaudo da Impostazioni.
 - app/style.css dispone le istruzioni sotto la scheda su schermi piccoli.
 - app/main.js governa la selezione, gli avvisi e il recupero degli errori.
 - database/drafts.js apre IndexedDB e gestisce le transazioni.

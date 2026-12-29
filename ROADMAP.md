@@ -36,6 +36,9 @@
 | 0.6–0.7 | TM-044 · Abilitazioni | Configurabili | Regole per qualifica ed eccezioni individuali. Controlli sui turni futuri |
 | 0.6–0.7 | TM-065 · Collaudo | Chromium, Firefox e WebKit | Verificare su dispositivi fisici e browser di destinazione |
 | 0.7.1 | TM-066 · Creazione e primo medico | Implementata in locale | Scelta ente, presidi senza date, due ruoli, qualifiche nella scheda ed eliminazione singola locale |
+| 0.7.2 | TM-067 · Griglia del personale | Implementata in locale | Inserimento rapido, qualifiche e orari per gruppo, ordinamenti e date solo quando servono |
+| 0.7.2 | TM-068 · Scheda medico | Implementata in locale | Un solo pannello modificabile, ogni sede una sola volta, eccezioni temporanee separate |
+| 0.7.2 | TM-069 · Nomi e cognomi | 120 → 61 clic manuali | Elenco compatto, inserimento continuo, incolla, confronto dei clic su 30 medici e conservazione della ricerca |
 | 0.8 proposta | TM-055 · Attività per sede | Prossimo confronto | Estendere le attività mantenendo abilitazioni e identificativi |
 | Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |

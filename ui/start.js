@@ -17,14 +17,15 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.7.1</small>'
+  let tools = '<small>Demo · v0.7.2</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
     tools = link('reparti',
       `<span>${name}<small>${site} · ${role}</small></span>`,
       'hospital', 'switch') +
-      `<a href="#${id}/avvisi" aria-label="Avvisi">${icon('bell')}</a>` + tools
+      (unit(id) ? '' : `<a href="#${id}/avvisi" aria-label="Avvisi">
+        ${icon('bell')}</a>`) + tools
   }
   return `<header><div>${logo}${tools}</div></header>`
 }
@@ -60,7 +61,6 @@ function render() {
   if (route === 'reparti') bindRemoval(main, render)
   if (creating && registry) bindForm(edit)
   if (main.querySelector("#profiles")) bindProfiles(item)
-  if (item && page === "personale") bindStaff(main, item, day)
   const step = page === "personale" ? 2 : Number(day)
   if (item && ["guida", "personale"].includes(page) && Number.isInteger(step)
     && step > 1 && step < 7 && step !== item.step) {
@@ -78,6 +78,7 @@ function render() {
   document.title = root.querySelector('h1').textContent + ' · TurniMano'
   if (location.hash) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
+  if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)
 }
 
 root.onclick = event => {

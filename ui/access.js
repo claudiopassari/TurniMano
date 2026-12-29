@@ -16,7 +16,7 @@ const stages = {
 
 export function login(page) {
   const [title, intro, action, next] = Object.hasOwn(stages, page) ? stages[page] : stages.accesso
-  const other = page === 'accesso'
+  const other = !page || page === 'accesso'
     ? link('registrati', 'Registrati') + link('recupero', 'Recupera accesso')
     : link('accesso', 'Torna all’accesso', 'arrow-left')
   return `<main class="welcome">

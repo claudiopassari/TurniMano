@@ -12,6 +12,18 @@ const mobile = {
 }
 
 export function navigation(page, id, compact = false) {
+  if (unit(id)) {
+    const local = {
+      personale: sections.personale,
+      'personale/griglia': ['Griglia', 'list-checks'],
+      calendario: sections.calendario,
+      impostazioni: ['Impostazioni', 'settings']
+    }
+    return Object.entries(local).map(([key, [title, symbol]]) => {
+      const current = page === key ? 'aria-current="page"' : ''
+      return `<a href="#${id}/${key}" ${current}>${icon(symbol)}${title}</a>`
+    }).join('')
+  }
   let active = page
   if (compact && !Object.hasOwn(mobile, page)) {
     active = requests.includes(page) ? 'richieste' : 'altro'
@@ -130,18 +142,21 @@ function preview(page, id, items) {
 
 export function ward(page, id, offset, filter) {
   const items = shifts(id)
-  const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
-  let content
   const item = unit(id)
-  if (item && page === "personale" && offset) return personnel(item, offset)
+  if (item && page === 'oggi') page = 'personale'
+  const grid = item && page === 'personale' && offset === 'griglia'
+  const active = grid ? 'personale/griglia' : page
+  const title = grid ? 'Griglia' : sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
+  let content
+  if (item && page === "personale" && offset && !grid) return personnel(item, offset)
   if (item && page === 'guida') {
     const step = Number(offset)
     return `<div class="portal"><main>${guide(item,
       Number.isInteger(step) && step > 0 && step < 7 ? step : Math.max(2, item.step || 2)
     )}</main></div>`
   }
-  if (item && ['oggi', 'impostazioni'].includes(page)) content = overview(item)
-  else if (item && page === "personale") content = personnel(item)
+  if (item && page === 'impostazioni') content = overview(item)
+  else if (item && page === "personale") content = personnel(item, offset)
   else if (page === "oggi") content = dashboard(id, items)
   else if (page === 'calendario') {
     const day = Number(offset)
@@ -150,10 +165,14 @@ export function ward(page, id, offset, filter) {
   } else content = preview(page, id, items)
 
   return `<div class="shell">
-    <nav aria-label="Sezioni">${navigation(page, id)}</nav>
-    <main><div class="label">${format(0)} · Demo</div>
-      <h1>${title}</h1>${content}
+    <nav aria-label="Sezioni">${navigation(active, id)}</nav>
+    <main class="${item ? 'local' : ''}">
+      ${item ? '' : `<div class="label">${format(0)} · Demo</div>`}
+      <h1>${title}</h1>
+      ${item && page === 'personale' && !grid
+        ? '<small class="demoNote">Demo locale · Solo dati di prova</small>' : ''}
+      ${content}
     </main>
-    <nav aria-label="Navigazione mobile">${navigation(page, id, true)}</nav>
+    <nav aria-label="Navigazione mobile">${navigation(active, id, true)}</nav>
   </div>`
 }

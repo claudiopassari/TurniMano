@@ -114,3 +114,43 @@ done
 
 Restano da verificare i dispositivi fisici, in particolare la tastiera
 su Android e iOS, e i browser finali su Windows e macOS.
+
+## 0.7.2 · TM-067, TM-068 e TM-069
+
+Misure da Personale con 30 medici fittizi, Pini e CTO, 1212 × 799 px.
+La base 0.7.1 è descritta in TM-069. La prova nuova conta gli eventi
+di clic del mouse, compreso il primo ingresso nel campo. Esclude
+tasti, scorrimento e creazione del reparto. I valori con tastiera e
+incolla indicano solo i clic. Non misurano il tempo di digitazione.
+
+| Azione | 0.7.1 | 0.7.2 |
+|---|---|---|
+| Inserire 30 persone manualmente | 120 clic | 61 clic |
+| Inserire 30 persone con Tab e Invio | Non misurato | 1 clic |
+| Incollare 30 righe | Non disponibile | 2 clic oltre all'incolla |
+| Righe complete a schermo | 1 | 8 |
+| Correggere il nome dopo una ricerca | 4 clic, filtro perso | 4 clic, filtro mantenuto |
+| Escludere il CTO a una persona | 4 clic e una scelta | 3 clic |
+| Impostare le ore comuni | 3 clic | 3 clic |
+
+Prove eseguite su un server statico locale, archivi browser isolati.
+
+- Chromium, Firefox e WebKit con Playwright. Superate le prove
+  personnel.py, feedback.py e matrix.py. Inclusi due presidi,
+  omonimia, annullamento, modifiche di gruppo con ordinamento,
+  chiusura di una sede, orario temporaneo protetto, riapertura
+  e scrittura concorrente con conservazione dei campi.
+- Chromium. Superate speed.py, units.py, layout.py, migration.py,
+  check.py e backups.py. Confermata l'assegnazione della stessa
+  qualifica a 30 persone dopo ricarica. L'orario comune lascia
+  intatta l'esclusione del CTO per una sola persona.
+- Node. periods.js controlla anche le colonne invertite con intestazioni,
+  il rifiuto della terza colonna e la conservazione di passato e futuro.
+- axe-core in Chromium. Nessuna violazione segnalata nelle nove viste
+  esaminate fra 360 e 1212 px. Questo controllo è parziale. Mancano
+  il collaudo con tecnologie assistive e le prove su telefoni fisici,
+  Safari ed Edge nelle rispettive piattaforme.
+
+Per ripetere le prove con il server attivo, usare per esempio
+`python tests/speed.py http://127.0.0.1:8797/` e
+`python tests/matrix.py http://127.0.0.1:8797/ webkit`.

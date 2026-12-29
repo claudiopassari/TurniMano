@@ -19,20 +19,18 @@ function details(unit, p) {
     <small role="status" id="qualificationHint"></small>
   </label>`
   return `<section>
-    <h2>Dati personali</h2>
-    <p>Per iniziare bastano nome e cognome. Usa solo dati di prova.</p>
     <div class="pair">
       ${input('Nome', 'first', p.first, 'required maxlength="80"')}
       ${input('Cognome', 'last', p.last, 'required maxlength="80"')}
       ${input('Sigla in calendario', 'code', p.code, 'maxlength="12"')}
       ${profile}
     </div>
-    <label class="tick"><input name="mine" type="checkbox"
-      ${p.mine ? 'checked' : ''}>Collega al mio profilo demo</label>
     <label id="homonym" class="tick" hidden>
       <input type="checkbox" name="confirmName">
       Ho verificato l’omonimia. È una persona diversa.</label>
-    <details id="contacts"><summary>Recapiti, titolo e foto</summary>
+    <details id="contacts"><summary>Recapiti, profilo e foto</summary>
+      <label class="tick"><input name="mine" type="checkbox"
+        ${p.mine ? 'checked' : ''}>Collega al mio profilo demo</label>
       <div class="pair">
         ${input('Titolo', 'title', p.title, 'maxlength="30"')}
         ${input('Matricola', 'serial', p.serial, 'maxlength="40"')}
@@ -80,11 +78,14 @@ export function personForm(unit, person) {
     .map(r => historyEntry(unit, r))
   return `<form id="person" autocomplete="off">
     ${details(unit, p)}
-    <section><h2>Partecipazione ai turni</h2>
+    <details id="participation"><summary>Partecipazione ai turni
+      ${p.start || p.end ? `<small>${esc(p.start || 'Inizio libero')} –
+        ${esc(p.end || 'senza scadenza')}</small>` : ''}
+    </summary>
       <p>Lascia le date vuote se la partecipazione è continuativa.
         Per uscire dall’organico indica l’ultimo giorno.</p>
       ${period(p, false)}
-    </section>
+    </details>
     ${conditions(unit, p)}
     ${history.length ? `<details><summary>Storico modifiche operative</summary>
       ${history.join('')}</details>` : ''}
@@ -157,7 +158,8 @@ export function bindPerson(form, unit, person) {
   }
   fields.first.oninput = fields.last.oninput = refresh
   refresh()
-  bindConditions(form, unit)
+  const original = person || { terms: [] }
+  bindConditions(form, unit, original)
   onSave(form, unit, () => {
     const { first, last } = identity()
     const record = {
@@ -166,7 +168,8 @@ export function bindPerson(form, unit, person) {
       title: get('title'),
       serial: get('serial'), email: get('email').toLowerCase(),
       phone: get('phone'), consent: Boolean(get('phone')) && fields.consent.checked,
-      mine: fields.mine.checked, ...dates(form), ...readConditions(form, unit)
+      mine: fields.mine.checked, ...dates(form.querySelector('#participation')),
+      ...readConditions(form, original)
     }
     const confirmed = fields.confirmName.checked ||
       (person && fullName(record) === fullName(person))

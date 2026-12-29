@@ -1,3 +1,5 @@
+import { standard, emptyTerms, openSites, updateStandard } from '../database/schedule.js'
+import { effective, hoursAt, siteAt } from '../database/people.js'
 import { byName } from '../database/qualifications.js'
 import { registry, today } from '../database/registry.js'
 import { clean, statuses, places, limits, saveSettings } from '../database/people.js'
@@ -19,7 +21,11 @@ function defaults(row = { start: today() }) {
   const policies = [
     ['', 'Da verificare'], ['yes', 'Incluse'], ['no', 'Escluse']
   ]
-  return `<fieldset>${period(row)}
+  const extra = !row.start || row.end || row.start > today() ? 'open' : ''
+  return `<fieldset>
+    <details ${extra}><summary>Imposta periodo</summary>
+      ${period(row)}
+    </details>
     <div class="pair">
       ${input('Ore settimanali', 'hours', row.hours, weekly)}
       ${select('Ore di pronto soccorso', 'ps', policies, row.ps)}
@@ -58,7 +64,8 @@ export function settings(unit) {
 }
 
 export function bindSettings(form, unit) {
-  groupControls(form, '#moreHours', '#hours', defaults)
+  groupControls(form, '#moreHours', '#hours',
+     () => defaults({ start: '', end: '' }))
   groupControls(form, '#moreTasks', '#tasks', () => activity(unit))
   onSave(form, unit, () => {
     const hours = Array.from(form.querySelectorAll('#hours fieldset'), row => ({
@@ -78,14 +85,16 @@ export function bindSettings(form, unit) {
   })
 }
 
-function terms(unit, row = { start: today() }) {
+function terms(unit, row, base = false) {
   const regimes = ['Come il reparto', 'Tempo pieno', 'Part-time']
   const choices = days.map((d, i) => `<label class="tick">
     <input type="checkbox" name="day" value="${i}"
     ${row.days?.includes(i) ? 'checked' : ''}>${d}</label>`)
-  const sites = sitesFor(unit).map(s =>
+  const available = base ? openSites(unit) : sitesFor(unit)
+  const sites = available.map(s =>
     select(s.name, 'site-' + s.id, places, row.sites?.[s.id]))
-  return `<fieldset>${period(row)}
+  const dates = base ? '' : period(row)
+  return `<fieldset class="periodCard">${dates}
     <div class="pair">
       ${select('Regime', 'mode', regimes, row.mode)}
       ${input('Ore settimanali', 'hours', row.hours, weekly)}
@@ -93,7 +102,8 @@ function terms(unit, row = { start: today() }) {
     <p>Ore vuote per usare quelle del reparto.</p>
     <strong>Giorni fissi, se previsti</strong>
     <div class="week">${choices.join('')}</div>
-    <div class="pair">${sites.join('')}</div>${remove}
+    <div class="pair">${sites.join('')}</div>
+    ${base ? '' : remove}
   </fieldset>`
 }
 
@@ -114,34 +124,72 @@ function rule(unit, row = { start: today() }) {
     <div data-kind="Altro vincolo">
       ${input('Vincolo operativo', 'note', row.name, 'maxlength="120"')}
     </div>
-    ${period(row)}${remove}
+    <details ${!row.start || row.end || row.start > today() ? 'open' : ''}>
+      <summary>Imposta periodo</summary>${period(row)}
+    </details>${remove}
   </fieldset>`
 }
 
 export function conditions(unit, person) {
   const base = (unit.tasks || []).map(t =>
     `<small>${esc(t.name)} · ${esc(t.defaults[person.profile] || statuses[0])}</small>`)
+  const regular = standard(person)
+  const other = person.terms.filter(t => t !== regular)
+  const time = hoursAt(unit, person)
+  const sites = openSites(unit).filter(s => siteAt(person, s.id) !== 'Esclusa')
+    .map(s => s.name + (siteAt(person, s.id) === 'Preferenziale' ? ' (preferita)' : ''))
+  const status = [time ? time + ' ore' : 'Orario comune',
+    sites.join(' · ') || 'Nessuna sede disponibile'].join(' · ')
+  const timed = effective(person.terms)?.end
+  const periods = other.map(t => `<details>
+    <summary>${esc(t.start)} · ${esc(t.end || 'senza scadenza')}</summary>
+    ${terms(unit, t)}</details>`)
   return `<section>
-    <h2>Orario e sedi</h2>
-    <p>Di base valgono le ore comuni e tutte le sedi operative.
-      Per un periodo diverso indica la decorrenza. Se i periodi si
-      sovrappongono prevale quello iniziato più di recente.</p>
-    <div id="terms">${person.terms.map(t => terms(unit, t)).join('')}</div>
-    ${addGroup('moreTerms', 'Personalizza orario e sedi')}
-  </section>
-  <section>
-    <h2>Abilitazioni e vincoli operativi</h2>
+    <details id="moreTerms"><summary>Orario e sedi
+      <small>${esc(status)}${timed ? ' · Temporaneo' : ''}</small>
+    </summary>
+    <div id="terms">
+      ${timed ? '<p>È in corso una variazione. Modificala nei periodi.</p>' : ''}
+      ${terms(unit, regular || emptyTerms(), true)}
+    </div>
+    <details id="periodOptions">
+      <summary>Periodi e variazioni (${other.length})</summary>
+      <div id="exceptions">${periods.join('')}</div>
+      ${addGroup('newPeriod', 'Imposta periodo')}
+    </details>
+    </details>
+    <details id="limits"><summary>Abilitazioni e vincoli (${person.rules.length})</summary>
     <div id="inherited">${base.join('')}</div>
     <p>${base.length ? 'Aggiungi solo le eccezioni ai valori della qualifica.'
       : 'Per le abilitazioni configura prima le attività nelle impostazioni del personale.'}
       Indica solo il vincolo, senza motivazioni sanitarie.</p>
     <div id="rules">${person.rules.map(r => rule(unit, r)).join('')}</div>
     ${addGroup('moreRules', 'Aggiungi eccezione')}
+    </details>
   </section>`
 }
 
-export function bindConditions(form, unit) {
-  groupControls(form, '#moreTerms', '#terms', () => terms(unit))
+export function bindConditions(form, unit, person) {
+  const normal = form.querySelector('#terms fieldset')
+  normal.oninput = normal.onchange = () => { normal.dataset.edited = 'yes' }
+  normal.disabled = Boolean(effective(person.terms)?.end)
+  const list = form.querySelector('#exceptions')
+  const add = form.querySelector('#newPeriod')
+  add.onclick = () => {
+    // Una nuova variazione per volta, senza duplicare i periodi.
+    const base = standard(person) || emptyTerms()
+    list.insertAdjacentHTML('beforeend', terms(unit, { ...base, start: '', end: '' }))
+    add.hidden = true
+    list.lastElementChild.querySelector('input').focus()
+  }
+  list.onclick = e => {
+    if (!e.target.matches('[data-remove]')) return
+    const row = e.target.closest('fieldset')
+    if (row.parentElement === list) {
+      row.remove()
+      add.hidden = false
+    } else row.parentElement.remove()
+  }
   groupControls(form, '#moreRules', '#rules', () => rule(unit))
   const rules = form.querySelector('#rules')
   function refresh() {
@@ -187,16 +235,29 @@ function readRule(row) {
   return result
 }
 
-export function readConditions(form, unit) {
-  const terms = Array.from(form.querySelectorAll('#terms fieldset'), row => {
-    const checked = row.querySelectorAll('[name=day]:checked')
-    const sites = {}
-    for (const s of sitesFor(unit)) sites[s.id] = value(row, 'site-' + s.id)
-    return {
-      ...dates(row), sites, days: Array.from(checked, el => Number(el.value)),
-      mode: value(row, 'mode'), hours: value(row, 'hours')
-    }
-  })
+function extract(row, original = {}) {
+  const checked = row.querySelectorAll('[name=day]:checked')
+  const sites = { ...original.sites }
+  for (const select of row.querySelectorAll('[name^=site-]')) {
+    sites[select.name.slice(5)] = select.value
+  }
+  return {
+    sites, days: Array.from(checked, el => Number(el.value)),
+    mode: value(row, 'mode'), hours: value(row, 'hours')
+  }
+}
+
+export function readConditions(form, person) {
+  const old = standard(person)
+  const extra = Array.from(form.querySelectorAll('#exceptions fieldset'),
+    row => ({ ...dates(row), ...extract(row) }))
+  const row = form.querySelector('#terms fieldset')
+  const current = old ? [old, ...extra] : extra
+  let terms = current
+  if (!row.disabled && row.dataset.edited) {
+    terms = updateStandard({ terms: old ? [old] : [] }, extract(row, old))
+      .concat(extra)
+  }
   const rules = Array.from(form.querySelectorAll('#rules fieldset'), readRule)
   return { terms, rules }
 }
