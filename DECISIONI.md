@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 42 · 29 dicembre 2026 · Versione 0.5
+Revisione 43 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -897,3 +897,14 @@ del consenso nasconda il numero anche nelle viste condivise.
 ogni medico? Proposta di un valore settimanale comune modificabile
 per persona e periodo, con sedi ammesse e date di partecipazione.
 Chiarire come conteggiare i turni PS già assegnati per evitare doppi conteggi.
+
+### TM-043 · Ore e sedi individuali, 6.2
+
+**Riscontro.** Alcuni medici potrebbero avere assegnazioni specifiche.
+Resta da verificare se il monte ore è comune e se comprende le ore di PS.
+**Proposta.** Ore di reparto modificabili per persona. I turni PS
+ufficiali occupano la fascia assegnata. Conteggiarli una sola volta nel
+monte ore se previsto, lasciando il saldo provvisorio fino alla conferma.
+**Domanda.** Una sede specifica è obbligatoria o preferenziale?
+Distinguere i due casi per evitare assegnazioni incompatibili o
+esclusioni inutili. Verificare anche la decorrenza delle variazioni.
