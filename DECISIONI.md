@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 40 · 29 dicembre 2026 · Versione 0.5
+Revisione 41 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -866,3 +866,17 @@ Le qualifiche avviano la configurazione della struttura. L'elenco può
 essere incompleto e si può integrare manualmente in più sessioni.
 **Verifica.** Creare senza qualifiche, riaprire dalla dashboard e
 aggiungere una figura in un secondo momento conservando le precedenti.
+
+### TM-041 · Personale e account
+
+**Decisione.** Un calendario per reparto, con gruppi separati rinviati.
+Inserimento manuale, importazione Excel o invito email. Si può assegnare
+un turno senza account e collegare in seguito la scheda alla persona
+registrata, conservando lo storico.
+
+**Rischio e proposta.** In caso di omonimia evitare collegamenti automatici
+basati sul nome. Verificare che un secondo import non duplichi le schede.
+
+**Domanda aperta.** Cosa serve per salvare una scheda? Si propongono
+nome e cognome, sigla univoca suggerita e modificabile, qualifica
+completabile in seguito. Email necessaria per l'invito.
