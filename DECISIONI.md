@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 52 · 29 dicembre 2026 · Versione 0.5
+Revisione 53 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1020,3 +1020,16 @@ contatore degli straordinari, la retribuzione e la conversione in recuperi.
 L'applicabilità al reparto resta da verificare. Restano previsti ferie,
 permessi e recuperi orari indipendenti. Nessun credito automatico per
 eventuali eccedenze delle ore pianificate.
+
+### TM-053 · Direttive ricevute e pianificazione del reparto
+
+**Decisione.** La provenienza riguarda la singola disposizione e può
+variare nel tempo anche per la stessa attività. Il reparto registra
+le direttive e i relativi giustificativi manualmente o, se possibile,
+da PDF. Una funzione separata pianifica quanto resta da assegnare.
+Se la direzione ha già disposto tutto, non generare ulteriori turni.
+Resta escluso il portale della direzione nella 1.0.
+
+**Verifica proposta.** Controllare le voci importate prima di confermarle,
+segnalare codici sconosciuti e duplicati e proteggere le assegnazioni
+ufficiali. Chiarire quali voci sono chiamate giustificativi.
