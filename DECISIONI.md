@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 48 · 29 dicembre 2026 · Versione 0.5
+Revisione 49 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -974,3 +974,15 @@ La vista dei colleghi mantiene le regole TM-047.
 Distinguere numero di richieste, rifiuti e giornate richieste e concesse.
 Separare gli accoglimenti parziali. Escludere ritiri e richieste pendenti
 dai rifiuti. Provare una richiesta di tre giorni accolta per due.
+
+### TM-049 · Priorità dei desiderata, 6.7
+
+**Decisione.** Priorità ordinaria, importante o indispensabile, con
+limiti configurabili e senza richiedere motivazioni personali.
+Storico confrontabile su 1, 3, 6 o 12 mesi, con 3 mesi iniziali.
+
+**Domanda.** Quando le ferie rendono indisponibile un medico?
+**Proposta.** Distinguere richiesta, accordo interno e autorizzazione
+ufficiale. La priorità non autorizza le ferie. Aggiornare la stessa
+voce alla conferma, bloccando le assegnazioni incompatibili senza
+duplicare l'assenza. Un riposo concordato non consuma ferie.
