@@ -1,3 +1,4 @@
+import { requestsPage } from './requests.js'
 import { activitiesPage } from './activities.js'
 import { daily, visibleSlots } from './planning.js'
 import { personnel } from "./staff.js"
@@ -19,6 +20,7 @@ export function navigation(page, id, compact = false) {
       personale: sections.personale,
       attivita: sections.attivita,
       calendario: sections.calendario,
+      richieste: mobile.richieste,
       impostazioni: ['Impostazioni', 'settings']
     }
     return Object.entries(local).map(([key, [title, symbol]]) => {
@@ -160,6 +162,7 @@ export function ward(page, id, offset, filter) {
     )}</main></div>`
   }
   if (item && page === 'impostazioni') content = overview(item)
+  else if (item && page === 'richieste') content = requestsPage(item, offset, filter)
   else if (item && page === 'attivita') content = activitiesPage(item, offset)
   else if (item && page === "personale") content = personnel(item, offset)
   else if (page === "oggi") content = dashboard(id, items)

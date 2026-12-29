@@ -1,3 +1,4 @@
+import { unavailable } from './availability.js'
 import { ensure } from './registry.js'
 import { staff, active, statusAt, siteAt, editUnit } from './people.js'
 import { dayNumber, dayString, slots, bookings } from './agenda.js'
@@ -24,7 +25,7 @@ function conflict(unit, slot, other) {
   }
 }
 
-function nearby(unit, slot) {
+export function nearby(unit, slot) {
   // Controlla anche le notti del giorno prima e del mese successivo.
   const list = []
   for (let i = -2; i <= 2; i++) {
@@ -40,6 +41,8 @@ export function suitability(unit, slot, person, others = nearby(unit, slot)) {
   const dates = [slot.day]
   if (slot.last !== slot.day && slot.to !== '00:00') dates.push(slot.last)
   const errors = []
+  const absent = unavailable(unit, slot, person.id)
+  if (absent) errors.push('Indisponibilità confermata')
   if (dates.some(d => !active(person, d))) errors.push('Fuori organico')
   if (dates.some(d => siteAt(person, slot.site, d) === 'Esclusa')) {
     errors.push('Sede esclusa')
@@ -58,7 +61,7 @@ export function suitability(unit, slot, person, others = nearby(unit, slot)) {
     if (issue) errors.push(issue + ' · ' + other.day + ' ' + other.from)
   }
   return {
-    errors, autonomous: states.every(s => s === 'Autonomo'),
+    errors, absent, autonomous: states.every(s => s === 'Autonomo'),
     trainee: states.includes('Solo in affiancamento'),
     status: [...new Set(states)].join(' / ')
   }
@@ -70,18 +73,22 @@ export function coverage(unit, slot, list = bookings(unit, slot)) {
   const others = nearby(unit, slot)
   let autonomous = 0
   let trainees = 0
+  let absent = 0
   const ids = new Set(list.map(b => b.person))
   for (const id of ids) {
     const p = staff(unit).find(p => p.id === id)
     const result = suitability(unit, slot, p, others)
-    if (result.autonomous) autonomous++
-    if (result.trainee) trainees++
+    if (result.absent) absent++
+    else {
+      if (result.autonomous) autonomous++
+      if (result.trainee) trainees++
+    }
     for (const error of result.errors) issues.push(p.code + ' · ' + error)
   }
   const { min, max, autonomy } = slot.rule
-  if (max && ids.size > max) issues.push('Superato il massimo di presenze')
+  if (max && ids.size - absent > max) issues.push('Superato il massimo di presenze')
   if (trainees && !autonomous) issues.push('Affiancamento senza autonomo')
-  const count = ids.size - (task.countTrainees ? 0 : trainees)
+  const count = ids.size - absent - (task.countTrainees ? 0 : trainees)
   const missing = Math.max(0, min - count, autonomy - autonomous)
   return { count, missing, issues, autonomous }
 }
@@ -102,7 +109,8 @@ export function saveBooking(id, key, person, source, remove = false) {
       const doctor = staff(unit).find(p => p.id === person)
       const result = suitability(unit, slot, doctor)
       ensure(!result.errors.length, result.errors.join(' · '))
-      ensure(!slot.rule.max || next.length <= slot.rule.max, 'Massimo raggiunto.')
+      const attending = next.filter(b => !unavailable(unit, slot, b.person))
+      ensure(!slot.rule.max || attending.length <= slot.rule.max, 'Massimo raggiunto.')
       ensure(!result.trainee || coverage(unit, slot, next).autonomous,
         'Assegna prima un autonomo per l’intera fascia.')
     }

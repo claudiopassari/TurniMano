@@ -41,13 +41,12 @@
 | 0.7.2 | TM-069 · Nomi e cognomi | 120 → 61 clic manuali | Elenco compatto, inserimento continuo, incolla, confronto dei clic su 30 medici e conservazione della ricerca |
 | 0.8.0 | TM-070 · Unico Personale | Implementato | Inserimento, ricerca, ordinamento e modifiche sulla stessa tabella. Esclusione di una sede in due clic |
 | 0.8.0 | TM-071 · Attività e calendario | Implementati in locale | Dati preesistenti, due presidi, modifiche per data, assegnazioni e avvisi |
-| Prossimo confronto | TM-045–049 · Indisponibilità e desiderata | Da precisare | Distinguere assenze, richieste e preferenze facoltative prima del calcolo |
-| Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
-| 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |
-| Desiderata | TM-047 · Visibilità | Approvata | Modalità anonima predefinita. Definire gli avvisi di copertura |
-| Desiderata | TM-048 · Conflitti | Approvata | Avviso, storico e decisione manuale. Periodo definito in TM-049 |
-| Desiderata | TM-049 · Priorità | Approvate | Chiarire gestione delle ferie in attesa di autorizzazione |
-| Contatori personali | TM-050, TM-051 e TM-052 | Ferie, permessi e recuperi | Straordinari rinviati |
+| 0.9.0 | TM-072 · Richieste | Demo locale | Invio, valutazione, esiti parziali, revoca e calendario |
+| 0.9.0 | TM-045 e TM-046 · Indisponibilità e preferenze | Implementate | Fasce, ripetizioni finite e preferenze disattivate all'avvio |
+| 0.9.0 | TM-047 · Visibilità | Vista personale simulata | Conteggio anonimo iniziale, modalità privata o condivisa |
+| 0.9.0 | TM-048 e TM-049 · Conflitti e priorità | Implementati | Stima, incarichi protetti, storico e limiti mensili |
+| 0.9.0 | TM-050–052 · Saldi indicativi | Demo personale | Ferie, permessi e recuperi. Straordinari rinviati |
+| Prossimo confronto | TM-059–064 · Preparazione del generatore | Da validare | Regole operative e soglie prima della generazione |
 | Pianificazione | TM-053 · Direttive e attività residue | Inserimento manuale locale | Importazione PDF e generazione residua da implementare |
 | Attività | TM-054 e TM-055 · Configurazione per sede | 0.8.0 locale | Nome, sigla, colore e sedi. Ambulatori distinti |
 | Attività | TM-056 · Orari | 0.8.0 locale | Programmazione libera e ricorrente, eccezioni e festivi |

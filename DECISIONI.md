@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 71 · Versione 0.8.0 · Personale, attività e calendario
+Revisione 72 · Versione 0.9.0 · Richieste, assenze e desiderata
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1539,3 +1539,65 @@ variazioni su data prevalgono su festivi e sospensioni, mai su chiusure.
 I conflitti delle direttive ricevute rimangono segnalati. Il conteggio
 non certifica l'idoneità. Da verificare vincoli, indisponibilità e
 limiti applicabili prima di usare la pianificazione in servizio.
+
+### TM-072 · Richieste del reparto · 29 dicembre 2026
+
+**Mandato e confronto prima del codice.** Dopo la 0.8.0 Claudio ha
+autorizzato il modulo indisponibilità, ferie e desiderata. Un solo
+ingresso per TM-022 e TM-045–052, con dati fittizi in IndexedDB.
+
+- Come chiedere un giorno libero? Una data, un tipo e il medico se
+  inserisce il referente. Mostrare fine, fascia e ripetizione solo
+  quando utili. Consentire più giorni e ricorrenze settimanali finite.
+  Una fascia oltre mezzanotte deve controllare anche la notte precedente.
+- Che effetto ha l'invio? All'inizio convalida manuale. Un riposo o
+  un'indisponibilità accolti escludono nuove assegnazioni di reparto.
+  Ferie, permessi e recuperi prevedono accordo interno e autorizzazione
+  registrata a parte sulla stessa voce. Solo quest'ultima è vincolante.
+  L'automatismo per categoria non concede autorizzazioni ufficiali.
+  In caso di possibile scopertura lasciare la richiesta al referente.
+- Come evitare dati superflui? Nessuna motivazione. Preferenze a favore
+  o contro un turno inizialmente disattivate e sempre facoltative.
+  La disattivazione conserva lo storico. Nella vista personale contare
+  ogni collega una volta per giorno in modalità anonima. Nessun nome
+  in modalità privata. Le viste demo non costituiscono controllo accessi.
+- Come aiutare chi decide? Indicare conflitti, possibili sostituti e
+  stima per fascia. Nessuna precedenza cronologica. Mostrare storico
+  su 1, 3, 6 o 12 mesi, esiti parziali e limiti di priorità configurabili.
+  Conservare le assegnazioni esistenti, comprese quelle della direzione.
+- Come mantenere il saldo? Base manuale con data, giorni ferie e ore di
+  permesso o recupero autorizzati. Niente maturazione o straordinari.
+  Evitare addebiti duplicati dopo conferma, revoca o riallineamento.
+- Prove previste. Nuovo reparto e reparto preesistente, accoglimento di
+  due giorni su tre, doppio invio, conflitti tra finestre, turno notturno,
+  preferenza disattivata, riservatezza della vista medico e riapertura.
+
+**Scelte della 0.9.0 da verificare nella prova di reparto.** La nuova
+scheda Richieste contiene Reparto, Le mie e Regole. L'inserimento
+per conto di un medico usa la vista Reparto. Il medico simulato è quello
+collegato in Personale. La vista Le mie applica la visibilità TM-047.
+Chiunque usi la stessa demo può aprire Reparto. Non esiste ancora
+isolamento fra utenti, invio di email o autorizzazione istituzionale.
+
+- Le regole partono con convalida manuale, vista anonima, preferenze
+  spente e nessun limite. Ogni limite si applica al numero di richieste
+  attive della stessa priorità per medico e per mese interessato.
+  Una richiesta plurimensile conta una sola volta in ogni mese. Disattivare
+  le preferenze conserva gli esiti e ne sospende le indicazioni sui turni.
+- La richiesta ammette fino a 366 giorni per invio. Le ripetizioni
+  selezionano giorni della settimana entro la data finale. Le ferie
+  sono giornaliere. Permessi e recuperi richiedono gli orari. Confrontare
+  anche con le fasce iniziate il giorno precedente.
+- Le date accolte restano nella richiesta originale. Il referente
+  registra le autorizzazioni già ricevute. Gli incarichi in conflitto
+  restano visibili ma l'assente non copre il minimo. La stima preventiva
+  considera indisponibili anche i richiedenti in attesa. È per singola
+  fascia e non risolve contemporaneamente tutte le scoperture.
+- Saldi di prova aggiornabili solo nella vista personale, separati per
+  tipo. Si usano giorni di calendario per ferie e ore civili riferite
+  al giorno iniziale per permessi e recuperi. Il saldo base include la
+  data di riferimento. Le quantità future non sono già sottratte.
+- Prossimo confronto TM-059–064. Quali regole del reparto applicare
+  al generatore e con quale priorità? Proposta di distinguere vincoli
+  operativi, avvisi normativi e preferenze, con spiegazione per medico.
+  Prima di implementare servono conferma delle soglie e nuovo PROCEDI.

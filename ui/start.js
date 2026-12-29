@@ -1,3 +1,4 @@
+import { bindRequests } from './requests.js'
 import { bindActivities } from './activities.js'
 import { bindPlanning } from './planning.js'
 import { bindRemoval } from './removal.js'
@@ -19,7 +20,7 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.8.0</small>'
+  let tools = '<small>Demo · v0.9.0</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
@@ -80,6 +81,7 @@ function render() {
   document.title = root.querySelector('h1').textContent + ' · TurniMano'
   if (location.hash) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
+  if (item && page === 'richieste') bindRequests(main, item, render)
   if (item && page === 'attivita') bindActivities(main, item)
   if (item && page === 'calendario') bindPlanning(main, item, render)
   if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)

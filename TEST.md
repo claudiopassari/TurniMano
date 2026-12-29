@@ -187,3 +187,25 @@ Ripetute le prove con dati fittizi nei reparti locali.
 
 Il collaudo usa la simulazione locale. Restano da validare limiti
 normativi, regole individuali, gestione delle assenze e generazione.
+
+## 0.9.0 · TM-072
+
+- Chromium, Firefox e WebKit. Superati `tests/leave.py` e
+  `tests/activities.py`. Provati il collegamento al calendario,
+  le preferenze facoltative, la visibilità anonima e privata, i duplicati
+  e la modifica della stessa richiesta da due finestre.
+- Su tre giorni di ferie richiesti, due accolti. Il solo accordo interno
+  lascia invariata la copertura. Registrata l'autorizzazione, il saldo
+  passa da 15 a 14 giorni con un altro giorno futuro. Il turno di PS
+  resta visibile con il conflitto. La revoca ripristina saldo e copertura.
+- Chromium. Ripetuti i test di personale, griglia, correzioni, velocità,
+  migrazione, reparti, backup e impaginazione. Per inserire 30 medici da
+  due colonne bastano ancora due clic oltre all'incolla.
+- Node. Superati `tests/periods.js`, `tests/agenda.js` e
+  `tests/availability.js`.
+- axe-core in Chromium. Nessuna violazione segnalata nelle sette viste
+  esaminate fra 320 e 1212 px. Restano da provare i dispositivi fisici,
+  Safari ed Edge reali e i lettori di schermo.
+
+Le prove usano dati fittizi e profili simulati nel browser. Non verificano
+autorizzazioni reali, conteggi contrattuali o conformità normativa.

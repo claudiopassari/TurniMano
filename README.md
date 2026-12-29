@@ -1,9 +1,9 @@
-# TurniMano · 0.8.0
+# TurniMano · 0.9.0
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.8.0
+## Prova della versione 0.9.0
 
 Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
 Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
@@ -85,12 +85,45 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
 6. Il conteggio è indicativo. Verifica gli avvisi anche a minimo raggiunto.
    Le qualifiche e le abilitazioni dipendono dai dati del reparto. Per
    affiancare serve un autonomo assegnato alla medesima fascia.
-   Il prototipo non verifica tutti i vincoli individuali, le assenze,
+   Il prototipo non verifica tutti i vincoli individuali o
    i limiti legali o contrattuali. Nessuna pubblicazione ufficiale.
+
+## Richieste e assenze
+
+Apri un reparto locale e scegli **Richieste**. In **Reparto** seleziona
+un medico, il tipo e la data. Se serve attiva Più giorni o Fascia oraria.
+Una fine anticipata indica il giorno dopo. Per ripetere una richiesta,
+indica anche la fine del periodo e seleziona i giorni della settimana.
+
+- **Da valutare** mostra le richieste in attesa e gli accordi interni.
+  Puoi approvare solo alcuni giorni. Il riepilogo individuale in Storico
+  confronta 1, 3, 6 o 12 mesi, inizialmente tre. Si basa sulla data di invio.
+  Controlla copertura stimata ed eventuali sostituti per fascia prima
+  di decidere. Una priorità non attribuisce precedenza automatica.
+- **Ferie, permessi e recuperi** diventano vincolanti quando registri
+  l'autorizzazione ricevuta. L'accordo interno è un passaggio intermedio.
+  Per giorno libero e indisponibilità basta l'accoglimento. Il calendario
+  conserva gli incarichi incompatibili e li segnala. Verifica la copertura
+  prima di confermare una sostituzione. Le preferenze sono indicazioni.
+- **Regole** permette di attivare preferenze, configurare limiti mensili,
+  visibilità e convalida automatica per categoria. Con una possibile
+  scopertura o un incarico in conflitto la richiesta resta al referente.
+  I dati salvati sono separati per reparto.
+- **Le mie** richiede una scheda collegata. In Personale apri un nome,
+  poi Recapiti, profilo e foto e Collega al mio profilo demo. In questa
+  vista puoi ritirare le richieste in attesa, controllare gli esiti e
+  indicare saldi di partenza. Ogni collega vale una volta nel conteggio
+  anonimo della data iniziale. I ruoli sono simulati. Chi ha accesso
+  a questo browser può aprire la vista Reparto. Usa solo dati inventati.
+
+I saldi non hanno valore amministrativo. Il calcolo considera i giorni
+di calendario autorizzati e le ore civili di permesso o recupero, senza
+maturazione automatica. Gli importi futuri e in attesa sono separati.
+Non vengono inviati messaggi o richieste a persone o enti esterni.
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.8.0. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.9.0. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/create.js gestisce il modulo, ui/entity-search.js la ricerca,
@@ -113,6 +146,10 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
   database/activities.js salva le configurazioni, database/agenda.js
   calcola le ricorrenze e database/coverage.js verifica la copertura.
   Le modifiche condividono la transazione con controllo della revisione.
+- ui/requests.js collega modulo e lista in ui/request-form.js e
+  ui/request-list.js. database/availability.js gestisce intervalli e
+  visibilità, database/requests.js esiti e stima, database/balances.js
+  statistiche e saldi. I dati sono aggiunti solo al reparto interessato.
 - ui/import.js legge le righe con database/workbook.js, eseguito in
   un worker temporaneo. [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js)
   è incluso senza modifiche in vendor con [licenza Apache 2.0](vendor/SheetJS-LICENSE.txt).

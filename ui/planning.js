@@ -1,3 +1,4 @@
+import { wishes, entries, effectiveDays, live, preference, touches } from '../database/availability.js'
 import { registry } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
 import { slots, bookings, repeats } from '../database/agenda.js'
@@ -26,7 +27,7 @@ function editor(unit, slot) {
   people.sort((a, b) => fullName(a).localeCompare(fullName(b), 'it'))
   const names = people.map(p => {
     const state = suitability(unit, slot, p)
-    const hint = state.errors[0] || state.status
+    const hint = state.errors[0] || wishes(unit, slot, p.id) || state.status
     return [p.id, fullName(p) + ' · ' + p.code + ' · ' + hint]
   })
   const sources = [['reparto', 'Reparto'], ['direzione', 'Direzione']]
@@ -105,8 +106,21 @@ export function daily(unit, offset, mine) {
     'Nessuna fascia programmata.'
   const fest = unit.holidays?.includes(day)
   const label = fest ? 'Togli festivo' : 'Segna festivo'
+  const person = staff(unit).find(p => p.mine)
+  const requests = entries(unit).filter(r => live(r) && (!mine || r.person === person?.id)
+    && touches(r, effectiveDays(r), { day, task: r.task }))
+  const absences = requests.filter(r => r.status === 'approved' && !preference(r.kind))
+  const names = absences.map(r => {
+    const p = staff(unit).find(p => p.id === r.person)
+    const time = r.from ? ' · ' + r.from + '–' + r.to + (r.to < r.from ? ' (+1)' : '') : ''
+    return esc(fullName(p)) + time
+  })
+  const target = unit.id + '/richieste/' + (mine ? 'mie/' : 'reparto/') + day
   return panel(format(offset), `<div id="daily" data-day="${day}">
     <small>Prova locale · Nessuna pubblicazione o verifica normativa.</small>
+    ${names.length ? `<small class="attention">Indisponibilità ·
+      ${names.join(', ')}</small>` : ''}
+    ${link(target, 'Richieste del giorno (' + requests.length + ')', 'clipboard-list')}
     ${details || '<p>' + empty + '</p>'}
     ${mine ? '' : skipped(unit, day)}
     <div class="line">
