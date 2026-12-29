@@ -4,71 +4,68 @@ import {
 } from '../database/registry.js'
 import { link, escape as esc } from './common.js'
 
-const options = values => Array.from(new Set(values.filter(Boolean))).sort()
-  .map(value => `<option>${esc(value)}</option>`).join('')
+const get = id => document.getElementById(id)
+const geo = ['region', 'province', 'city']
 
 function search() {
-  return `<label>Cerca ente
-    <input id="query" type="search" placeholder="Nome, comune, codice IPA o fiscale">
-    </label><div class="pair">
-    <label>Regione<select id="region"><option value="">Tutte</option>
-    ${options(catalog.map(e => e.region))}</select></label>
-    <label>Provincia<select id="province"></select></label></div>
+  return `<label>Cerca per nome o codice
+    <input id="query" type="search" placeholder="Es. Pini o codice IPA">
+    </label>
     <label id="count" for="entities"></label>
     <select id="entities" required></select>
     <p id="chosen" aria-live="polite"></p>
-    <details><summary>Ente assente?</summary>
-    <p>Aggiungi un ente solo su questo dispositivo. Potrai riutilizzarlo.</p>
-    <label>Denominazione dell’ente<input id="missing" maxlength="160"></label>
-    <button id="request" type="button">Aggiungi e seleziona</button>
-    <p id="outcome" role="status">${registry.requests.map(esc).join(' · ')}</p>
+    <details><summary>Non trovi l’ente? Aggiungilo</summary>
+      <p>Potrai riutilizzarlo negli altri reparti su questo dispositivo.</p>
+      <label>Denominazione dell’ente
+        <input id="missing" maxlength="160"></label>
+      <small>Dati geografici facoltativi</small>
+      <label>Regione<input id="region" maxlength="80"></label>
+      <div class="pair">
+        <label>Provincia<input id="province" maxlength="80"></label>
+        <label>Comune<input id="city" maxlength="80"></label>
+      </div>
+      <button id="request" type="button">Aggiungi e seleziona</button>
+      <p id="outcome" role="status"></p>
     </details>`
-}
-
-function configOptions() {
-  const sources = registry.units.map(u =>
-    `<option value="${u.id}">Copia da ${esc(u.name)} · ${esc(entity(u.entity).id)}</option>`)
-  return `<label>Configurazione iniziale<select id="config">
-    <option value="empty">Parti da zero</option>
-    <option value="clinic">Modello ambulatoriale</option>
-    ${sources.join('')}</select></label>
-    <small>Solo impostazioni di partenza. Personale, sedi e turni esclusi.</small>`
 }
 
 export function form(item) {
   const back = item ? item.id + '/oggi' : 'reparti'
   return link(back, item ? 'Dashboard' : 'I miei reparti', 'arrow-left') + `
     <h1>${item ? 'Modifica reparto' : 'Crea reparto'}</h1>
-    <p>Passaggio 1 di 7 · Demo locale. Usa solo dati di prova.</p>
-    <form id="unit">
-      <section><h2>Ente sanitario</h2>
+    <p>Demo locale · Usa solo dati di prova.</p>
+    <form id="unit" novalidate>
+      <div id="steps" class="steps" hidden></div>
+      <section><h2 tabindex="-1">A quale ente appartiene il reparto?</h2>
       ${item ? esc(entity(item.entity).name) : search()}</section>
-      <section><h2>Presidi operativi</h2>
-        <p>Indica solo le sedi del reparto. Le date riguardano questa unità.</p>
+      <section><h2 tabindex="-1">In quali presidi opera?</h2>
+        <p>Seleziona le sedi dell’ente o scrivine di nuove.
+          Le date riguardano il reparto.</p>
         <div id="choices"></div><datalist id="known"></datalist>
         <div id="periods"></div>
         <button type="button" class="light" id="add">+ Aggiungi sede o periodo</button>
       </section>
-      <section><h2>Unità operativa</h2>
+      <section><h2 tabindex="-1">Come si chiama il reparto?</h2>
         <label>Nome del reparto<input id="name" required maxlength="110"
           value="${esc(item?.name || '')}" placeholder="Es. Chirurgia della Mano"></label>
         <label>Acronimo (facoltativo)<input id="code" maxlength="18"
           value="${esc(item?.code || '')}"></label>
-        <label>In quale ruolo operi?<select id="role" required>
+      </section>
+      <section><h2 tabindex="-1">Qual è il tuo ruolo nella gestione?</h2>
+        <label>Ruolo<select id="role" required>
           <option value="">Dichiara il tuo ruolo</option>
-          ${options(['Responsabile', 'Amministratore'])}
+          <option>Responsabile</option>
+          <option value="Amministratore">Amministratore delegato</option>
         </select></label>
-        ${item ? '' : configOptions()}
+        <div id="review"></div>
       </section>
       <small id="draftInfo"></small><p role="alert" id="error"></p>
       <div class="line">${link(back, 'Annulla')}
-      <button id="save">${item ? 'Salva modifiche' : 'Crea reparto'}</button>
+        <button type="button" id="previous" class="light" hidden>Indietro</button>
+        <button id="save">Salva modifiche</button>
       </div>
     </form>`
 }
-
-const get = id => document.getElementById(id)
-
 function addPeriod(name = '', start = today(), end = '', saved = false) {
   const group = document.createElement('fieldset')
   const fixed = saved ? 'readonly' : ''
@@ -95,7 +92,7 @@ function addPeriod(name = '', start = today(), end = '', saved = false) {
 
 function siteOptions(id) {
   const names = registry.sites.filter(s => s.entity === id).map(s => s.name)
-  get('known').innerHTML = options(names)
+  get('known').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('')
   const choices = get('choices')
   choices.replaceChildren()
   for (const name of names) {
@@ -118,15 +115,11 @@ function siteOptions(id) {
 }
 
 function setupSearch() {
-  const region = get('region')
-  const province = get('province')
   const select = get('entities')
 
   function filter() {
     const words = get('query').value.split(/\s+/).map(key)
     const matches = catalog.filter(e => {
-      if (region.value && e.region !== region.value) return false
-      if (province.value && e.province !== province.value) return false
       const text = key([e.name, e.id, e.tax, e.city, e.province].join(' '))
       return words.every(w => text.includes(w))
     })
@@ -156,42 +149,141 @@ function setupSearch() {
       ? e.name + (e.local ? ' · Locale' : ' · ' + e.province + ' · IPA ' + e.id)
       : 'Seleziona un ente per aggiungere i presidi.'
   }
-  region.onchange = () => {
-    const rows = catalog.filter(e => !region.value || e.region === region.value)
-    province.innerHTML = '<option value="">Tutte</option>'
-      + options(rows.map(e => e.province))
-    filter()
-  }
-  get('query').oninput = province.onchange = filter
+  get('query').oninput = filter
   get('request').onclick = async () => {
+    const button = get('request')
+    button.disabled = true
     try {
-      const id = await addEntity(get('missing').value.trim())
+      const details = Object.fromEntries(geo.map(k => [k, get(k).value.trim()]))
+      const id = await addEntity(get('missing').value.trim(), details)
       if (!select.isConnected) return
-      region.value = ''
       get('query').value = ''
-      region.onchange()
+      filter()
       select.value = id
       select.onchange()
       select.dispatchEvent(new Event('input', { bubbles: true }))
       get('outcome').textContent = 'Ente salvato in locale e selezionato.'
+      get('save').focus()
     } catch (error) {
-      get('outcome').textContent = error.message
+      if (select.isConnected) get('outcome').textContent = error.message
+    } finally {
+      button.disabled = false
     }
   }
   siteOptions('')
-  region.onchange()
+  filter()
 }
 
-// Una copia indipendente delle impostazioni, senza collegamenti al personale.
-function config() {
-  const source = get('config').value
-  if (source === 'clinic') {
-    return { activity: 'Ambulatorio', hours: '08:00 – 14:00', minimum: 1 }
+function values(item) {
+  return {
+    entity: item?.entity || get('entities').value,
+    periods: readPeriods(),
+    name: get('name').value.trim(),
+    code: get('code').value.trim(),
+    role: get('role').value,
+    step: Number(get('unit').dataset.step || 0)
   }
-  const original = registry.units.find(u => u.id === Number(source))
-  return original ? { ...original.config } : {}
 }
 
+// Ogni passaggio usa gli stessi campi della modifica completa.
+function show(step, focus = true) {
+  const form = get('unit')
+  form.dataset.step = step
+  const titles = ['Ente', 'Presidi', 'Reparto', 'Ruolo']
+  get('steps').hidden = false
+  get('steps').innerHTML = titles.map((title, i) =>
+    `<span ${i === step ? 'aria-current="step"' : ''}>${i+1} · ${title}</span>`
+  ).join('')
+  form.querySelectorAll('section').forEach((section, i) => {
+    section.hidden = i !== step
+    if (i === step && focus) section.querySelector('h2').focus()
+  })
+  get('previous').hidden = step === 0
+  get('save').textContent = step === 3 ? 'Crea reparto' : 'Avanti'
+  get('error').textContent = ''
+  if (step === 3) {
+    const data = values()
+    const names = data.periods.map(p => p.name).join(' · ')
+    get('review').innerHTML = `<div class="summary">
+      <strong>${esc(data.name)}</strong>
+      <small>${esc(entity(data.entity).name)} · ${esc(names)}</small></div>`
+  }
+  if (focus) form.dispatchEvent(new Event('input'))
+}
+
+function validate(item, step) {
+  const form = get('unit')
+  const visible = form.querySelectorAll('section:not([hidden])')
+  for (const section of visible) {
+    const invalid = section.querySelector('input:invalid, select:invalid')
+    if (invalid) {
+      invalid.reportValidity()
+      return false
+    }
+  }
+  const input = values(item)
+  if (item || step === 1) {
+    if (!input.periods.length) throw Error('Aggiungi almeno una sede.')
+    for (const [i, p] of input.periods.entries()) {
+      if (!key(p.name) || (p.end && p.end < p.start)) {
+        throw Error('Controlla nome e date della sede.')
+      }
+      const conflict = input.periods.slice(0, i).some(q =>
+        key(q.name) === key(p.name) && (!p.end || q.start <= p.end)
+        && (!q.end || p.start <= q.end))
+      if (conflict) throw Error('Periodi sovrapposti per ' + p.name)
+    }
+  }
+  if (!item && step === 2 && !key(input.name)) {
+    throw Error('Indica il nome del reparto.')
+  }
+  return true
+}
+
+export function bindForm(item) {
+  const form = get('unit')
+  if (item) {
+    siteOptions(item.entity)
+    get('periods').replaceChildren()
+    for (const p of item.periods) {
+      const site = registry.sites.find(s => s.id === p.site)
+      addPeriod(site.name, p.start, p.end, true)
+    }
+    get('role').value = item.role
+  } else setupSearch()
+  const draft = draftFor(item)
+  trackDraft(item, draft)
+  if (!item) {
+    const step = Number(form.dataset.step || 0)
+    show(entity(get('entities').value) ? step : 0, false)
+    get('previous').onclick = () => show(Number(form.dataset.step) - 1)
+  }
+  get('add').onclick = () => {
+    addPeriod()
+    form.dispatchEvent(new Event('input'))
+    get('periods').lastElementChild.querySelector('input').focus()
+  }
+  form.onsubmit = async event => {
+    event.preventDefault()
+    const save = get('save')
+    if (save.disabled) return
+    const step = Number(form.dataset.step)
+    try {
+      if (!validate(item, step)) return
+      if (!item && step < 3) return show(step + 1)
+      save.disabled = true
+      get('previous').disabled = true
+      const id = await saveUnit(values(item), item?.id)
+      try { draft.clear() } catch { /* Il reparto è già salvato. */ }
+      if (save.isConnected) location.replace('#' + id + '/oggi')
+    } catch (error) {
+      if (!save.isConnected) return
+      save.disabled = false
+      get('previous').disabled = false
+      get('error').textContent = error.message
+    }
+  }
+}
 function readPeriods() {
   return Array.from(get('periods').children, group => {
     const [name, start, end] = group.querySelectorAll('input')
@@ -203,7 +295,7 @@ function restore(data, item) {
   if (!item) {
     get('entities').value = data.entity
     get('entities').onchange()
-    get('config').value = data.config
+    get('unit').dataset.step = data.step || 0
   }
   for (const field of ['role', 'name', 'code']) get(field).value = data[field]
   get('periods').replaceChildren()
@@ -235,51 +327,5 @@ function trackDraft(item, draft) {
   get('unit').oninput = get('unit').onchange = save
   get('unit').querySelector('.line a').onclick = () => {
     try { draft.clear() } catch { info.textContent = warning }
-  }
-}
-
-function values(item) {
-  return {
-    entity: item?.entity || get('entities').value,
-    periods: readPeriods(),
-    name: get('name').value.trim(),
-    code: get('code').value.trim(),
-    role: get('role').value,
-    config: item ? '' : get('config').value
-  }
-}
-
-export function bindForm(item) {
-  if (item) {
-    siteOptions(item.entity)
-    get('periods').replaceChildren()
-    for (const period of item.periods) {
-      const site = registry.sites.find(s => s.id === period.site)
-      addPeriod(site.name, period.start, period.end, true)
-    }
-    get('role').value = item.role
-  } else setupSearch()
-  const draft = draftFor(item)
-  trackDraft(item, draft)
-  get('add').onclick = () => {
-    addPeriod()
-    get('unit').dispatchEvent(new Event('input'))
-    get('periods').lastElementChild.querySelector('input').focus()
-  }
-  get('unit').onsubmit = async event => {
-    event.preventDefault()
-    const save = get('save')
-    if (save.disabled) return
-    save.disabled = true
-    try {
-      const input = values(item)
-      input.config = item ? item.config : config()
-      const id = await saveUnit(input, item?.id)
-      try { draft.clear() } catch { /* Il reparto è già salvato. */ }
-      if (save.isConnected) location.replace('#' + id + '/oggi')
-    } catch (error) {
-      save.disabled = false
-      if (save.isConnected) get('error').textContent = error.message
-    }
   }
 }

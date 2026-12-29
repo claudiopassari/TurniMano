@@ -1,4 +1,4 @@
-import { saveProfiles } from '../database/registry.js'
+import { key, saveProfiles } from '../database/registry.js'
 import { escape as esc, link } from './common.js'
 
 const defaults = [
@@ -18,8 +18,8 @@ function field({ id, name, active }, saved = false) {
 export function profiles(item) {
   const saved = item.profiles || []
   const choices = defaults.map((name, i) => ({ id: i + 1, name }))
-    .filter(p => !saved.some(s => s.id === p.id || s.name === p.name))
-  return `<div class="label">Passaggio 2 di 7</div>
+    .filter(p => !saved.some(s => s.id === p.id || key(s.name) === key(p.name)))
+  return `<div class="label">Configurazione · 1 di 6</div>
     <h1>Qualifiche</h1>
     <form id="profiles"><section>
       <h2>Quali figure professionali lavorano nel reparto?</h2>
@@ -35,7 +35,7 @@ export function profiles(item) {
         <button id="confirm">Salva qualifiche</button>
       </div>
     </section></form>
-    ${link(item.id + '/guida/2', 'Anteprima personale', 'arrow-right')}`
+    ${link(item.id + '/personale', 'Vai al personale', 'arrow-right')}`
 }
 
 export function bindProfiles(item) {

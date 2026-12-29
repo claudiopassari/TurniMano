@@ -4,34 +4,36 @@ from playwright.sync_api import sync_playwright, expect
 
 url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8790/'
 
-
 def create(page, name):
     page.goto(url + '#crea')
     page.fill('#query', 'Pini CTO')
+    page.click('#save')
     if name.startswith('Prova'):
         expect(page.locator('#choices button')).to_have_count(0)
         page.fill('#periods input[list]', 'Pini')
     else:
         page.click('#choices button:text("Pini")')
+    if name.startswith('Prova'):
+        page.locator('fieldset input[type=date]').first.fill('2020-01-01')
+        page.click('#add')
+        page.locator('#periods input[list]').last.fill('CTO')
+    page.click('#save')
     page.fill('#name', name)
+    page.fill('#code', 'PN')
+    page.click('#save')
     page.select_option('#role', 'Amministratore')
-
 
 def run(context):
     page = context.new_page()
     page.set_default_timeout(4000)
     create(page, 'Prova <b>Nord</b>')
-    page.fill('#code', 'PN')
-    page.locator('fieldset input[type=date]').first.fill('2020-01-01')
-    page.select_option('#config', 'clinic')
-    page.click('#add')
-    page.locator('#periods input[list]').last.fill('CTO')
+
     page.reload()
     expect(page.locator('fieldset')).to_have_count(2)
     page.click('#save')
     expect(page.locator('.switch')).to_contain_text('Prova <b>Nord</b>')
     page.click('a[href="#3/guida/3"]')
-    expect(page.locator('main')).to_contain_text('Ambulatorio')
+    expect(page.locator('main')).not_to_contain_text('Ambulatorio')
     page.click('main a[href="#3/oggi"]')
     page.reload()
     expect(page.locator('.next + section .primary')).to_contain_text('Attività')
@@ -46,12 +48,14 @@ def run(context):
     create(page, 'MANO-NORD')
     page.click('#save')
     expect(page.locator('#error')).to_contain_text('già presente')
+    page.click('#previous')
     page.fill('#name', 'Seconda unità')
-    page.select_option('#config', '3')
+    page.click('#save')
+
     page.click('#save')
     expect(page.locator('.switch')).to_contain_text('Seconda unità')
     page.click('a[href="#4/guida/3"]')
-    expect(page.locator('main')).to_contain_text('Ambulatorio')
+    expect(page.locator('main')).not_to_contain_text('Ambulatorio')
     page.goto(url + '#modifica/4')
     page.wait_for_selector('#name')
     other = context.new_page()
@@ -74,8 +78,7 @@ def run(context):
     page.goto(url + '#4/oggi')
     expect(page.locator('.switch')).to_contain_text('Pini')
     page.goto(url + '#crea')
-    page.select_option('#region', 'Lombardia')
-    page.select_option('#province', 'Milano')
+
     page.fill('#query', '09320530968')
     expect(page.locator('#entities')).to_have_value('asstgp')
     page.click('summary')
@@ -87,7 +90,6 @@ def run(context):
     page.goto(url + '#3/oggi')
     expect(page.locator('.switch')).to_contain_text('CTO · Pini')
 
-
     page.goto(url + '#3/guida/1')
     page.locator('.profession input[type=checkbox]').first.check()
     page.click('#custom')
@@ -97,9 +99,9 @@ def run(context):
     expect(page.locator('#error')).to_contain_text('duplicata')
     custom.fill('Tecnico')
     page.click('#confirm')
-    expect(page.locator('progress')).to_have_attribute('value', '2')
+    expect(page.locator('progress')).to_have_attribute('value', '1')
     page.reload()
-    page.click('a[href="#3/guida/1"]')
+    page.locator('a[href="#3/guida/1"]').first.click()
     page.locator('.profession input[type=checkbox]').first.uncheck()
     page.locator('.profession input[type=text]').nth(1).fill('Tecnico A')
     page.click('#confirm')
@@ -110,12 +112,22 @@ def run(context):
     page.goto(url + '#crea')
     page.fill('#query', 'Ente simulato')
     expect(page.locator('#entities')).to_have_value('locale-1')
+    page.click('#save')
     page.fill('#periods input[list]', 'Sede nuova')
+    page.click('#previous')
+    page.fill('#query', 'Pini CTO')
+    page.click('#save')
+    expect(page.locator('#periods input[list]')).to_have_value('')
+    page.click('#previous')
+    page.fill('#query', 'Ente simulato')
+    page.click('#save')
+    expect(page.locator('#periods input[list]')).to_have_value('Sede nuova')
+    page.click('#save')
     page.fill('#name', 'Unità locale')
+    page.click('#save')
     page.select_option('#role', 'Responsabile')
     page.click('#save')
     expect(page.locator('.next')).to_contain_text('Ente simulato')
-
 
 with sync_playwright() as driver:
     browser = driver.chromium.launch(executable_path='/usr/bin/chromium')

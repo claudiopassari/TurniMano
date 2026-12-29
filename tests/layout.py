@@ -6,7 +6,6 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8785/'
 sections = ('oggi calendario personale attivita assenze desiderata '
             'scambi statistiche archivio impostazioni').split()
 
-
 def check(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 820})
     page.set_default_timeout(3000)
@@ -43,14 +42,16 @@ def check(browser, width):
     page.wait_for_selector('.switch:has-text("Traumatologia")')
     visit("crea")
     page.fill("#query", "Pini CTO")
+    page.click("#save")
     page.fill('#periods input[list]', 'Pini')
+    page.click('#save')
     page.fill("#name", "Unità di prova")
+    page.click("#save")
     page.select_option("#role", "Responsabile")
     page.click("#save")
-    page.wait_for_selector('h2:text("Reparto in configurazione")')
+    page.wait_for_selector('h2:text("Configura il reparto")')
     assert not errors, errors
     page.close()
-
 
 with sync_playwright() as driver:
     browser = driver.chromium.launch(executable_path='/usr/bin/chromium')

@@ -29,11 +29,13 @@
 | 0.4 | TM-028 e TM-035 · Creazione guidata | Primo passo operativo | Modifica e ripresa della guida dal reparto |
 | 0.4 | TM-029 e TM-031 · Sedi | Locale | Periodi per reparto e riuso delle sedi. Chiusura globale futura |
 | 0.5 | TM-038 e TM-039 · Qualifiche | Secondo passo della guida | Configurazione per reparto |
-| Prossima revisione | TM-040 · Creazione | La 0.5 salva già senza qualifiche | Concludere il modulo al ruolo e distinguere la configurazione successiva |
-| Modulo personale | TM-041 · Inserimento | In progettazione | Scheda senza account, Excel, invito e collegamento successivo |
-| Modulo personale | TM-042 · Scheda | Campi approvati | Verificare omonimie e privacy. Definire ore e sedi |
-| Modulo personale | TM-043 · Ore e sedi | Logica approvata | Verificare monte ore e criterio PS effettivi |
-| Modulo personale | TM-044 · Abilitazioni | Approvata | Regole per qualifica ed eccezioni individuali |
+| 0.6–0.7 | TM-040 · Creazione | Implementata | Quattro domande, bozza per scheda, configurazione successiva |
+| 0.6–0.7 | TM-041 · Inserimento | Locale | Manuale ed Excel con anteprima. Inviti reali dopo Firebase |
+| 0.6–0.7 | TM-042 · Scheda | Locale | Omonimie, sigla, foto, consenso e profilo simulato |
+| 0.6–0.7 | TM-043 · Ore e sedi | Impostazioni locali | Verificare il criterio PS effettivo prima dei conteggi |
+| 0.6–0.7 | TM-044 · Abilitazioni | Configurabili | Regole per qualifica ed eccezioni individuali. Controlli sui turni futuri |
+| 0.6–0.7 | TM-065 · Collaudo | Chromium, Firefox e WebKit | Verificare su dispositivi fisici e browser di destinazione |
+| 0.8 proposta | TM-055 · Attività per sede | Prossimo confronto | Estendere le attività mantenendo abilitazioni e identificativi |
 | Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |
 | Desiderata | TM-047 · Visibilità | Approvata | Modalità anonima predefinita. Definire gli avvisi di copertura |

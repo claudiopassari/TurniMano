@@ -1,0 +1,193 @@
+import { registry, today } from '../database/registry.js'
+import { statuses, places, limits, saveSettings } from '../database/people.js'
+import { escape as esc } from './common.js'
+import {
+  input, select, period, dates, actions, onSave, value,
+  addGroup, remove, groupControls
+} from './fields.js'
+
+const weekly = 'type="number" min="0.01" max="168" step="0.01"'
+const days = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
+
+// Usa gli identificativi delle sedi anche in caso di riapertura.
+export function sitesFor(unit) {
+  return registry.sites.filter(s => unit.periods.some(p => p.site === s.id))
+}
+
+function defaults(row = { start: today() }) {
+  const policies = [
+    ['', 'Da verificare'], ['yes', 'Incluse'], ['no', 'Escluse']
+  ]
+  return `<fieldset>${period(row)}
+    <div class="pair">
+      ${input('Ore settimanali', 'hours', row.hours, weekly)}
+      ${select('Ore di pronto soccorso', 'ps', policies, row.ps)}
+    </div>${remove}</fieldset>`
+}
+
+function activity(unit, task) {
+  const profiles = unit.profiles?.filter(p => p.active) || []
+  const fields = profiles.map(p =>
+    select(p.name, 'profile-' + p.id, statuses, task?.defaults[p.id]))
+  return `<fieldset data-id="${task?.id || ''}">
+    ${input('Nome attività', 'task', task?.name, 'required maxlength="80"')}
+    <div class="pair">${fields.join('')}</div>
+    ${task ? '' : remove}</fieldset>`
+}
+
+export function settings(unit) {
+  const hours = unit.hours ?? [{ start: today() }]
+  return `<form id="settings">
+    <section><h2>Orario comune</h2>
+      <p>Indica le ore previste per il reparto. Puoi lasciarle da definire.
+        Un turno di PS occupa sempre la fascia assegnata.</p>
+      <div id="hours">${hours.map(defaults).join('')}</div>
+      ${addGroup('moreHours', 'Nuovo periodo')}
+    </section>
+    <section><h2>Abilitazioni per qualifica</h2>
+      <p>Registra le attività del reparto e scegli chi può svolgerle.
+        Le schede personali ereditano questi valori.</p>
+      <div id="tasks">
+        ${(unit.tasks || []).map(t => activity(unit, t)).join('')}
+      </div>
+      ${addGroup('moreTasks', 'Aggiungi attività')}
+    </section>
+    ${actions(unit, 'Salva impostazioni')}
+  </form>`
+}
+
+export function bindSettings(form, unit) {
+  groupControls(form, '#moreHours', '#hours', defaults)
+  groupControls(form, '#moreTasks', '#tasks', () => activity(unit))
+  onSave(form, unit, () => {
+    const hours = Array.from(form.querySelectorAll('#hours fieldset'), row => ({
+      ...dates(row), hours: value(row, 'hours'), ps: value(row, 'ps')
+    }))
+    let next = unit.tasks?.length || 0
+    const tasks = Array.from(form.querySelectorAll('#tasks fieldset'), row => {
+      const id = Number(row.dataset.id) || ++next
+      const old = unit.tasks?.find(t => t.id === id)
+      const defaults = { ...old?.defaults }
+      for (const field of row.querySelectorAll('select')) {
+        defaults[field.name.slice(8)] = field.value
+      }
+      return { id, name: value(row, 'task'), defaults }
+    })
+    return saveSettings(unit.id, hours, tasks)
+  })
+}
+
+function terms(unit, row = { start: today() }) {
+  const regimes = ['Come il reparto', 'Tempo pieno', 'Part-time']
+  const choices = days.map((d, i) => `<label class="tick">
+    <input type="checkbox" name="day" value="${i}"
+    ${row.days?.includes(i) ? 'checked' : ''}>${d}</label>`)
+  const sites = sitesFor(unit).map(s =>
+    select(s.name, 'site-' + s.id, places, row.sites?.[s.id]))
+  return `<fieldset>${period(row)}
+    <div class="pair">
+      ${select('Regime', 'mode', regimes, row.mode)}
+      ${input('Ore settimanali', 'hours', row.hours, weekly)}
+    </div>
+    <p>Ore vuote per usare quelle del reparto.</p>
+    <strong>Giorni fissi, se previsti</strong>
+    <div class="week">${choices.join('')}</div>
+    <div class="pair">${sites.join('')}</div>${remove}
+  </fieldset>`
+}
+
+function rule(unit, row = { start: today() }) {
+  const tasks = unit.tasks || []
+  const maximum = row.type === 'Massimo mensile' ? row.value : ''
+  const options = tasks.length ? ['Attività', ...limits] : limits
+  return `<fieldset>
+    ${select('Tipo di eccezione', 'type', options, row.type)}
+    <div data-kind="Attività" class="pair">
+      ${select('Attività', 'task', tasks.map(t => [t.id, t.name]), row.task)}
+      ${select('Abilitazione', 'status', statuses, row.value)}
+    </div>
+    <div data-kind="Massimo mensile">
+      ${input('Tipo di turno', 'shift', row.name, 'maxlength="80"')}
+      ${input('Massimo al mese', 'limit', maximum, 'type="number" min="0"')}
+    </div>
+    <div data-kind="Altro vincolo">
+      ${input('Vincolo operativo', 'note', row.name, 'maxlength="120"')}
+    </div>
+    ${period(row)}${remove}
+  </fieldset>`
+}
+
+export function conditions(unit, person) {
+  const base = (unit.tasks || []).map(t =>
+    `<small>${esc(t.name)} · ${esc(t.defaults[person.profile] || statuses[0])}</small>`)
+  return `<section>
+    <h2>Orario e sedi</h2>
+    <p>Di base valgono le ore comuni e tutte le sedi operative.
+      Per un periodo diverso indica la decorrenza. Se i periodi si
+      sovrappongono prevale quello iniziato più di recente.</p>
+    <div id="terms">${person.terms.map(t => terms(unit, t)).join('')}</div>
+    ${addGroup('moreTerms', 'Personalizza orario e sedi')}
+  </section>
+  <section>
+    <h2>Abilitazioni e vincoli operativi</h2>
+    <div id="inherited">${base.join('')}</div>
+    <p>${base.length ? 'Aggiungi solo le eccezioni ai valori della qualifica.'
+      : 'Per le abilitazioni configura prima le attività nelle impostazioni del personale.'}
+      Indica solo il vincolo, senza motivazioni sanitarie.</p>
+    <div id="rules">${person.rules.map(r => rule(unit, r)).join('')}</div>
+    ${addGroup('moreRules', 'Aggiungi eccezione')}
+  </section>`
+}
+
+export function bindConditions(form, unit) {
+  groupControls(form, '#moreTerms', '#terms', () => terms(unit))
+  groupControls(form, '#moreRules', '#rules', () => rule(unit))
+  const rules = form.querySelector('#rules')
+  function refresh() {
+    for (const group of rules.querySelectorAll('[data-kind]')) {
+      const type = value(group.closest('fieldset'), 'type')
+      group.hidden = group.dataset.kind !== type
+      for (const field of group.querySelectorAll('input, select')) {
+        field.disabled = group.hidden
+      }
+    }
+  }
+  refresh()
+  rules.onchange = refresh
+  form.querySelector('#moreRules').addEventListener('click', refresh)
+  form.elements.profile.onchange = () => {
+    const id = value(form, 'profile')
+    const fields = form.querySelectorAll('#inherited small')
+    fields.forEach((f, i) => {
+      const task = unit.tasks[i]
+      f.textContent = task.name + ' · ' + (task.defaults[id] || statuses[0])
+    })
+  }
+}
+
+function readRule(row) {
+  const type = value(row, 'type')
+  const result = { ...dates(row), type, task: 0, name: '', value: '' }
+  if (type === 'Attività') {
+    result.task = Number(value(row, 'task'))
+    result.value = value(row, 'status')
+  } else if (type === 'Massimo mensile') {
+    result.name = value(row, 'shift')
+    result.value = value(row, 'limit')
+  } else if (type === 'Altro vincolo') result.name = value(row, 'note')
+  return result
+}
+
+export function readConditions(form, unit) {
+  const terms = Array.from(form.querySelectorAll('#terms fieldset'), row => {
+    const checked = row.querySelectorAll('[name=day]:checked')
+    const sites = {}
+    for (const s of sitesFor(unit)) sites[s.id] = value(row, 'site-' + s.id)
+    return {
+      ...dates(row), sites, days: Array.from(checked, el => Number(el.value)),
+      mode: value(row, 'mode'), hours: value(row, 'hours')
+    }
+  })
+  const rules = Array.from(form.querySelectorAll('#rules fieldset'), readRule)
+  return { terms, rules }
+}

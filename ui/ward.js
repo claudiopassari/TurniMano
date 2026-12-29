@@ -1,3 +1,4 @@
+import { personnel } from "./staff.js"
 import { unit } from '../database/registry.js'
 import { overview, guide } from './guide.js'
 import { sections, requests, shifts, people, activities } from '../database/demo.js'
@@ -115,6 +116,13 @@ function preview(page, id, items) {
       link(id + '/' + key, ...sections[key], 'row')).join('') + '</section>'
   }
   const rows = items.length || page === 'impostazioni' ? examples[page] : []
+  if (page === 'personale') {
+    return panel('Organico di esempio',
+      rows.map(([name, text]) => row(name, text, 'users')).join('') +
+      '<p>Per inserire o importare persone, apri un reparto locale.</p>' +
+      link('reparti', 'I miei reparti', 'hospital') +
+      link('crea', 'Crea reparto', 'plus', 'primary'))
+  }
   return panel('Anteprima · Funzioni in progettazione',
     rows.map(([name, text]) => row(name, text, sections[page][1])).join('')
     || 'Nessun dato nel nuovo reparto.')
@@ -125,6 +133,7 @@ export function ward(page, id, offset, filter) {
   const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
   let content
   const item = unit(id)
+  if (item && page === "personale" && offset) return personnel(item, offset)
   if (item && page === 'guida') {
     const step = Number(offset)
     return `<div class="portal"><main>${guide(item,
@@ -132,7 +141,8 @@ export function ward(page, id, offset, filter) {
     )}</main></div>`
   }
   if (item && ['oggi', 'impostazioni'].includes(page)) content = overview(item)
-  else if (page === 'oggi') content = dashboard(id, items)
+  else if (item && page === "personale") content = personnel(item)
+  else if (page === "oggi") content = dashboard(id, items)
   else if (page === 'calendario') {
     const day = Number(offset)
     const valid = Number.isInteger(day) && Math.abs(day) < 365000

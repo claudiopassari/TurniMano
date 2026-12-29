@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 64 · 29 dicembre 2026 · Versione 0.5
+Revisione 65 · 29 dicembre 2026 · Versione 0.7
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1233,3 +1233,51 @@ Se non emerge un'alternativa, conservare la bozza originale.
 **Proposta 7.11.** Quando serve ampliare la selezione per trovare una
 soluzione, spiegare il conflitto e suggerire quali altri turni includere.
 Chiedere conferma prima di estendere il ricalcolo.
+
+### TM-065 · Lotto unico 0.6–0.7 · Piano di sviluppo
+
+**Mandato.** Un solo rilascio. Prima della scrittura del codice, queste
+sono le scelte tecniche e le prove per le funzioni approvate.
+
+- TM-040. Come ridurre l'iscrizione? Quattro domande con ritorno e bozza.
+  Geografia facoltativa solo per enti nuovi. Evitare di trascinare una sede
+  quando cambia l'ente. Svuotare la selezione conservando la bozza per ente.
+  Separare le impostazioni dal modulo. Mantenere i dati precedenti.
+- TM-038, TM-041 e TM-042. Come riconoscere una persona senza account?
+  Identificativo stabile per reparto, sigla modificabile e univoca.
+  Disambiguare gli omonimi e impedire doppie matricole o email.
+  Collegamento del solo profilo simulato, revocabile. Non esporre telefoni
+  nell'elenco. Foto facoltativa ridotta localmente, dati esclusivamente fittizi.
+- TM-043 e TM-044. Come evitare regole divergenti? Ereditare le ore,
+  le sedi e le abilitazioni. Datare le eccezioni e conservarne le revisioni.
+  Evitare intervalli contraddittori. Consentire l'anagrafica incompleta.
+  I nomi delle attività configurate per le abilitazioni anticipano il
+  catalogo 0.8. Nessuna generazione di turni in questo lotto.
+- TM-041. Come correggere un Excel errato? Lettura locale, anteprima
+  prima del salvataggio, errori per riga. Evitare sovrascritture e
+  importazioni parziali involontarie. Verificare anche la seconda importazione.
+- Come proteggere i dati? Usare la transazione con revisione di TM-035.
+  In caso di conflitto fermare la scrittura e conservare la versione recente.
+  Gli inviti reali e i permessi centralizzati restano legati a Firebase.
+
+**Esito tecnico 0.7.** La creazione termina al ruolo. Il nuovo reparto
+si apre senza attività precompilate. Nella guida si contano le sezioni
+avviate tramite qualifiche attive e persone registrate. Le sezioni
+successive sono anteprime. I vecchi dati di configurazione restano
+nell'archivio. I reparti di esempio rimangono separati.
+
+Per ogni intervallo contano sia il primo sia l'ultimo giorno. Per due
+orari con decorrenze diverse prevale il più recente fra quelli validi,
+poi si torna al periodo ancora valido o all'orario comune. La stessa
+decorrenza ripetuta e le eccezioni incompatibili generano un errore
+prima del salvataggio. Gli orari e i criteri PS sono impostazioni.
+Il calcolo dei saldi e la verifica degli affiancamenti richiedono turni.
+
+La scheda si salva esplicitamente. Nell'elenco compare la situazione
+odierna. Recapiti e foto non sono duplicati nello storico. La lettura
+Excel richiede solo valori. Anche una formula senza risultato va segnalata
+per evitare che sia interpretata come cella vuota. I test sono in TEST.md.
+
+**Prossimo confronto.** TM-055, attività per sede. Riutilizzare gli
+identificativi delle attività già indicate per le abilitazioni e provare
+due sedi con fasce diverse senza perdere le eccezioni individuali.

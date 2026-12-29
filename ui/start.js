@@ -1,3 +1,4 @@
+import { bindStaff } from "./staff.js"
 import { bindProfiles } from "./profiles.js"
 import { connect, unit, remember, registry } from '../database/registry.js'
 import { form, bindForm } from './create.js'
@@ -15,7 +16,7 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.5</small>'
+  let tools = '<small>Demo · v0.7</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
@@ -33,6 +34,10 @@ function render() {
   const id = Number(route)
   let view
   const item = unit(id)
+  if (item && page === "guida" && Number(day) === 2) {
+    location.replace("#" + id + "/personale")
+    return
+  }
   const edit = route === 'modifica' ? unit(Number(page)) : null
   const creating = route === 'crea' || edit
   if (creating) {
@@ -53,8 +58,9 @@ function render() {
   const main = root.querySelector('main')
   if (creating && registry) bindForm(edit)
   if (main.querySelector("#profiles")) bindProfiles(item)
-  const step = Number(day)
-  if (item && page === 'guida' && Number.isInteger(step)
+  if (item && page === "personale") bindStaff(main, item, day)
+  const step = page === "personale" ? 2 : Number(day)
+  if (item && ["guida", "personale"].includes(page) && Number.isInteger(step)
     && step > 0 && step < 7 && step !== item.step) {
     remember(id, step).catch(() => {
       main.insertAdjacentHTML('afterbegin',

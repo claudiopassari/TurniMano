@@ -75,3 +75,67 @@ button:disabled { opacity: .6; cursor: default }
   cursor: pointer;
 }
 #custom { margin: 12px 0 20px }
+
+/* Creazione guidata, schede e importazione su schermi stretti. */
+[hidden] { display: none !important }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  color: var(--muted);
+  font-size: clamp(12px, 3vw, 15px);
+  text-align: center;
+}
+.steps span { border-bottom: 4px solid var(--edge); padding: 8px 0 }
+.steps [aria-current] {
+  border-color: var(--green);
+  font-weight: 800;
+  color: var(--green);
+}
+.summary, .setup {
+  border-radius: 16px;
+  background: #e5f7f0;
+  padding: 18px;
+  margin-top: 20px;
+}
+.setup, .tools, .week, .tick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.setup small { width: 100% }
+.tools .light { padding: 13px 20px; border-radius: 12px }
+.editor { margin-top: 28px }
+.editor summary { padding: 10px 0 }
+.editor fieldset { margin-top: 20px }
+.editor .plain {
+  color: var(--green);
+  background: transparent;
+  padding: 6px;
+}
+.editor .plain:hover { text-decoration: underline }
+.editor p, #directory p { margin-bottom: 16px }
+.tick { flex-wrap: nowrap; gap: 10px; min-height: 44px }
+.tick input { width: 22px; min-height: 22px; flex: none; accent-color: var(--green) }
+.tick span { min-width: 0 }
+.week { gap: 0 16px }
+.week .tick { margin: 0 }
+.portrait, .initials {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 15px;
+  font-style: normal;
+}
+.note { color: var(--green) }
+.importRow { padding-top: 10px; border-top: 1px solid var(--edge) }
+input[type=file] { font-size: 14px }
+input[type=date] { appearance: none; max-width: 100% }
+@media (max-width: 540px) {
+  #unit .line { gap: 6px }
+  #unit .line button { padding: 11px 12px }
+  .tools a { width: 100%; justify-content: center }
+  .setup { gap: 2px 12px }
+}

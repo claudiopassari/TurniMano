@@ -51,3 +51,33 @@ tests/migration.py e tests/layout.py passando come argomento la URL
 del server locale. Verificati riuso degli enti, sedi pregresse, qualifiche,
 conflitto tra finestre e layout generale a 320, 390, 768 e 1280 px.
 Restano le prove sugli altri browser e sui dispositivi reali.
+
+## 0.6–0.7 · TM-065
+
+Usare un profilo temporaneo, Playwright per Python, openpyxl e lo stesso
+server locale. Le prove del personale si eseguono con questi comandi.
+
+```sh
+python tests/personnel.py http://127.0.0.1:8781/ chromium
+python tests/personnel.py http://127.0.0.1:8781/ firefox
+python tests/personnel.py http://127.0.0.1:8781/ webkit
+node tests/periods.js
+```
+
+- A 360 px su Linux, Chromium 156, Firefox 153 e WebKit 26.5.
+  Verificati quattro passi, qualifica, orario comune, criterio PS,
+  affiancamento, foto e revoca, esonero, periodi sovrapposti, omonimo,
+  ricerca e separazione fra reparti. Download del modello e importazione
+  del primo foglio, matricola duplicata, qualifica assente, secondo
+  caricamento e formula priva di risultato. Tutti i dati sono sintetici.
+- Con Node 24, verifica dei giorni ai due estremi del periodo,
+  sovrapposizione di un solo giorno e ritorno alle condizioni ordinarie.
+- In Chromium ripetuti check, backups, layout, migration e units.
+  La copia del modello citata nella prova storica 0.4 è stata rimossa.
+  La prova attuale verifica anche il cambio dell'ente durante la creazione.
+- Controllo automatico axe-core in Chromium su creazione, dashboard,
+  qualifiche, elenco, nuova persona, impostazioni ed Excel a 390 px.
+  Nessuna violazione segnalata nelle schermate iniziali esaminate.
+
+Restano da provare Chrome, Edge, Firefox e Safari sui dispositivi reali.
+La simulazione su Linux non certifica compatibilità o accessibilità completa.

@@ -19,19 +19,23 @@ export function summary(item) {
 
 export function overview(item) {
   const step = item.step
-  const done = item.profiles?.some(p => p.active) ? 2 : 1
+  const roles = item.profiles?.filter(p => p.active).length || 0
+  const people = item.staff?.length || 0
+  const done = Number(roles > 0) + Number(people > 0)
+  const counts = [roles === 1 ? "1 attiva" : roles + " attive",
+    people === 1 ? "1 scheda" : people + " schede"]
   const route = item.id + '/guida/'
   return `<section class="next">
     <div class="label">Salvato su questo dispositivo</div>
     <h2>${summary(item)[0]}</h2>
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
     ${link('modifica/' + item.id, 'Modifica reparto', 'settings')}
-  </section>` + panel('Reparto in configurazione', `
-    <progress max="7" value="${done}" aria-label="Configurazione"></progress>
-    <p>${done} di 7 · Dal terzo passaggio in anteprima.</p>
+  </section>` + panel('Configura il reparto', `
+    <progress max="6" value="${done}" aria-label="Configurazione"></progress>
+    <p>${done} di 6 sezioni avviate · Puoi completarle in più momenti.</p>
     ${link(route + step, 'Riprendi · ' + stages[step][0], 'arrow-right', 'primary')}
     ${stages.slice(1).map(([name, icon], i) =>
-      row(name, 'Passaggio ' + (i+2), icon, route + (i+1))).join('')}`)
+      row(name, counts[i] || "Anteprima", icon, route + (i+1))).join('')}`)
 }
 
 export function guide(item, step) {
@@ -41,11 +45,12 @@ export function guide(item, step) {
   const route = item.id + '/guida/'
   const back = item.id + '/oggi'
   let example = ''
-  if (activity && step === 3) example = activity
+  if (step === 3) example = item.tasks?.map(t => t.name).join(" · ") || activity || ""
   if (hours && step === 4) example = hours + ' · Minimo ' + minimum
-  if (step === 6) example = 'Personale da configurare. Generazione sospesa.'
-  return `<div class="label">Passaggio ${step+1} di 7 · Anteprima</div>
+  if (step === 6) example = 'Generazione in progettazione.'
+  return `<div class="label">Configurazione · ${step} di 6 · Anteprima</div>
     <h1>${name}</h1>
+    ${step === 3 ? link(item.id + "/personale/regole", "Configura abilitazioni", "users") : ""}
     ${panel(intro, `<strong>${esc(example)}</strong>
       <p>Modulo in progettazione. Puoi riprendere la guida da qui.</p>
       <div class="line">

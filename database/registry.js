@@ -40,7 +40,7 @@ export async function connect() {
 }
 
 // Controllo revisione e modifica sono indivisibili, anche tra finestre.
-function transaction(change) {
+export function transaction(change) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('local', change ? 'readwrite' : 'readonly')
     const store = tx.objectStore('local')
@@ -92,7 +92,7 @@ export function siteNames(record, date = today()) {
     .join(' · ') || 'Nessuna sede attiva oggi'
 }
 
-function ensure(condition, message) {
+export function ensure(condition, message) {
   if (!condition) throw new Error(message)
 }
 
@@ -134,7 +134,7 @@ export function saveUnit(input, id) {
     ensure(!duplicate, 'Reparto già presente. Aprilo da I miei reparti.')
     const item = current || {
       id: state.units.length + 3, step: 1, owner: 'demo',
-      config: input.config
+      config: {}
     }
     item.version = (item.version || 0) + 1
     item.entity = input.entity
@@ -153,13 +153,13 @@ export function remember(id, step) {
   })
 }
 
-export function addEntity(name) {
+export function addEntity(name, geography) {
   return transaction(state => {
     ensure(key(name), 'Indica la denominazione.')
     ensure(!catalog.some(e => key(e.name) === key(name)),
       'Ente già presente. Usa la ricerca.')
     const id = 'locale-' + (state.localEntities.length + 1)
-    state.localEntities.push({ id, name, local: true })
+    state.localEntities.push({ id, name, local: true, ...geography })
     return id
   })
 }

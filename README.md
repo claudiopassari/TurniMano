@@ -1,19 +1,47 @@
-# TurniMano · 0.5
+# TurniMano · 0.7
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
+## Prova del lotto 0.6–0.7
+
+Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
+Scegli o aggiungi l'ente, indica i presidi, il nome e il tuo ruolo.
+Dopo la creazione apri Qualifiche oppure vai direttamente in Personale.
+Per una prima scheda bastano nome e cognome. Salva prima di uscire.
+Le schede nei reparti dimostrativi sono esempi fissi.
+
+Per più persone scarica il modello in Personale → Importa Excel.
+Usa il primo foglio .xlsx, entro 2 MB, 1.000 persone e 50 colonne.
+Incolla valori senza formule. Conservali come testo per telefoni e
+matricole. Usa i nomi delle qualifiche attive. Controlla l'anteprima
+e conferma solo le righe desiderate. Gli omonimi sono deselezionati.
+L'importazione aggiunge nuove schede in una transazione unica.
+
+In Orari e abilitazioni scegli il valore comune, il criterio per le ore
+di pronto soccorso e l'autonomia per attività e qualifica. La scheda
+personale consente deroghe a termine. Le impostazioni servono per la
+futura pianificazione. Generazione, inviti reali e deleghe restano da
+implementare. Usare solo dati fittizi, anche nelle foto e nei file.
+
 ## Architettura e dati
 
-- index.html avvia la demo 0.5. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.7. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js le dieci sezioni. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/create.js gestisce il modulo, ui/profiles.js le qualifiche,
-  ui/guide.js le anteprime dei passi 3–7.
+  ui/guide.js la configurazione successiva in sei sezioni.
   La bozza resta nella scheda fino a chiusura, annullamento o conferma.
   database/registry.js salva in IndexedDB (TurniMano-reparti) sul dispositivo.
   La cancellazione dei dati del sito elimina anche i reparti. Nessuna
   sincronizzazione o copia esterna dei reparti in questa versione.
+- ui/staff.js mostra l'organico. ui/person.js e ui/conditions.js
+  gestiscono schede e regole con i controlli comuni di ui/fields.js.
+  database/people.js contiene validazione, persistenza e calcoli per data.
+- ui/import.js legge le righe con database/workbook.js, eseguito in
+  un worker temporaneo. [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js)
+  è incluso senza modifiche in vendor con [licenza Apache 2.0](vendor/SheetJS-LICENSE.txt).
+  Il browser lo carica solo quando si richiede il modello o si apre un Excel.
 - backup.html mantiene il collaudo 0.2 separato. Le istruzioni seguenti
   riguardano le sue note locali. Aprire Archivio dal menu del reparto.
 - app/style.css dispone le istruzioni sotto la scheda su schermi piccoli.
