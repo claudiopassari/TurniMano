@@ -3,7 +3,7 @@ import { effective, hoursAt, siteAt } from '../database/people.js'
 import { byName } from '../database/qualifications.js'
 import { registry, today } from '../database/registry.js'
 import { clean, statuses, places, limits, saveSettings } from '../database/people.js'
-import { escape as esc } from './common.js'
+import { escape as esc, link } from './common.js'
 import {
   input, select, period, dates, actions, onSave, value,
   addGroup, remove, groupControls
@@ -36,10 +36,9 @@ function activity(unit, task) {
   const profiles = unit.profiles?.filter(p => p.active) || []
   const fields = profiles.map(p =>
     select(p.name, 'profile-' + p.id, statuses, task?.defaults[p.id]))
-  return `<fieldset data-id="${task?.id || ''}">
-    ${input('Nome attività', 'task', task?.name, 'required maxlength="80"')}
-    <div class="pair">${fields.join('')}</div>
-    ${task ? '' : remove}</fieldset>`
+  return `<fieldset data-id="${task.id}">
+    <legend>${esc(task.name)}</legend>
+    <div class="pair">${fields.join('')}</div></fieldset>`
 }
 
 export function settings(unit) {
@@ -51,14 +50,13 @@ export function settings(unit) {
       <div id="hours">${hours.map(defaults).join('')}</div>
       ${addGroup('moreHours', 'Nuovo periodo')}
     </section>
-    <section><h2>Abilitazioni per qualifica</h2>
-      <p>Registra le attività del reparto e scegli chi può svolgerle.
-        Le schede personali ereditano questi valori.</p>
+    <details>
+      <summary>Abilitazioni per qualifica</summary>
       <div id="tasks">
         ${(unit.tasks || []).map(t => activity(unit, t)).join('')}
       </div>
-      ${addGroup('moreTasks', 'Aggiungi attività')}
-    </section>
+      ${link(unit.id + '/attivita', 'Gestisci attività e sedi', 'stethoscope')}
+    </details>
     ${actions(unit, 'Salva impostazioni')}
   </form>`
 }
@@ -66,20 +64,18 @@ export function settings(unit) {
 export function bindSettings(form, unit) {
   groupControls(form, '#moreHours', '#hours',
      () => defaults({ start: '', end: '' }))
-  groupControls(form, '#moreTasks', '#tasks', () => activity(unit))
   onSave(form, unit, () => {
     const hours = Array.from(form.querySelectorAll('#hours fieldset'), row => ({
       ...dates(row), hours: value(row, 'hours'), ps: value(row, 'ps')
     }))
-    let next = unit.tasks?.length || 0
     const tasks = Array.from(form.querySelectorAll('#tasks fieldset'), row => {
-      const id = Number(row.dataset.id) || ++next
+      const id = Number(row.dataset.id)
       const old = unit.tasks?.find(t => t.id === id)
       const defaults = { ...old?.defaults }
       for (const field of row.querySelectorAll('select')) {
         defaults[field.name.slice(8)] = field.value
       }
-      return { id, name: value(row, 'task'), defaults }
+      return { ...old, defaults }
     })
     return saveSettings(unit.id, hours, tasks)
   })
@@ -161,7 +157,7 @@ export function conditions(unit, person) {
     <details id="limits"><summary>Abilitazioni e vincoli (${person.rules.length})</summary>
     <div id="inherited">${base.join('')}</div>
     <p>${base.length ? 'Aggiungi solo le eccezioni ai valori della qualifica.'
-      : 'Per le abilitazioni configura prima le attività nelle impostazioni del personale.'}
+      : 'Per le abilitazioni apri prima la scheda Attività.'}
       Indica solo il vincolo, senza motivazioni sanitarie.</p>
     <div id="rules">${person.rules.map(r => rule(unit, r)).join('')}</div>
     ${addGroup('moreRules', 'Aggiungi eccezione')}

@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 69 · Versione 0.7.2 · Personale e griglia
+Revisione 71 · Versione 0.8.0 · Personale, attività e calendario
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1480,3 +1480,62 @@ le relative ore e sedi. Le sedi chiuse non compaiono fra quelle attive.
 Misurati 61 clic manuali per 30 medici, 1 con Tab e Invio e 2 oltre
 all'incolla per due colonne. Otto righe intere visibili. Il filtro rimane
 dopo una correzione. Vedi TEST.md per metodo, casi limite e piattaforme.
+
+### TM-070 · Un unico Personale · 29 dicembre 2026
+
+**Domanda e decisione.** Come inserire e distribuire i medici senza
+cambiare schermata? Claudio chiede la grafica della griglia e una sola
+scheda. Riunire ricerca, creazione, ordinamento e modifiche di gruppo.
+Il collegamento precedente deve continuare a funzionare.
+
+**Rischi e rimedi.** «Tutti» riguarda solo le righe filtrate. Togliere
+la selezione nascosta, conservare le modifiche in attesa, indicarne il
+numero e consentire di annullarle. Aggiungere una persona non deve
+salvare o perdere le modifiche della griglia. Controllare riapertura,
+ricerca, tempi di inserimento, tastiera e scorrimento su telefono.
+
+### TM-071 · Attività, calendario e coperture locali · 29 dicembre 2026
+
+**Mandato.** Proseguire con il lotto successivo della roadmap, TM-053
+a TM-058. Nessuna utenza di direzione. Prima della scrittura del codice
+sono previsti questi comportamenti e controlli.
+
+- Come riutilizzare le attività esistenti? Conservare ID, regole e
+  abilitazioni. Permettere nome, sigla, colore e scelta di più sedi.
+  Un cambiamento delle ore comuni non deve cancellare le fasce.
+- Come evitare duplicazioni? Ogni sede ha le proprie fasce, con una
+  data singola oppure una serie. Una variazione sostituisce una sola
+  ricorrenza. Provare cambio mese, notte, festività e sospensioni.
+- Come rendere visibili i posti mancanti? Nel calendario mostrare
+  orari, sede, minimo e copertura. Distinguere le disposizioni ricevute
+  dalle scelte di reparto. Un medico conta una volta. Segnalare le
+  incompatibilità delle disposizioni senza sovrascriverle.
+- Come evitare errori fra sedi? Verificare chiusure, trasferimenti,
+  abilitazioni e affiancamento. Richiedere compatibilità esplicita per
+  sovrapposizioni nella stessa sede. Preservare gli incarichi registrati.
+  Provare modifiche concorrenti e dati parziali.
+- Non presumere soglie di legge, regole contrattuali, ferie o disponibilità.
+  Il calendario locale serve per prove manuali. Generazione, verifica
+  normativa, import PDF e pubblicazione ufficiale richiedono altri moduli.
+
+**Esito TM-070.** Una tabella con aggiunta rapida, importazione, ricerca
+e ordinamento. La vecchia voce Griglia lascia spazio ad Attività.
+Le righe escluse dal filtro sono deselezionate, le bozze conservate
+fino al salvataggio o all'annullamento. Cambiare sede per una persona
+richiede due clic. Titoli e nomi restano fermi durante lo scorrimento.
+
+**Esito TM-071.** Attività è il punto unico di creazione. L'orario
+comune conserva la modifica collettiva delle abilitazioni. Le attività
+preesistenti rimangono senza sede fino alla scelta dell'utente.
+Il calendario del reparto usa i dati locali e conserva le direttive
+trascritte manualmente. Un incarico già registrato protegge l'orario
+e la sede. Una rettifica della direzione richiede doppia conferma.
+
+**Scelte da validare sul campo.** Minimo iniziale di uno, affiancamento
+aggiuntivo per impostazione iniziale, autonomia richiesta nella medesima
+fascia, trasferimenti simmetrici, festivi contrassegnati dall'utente.
+La ricorrenza mensile salta i mesi privi del giorno richiesto. Le
+variazioni su data prevalgono su festivi e sospensioni, mai su chiusure.
+I conflitti delle direttive ricevute rimangono segnalati. Il conteggio
+non certifica l'idoneità. Da verificare vincoli, indisponibilità e
+limiti applicabili prima di usare la pianificazione in servizio.

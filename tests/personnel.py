@@ -40,11 +40,16 @@ def settings(page):
     page.click('a[href="#3/personale/regole"]')
     page.fill('[name=hours]', '38')
     page.select_option('[name=ps]', 'yes')
-    page.click('#moreTasks')
-    page.fill('[name=task]', 'Sala')
-    page.select_option('[name=profile-1]', 'Autonomo')
     layout(page)
     page.click('#submit')
+    page.get_by_role('link', name='Attività', exact=True).click()
+    page.click('a[href="#3/attivita/nuova"]')
+    page.fill('[name=task]', 'Sala')
+    page.click('#activity details summary')
+    page.select_option('[name=role-1]', 'Autonomo')
+    page.click('#submit')
+    page.wait_for_selector('.taskCard')
+    page.get_by_role('link', name='Personale').click()
 
 
 def person(page):

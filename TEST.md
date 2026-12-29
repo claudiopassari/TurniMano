@@ -154,3 +154,36 @@ Prove eseguite su un server statico locale, archivi browser isolati.
 Per ripetere le prove con il server attivo, usare per esempio
 `python tests/speed.py http://127.0.0.1:8797/` e
 `python tests/matrix.py http://127.0.0.1:8797/ webkit`.
+
+## 0.8.0 · TM-070 e TM-071
+
+Ripetute le prove con dati fittizi nei reparti locali.
+
+| Percorso a 1212 × 799 px | 0.7.2 | 0.8.0 |
+|---|---|---|
+| Inserire 30 medici con il mouse | 61 clic | 61 clic |
+| Inserirli con Tab e Invio | 1 clic | 1 clic |
+| Incollare da due colonne | 2 clic oltre all'incolla | 2 clic oltre all'incolla |
+| Escludere il CTO e salvare | 3 clic | 2 clic |
+| Righe complete a schermo | 8 | 8 |
+
+- Chromium, Firefox e WebKit. Superati personnel.py, feedback.py,
+  matrix.py e activities.py. Quest'ultimo verifica il filtro con «Tutti»,
+  l'inserimento rapido con modifiche in attesa, il salvataggio,
+  due sedi con fasce diverse, l'eccezione su una data, il festivo,
+  l'assegnazione ricevuta, la presenza simultanea in due sedi
+  e la protezione degli incarichi dopo ricarica.
+- Chromium. Ripetuti speed.py, layout.py, migration.py, units.py,
+  check.py e backups.py. In una prova separata con l'archivio della
+  0.7.2 è stato aperto il vecchio collegamento alla griglia nella
+  0.8.0, ritrovando nominativo, orario comune, attività e abilitazione.
+- Node. Eseguire `node tests/periods.js` e `node tests/agenda.js`.
+  Il secondo prova una notte fra gennaio e febbraio, una variazione
+  puntuale, ricorrenze, sospensione, copertura, trasferimenti,
+  sovrapposizioni e la perdita di autonomia durante un turno.
+- axe-core in Chromium. Nessuna violazione segnalata nelle undici
+  schermate esaminate fra 320 e 1212 px. Questa verifica automatica
+  non copre lettori di schermo, dispositivi fisici, Safari o Edge reali.
+
+Il collaudo usa la simulazione locale. Restano da validare limiti
+normativi, regole individuali, gestione delle assenze e generazione.

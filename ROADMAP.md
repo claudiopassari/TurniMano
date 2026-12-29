@@ -39,18 +39,20 @@
 | 0.7.2 | TM-067 · Griglia del personale | Implementata in locale | Inserimento rapido, qualifiche e orari per gruppo, ordinamenti e date solo quando servono |
 | 0.7.2 | TM-068 · Scheda medico | Implementata in locale | Un solo pannello modificabile, ogni sede una sola volta, eccezioni temporanee separate |
 | 0.7.2 | TM-069 · Nomi e cognomi | 120 → 61 clic manuali | Elenco compatto, inserimento continuo, incolla, confronto dei clic su 30 medici e conservazione della ricerca |
-| 0.8 proposta | TM-055 · Attività per sede | Prossimo confronto | Estendere le attività mantenendo abilitazioni e identificativi |
+| 0.8.0 | TM-070 · Unico Personale | Implementato | Inserimento, ricerca, ordinamento e modifiche sulla stessa tabella. Esclusione di una sede in due clic |
+| 0.8.0 | TM-071 · Attività e calendario | Implementati in locale | Dati preesistenti, due presidi, modifiche per data, assegnazioni e avvisi |
+| Prossimo confronto | TM-045–049 · Indisponibilità e desiderata | Da precisare | Distinguere assenze, richieste e preferenze facoltative prima del calcolo |
 | Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |
 | Desiderata | TM-047 · Visibilità | Approvata | Modalità anonima predefinita. Definire gli avvisi di copertura |
 | Desiderata | TM-048 · Conflitti | Approvata | Avviso, storico e decisione manuale. Periodo definito in TM-049 |
 | Desiderata | TM-049 · Priorità | Approvate | Chiarire gestione delle ferie in attesa di autorizzazione |
 | Contatori personali | TM-050, TM-051 e TM-052 | Ferie, permessi e recuperi | Straordinari rinviati |
-| Pianificazione | TM-053 · Direttive e attività residue | Logica approvata | Verificare importazione PDF |
-| Attività | TM-054 e TM-055 · Configurazione per sede | 7.1 approvata | Nome, sigla, colore e sedi. Ambulatori distinti |
-| Attività | TM-056 · Orari | 7.2 approvata | Programmazione libera e ricorrente, eccezioni e festivi |
-| Attività | TM-057 · Fabbisogni | 7.3 approvata | Copertura minima e affiancamenti per attività |
-| Attività | TM-058 · Compatibilità e trasferimenti | 7.4 approvata | Controllare sovrapposizioni ed eccezioni |
+| Pianificazione | TM-053 · Direttive e attività residue | Inserimento manuale locale | Importazione PDF e generazione residua da implementare |
+| Attività | TM-054 e TM-055 · Configurazione per sede | 0.8.0 locale | Nome, sigla, colore e sedi. Ambulatori distinti |
+| Attività | TM-056 · Orari | 0.8.0 locale | Programmazione libera e ricorrente, eccezioni e festivi |
+| Attività | TM-057 · Fabbisogni | 0.8.0 locale | Copertura minima e affiancamenti per attività |
+| Attività | TM-058 · Compatibilità e trasferimenti | 0.8.0 locale | Controllare sovrapposizioni ed eccezioni |
 | Regole | TM-059 e TM-060 · 7.5 e 7.6 | Avvisi legali e contrattuali non bloccanti | Verificare fonti, profili e tre modalità delle regole interne |
 | Regole | TM-061 · 7.7 | Orientamento favorevole | Regole comuni e personalizzazioni individuali |
 | Equità | TM-062 · 7.8 | Approvata | Periodo mobile di tre mesi configurabile e turni ufficiali inclusi |

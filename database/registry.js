@@ -1,4 +1,6 @@
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
+import { protectedDate } from './agenda.js'
+
 let db, official
 export let registry
 export let catalog
@@ -144,6 +146,8 @@ export function saveUnit(input, id) {
     item.code = input.code
     item.role = input.role
     item.periods = periods(state, input, current?.periods)
+    const booked = protectedDate(item)
+    ensure(!booked, 'Controlla le assegnazioni del ' + booked + ' prima di chiudere.')
     if (!current) state.units.push(item)
     return item.id
   })

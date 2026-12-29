@@ -11,7 +11,7 @@ def add(page, surname, given):
 
 
 def grid(page):
-    page.click('nav:visible a[href="#3/personale/griglia"]')
+    expect(page.locator('nav a[href="#3/personale/griglia"]')).to_have_count(0)
     page.wait_for_selector('#matrix tbody tr')
     layout(page)
 
@@ -33,6 +33,7 @@ def batch(page):
     page.select_option('#sort', 'profile')
     expect(page.locator('tbody tr').first).to_have_attribute('data-person', '3')
     page.click('#submit')
+    page.wait_for_selector('.gridSave', state='hidden')
     page.wait_for_selector('#quick')
     page.reload()
     grid(page)
@@ -52,6 +53,7 @@ def batch(page):
     page.fill('#exceptions [name=end]', '2099-12-31')
     page.fill('#exceptions [name=hours]', '15')
     page.click('#submit')
+    page.wait_for_selector('.gridSave', state='hidden')
     grid(page)
     page.check('#all')
     a.locator('[data-hours]').fill('30')
@@ -60,6 +62,7 @@ def batch(page):
     expect(c.locator('[data-site="4"]')).to_be_disabled()
     expect(page.locator('#selection')).to_contain_text('protette per 1')
     page.click('#submit')
+    page.wait_for_selector('.gridSave', state='hidden')
     grid(page)
     expect(c.locator('[data-hours]')).to_have_value('15')
     expect(c.locator('[data-site="4"]')).to_have_text('Sì')
@@ -69,7 +72,7 @@ def batch(page):
     page.once('dialog', lambda msg: msg.dismiss())
     a.locator('a').click()
     expect(a.locator('[data-hours]')).to_have_value('99')
-    page.click('.gridSave a')
+    page.click('#discard')
     grid(page)
     expect(a.locator('[data-hours]')).to_have_value('30')
 
@@ -101,6 +104,7 @@ def run(browser, url):
     stale.wait_for_selector('#quick')
     page.locator('[data-hours]').first.fill('31')
     page.click('#submit')
+    page.wait_for_selector('.gridSave', state='hidden')
     page.wait_for_selector('#quick')
     add(stale, 'De Luca', 'Sara')
     expect(stale.locator('#entryError')).to_contain_text('altrove')

@@ -1,9 +1,9 @@
-# TurniMano · 0.7.2
+# TurniMano · 0.8.0
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.7.2
+## Prova della versione 0.8.0
 
 Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
 Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
@@ -26,7 +26,9 @@ Tocca un nome per aprire la scheda completa. Orario e sedi mostra una
 volta ogni presidio attivo. Apri Periodi e variazioni per un'eccezione.
 Per cambiare l'orario comune scegli Orari nell'elenco.
 
-In Griglia puoi ordinare per cognome, nome o qualifica. Seleziona le
+L'elenco è la griglia. Ordina per cognome, nome o qualifica e usa la
+freccia per invertire l'ordine. «Tutti» riguarda le righe visibili.
+Se cambi filtro, le modifiche già fatte restano in attesa. Seleziona le
 righe, modifica una cella di una riga selezionata e salva per applicare
 la modifica al gruppo. Una cella ore vuota eredita l'orario comune.
 Ogni tocco sulla sede passa da Sì a No a Preferenziale e poi a Sì.
@@ -55,9 +57,40 @@ personale consente deroghe a termine. Le impostazioni servono per la
 futura pianificazione. Generazione, inviti reali e deleghe restano da
 implementare. Usare solo dati fittizi, anche nelle foto e nei file.
 
+## Attività e calendario
+
+1. In Attività scegli Nuova attività. Il nome suggerisce una sigla
+   modificabile. Scegli colore e sedi. Per chi aveva attività salvate
+   basta aprirle, completare la sigla e selezionare le sedi.
+2. In ogni presidio aggiungi solo le fasce necessarie. Puoi scegliere
+   una data, una settimana tipo, settimane alterne a partire dalla
+   settimana della data iniziale o lo stesso giorno del mese. Un giorno
+   mancante, ad esempio il 31 di aprile, viene saltato. Se la fine
+   precede l'inizio il servizio termina il giorno dopo.
+3. Il minimo iniziale è un medico, modificabile. Per ogni fascia puoi
+   specificare una qualifica, un massimo e quanti autonomi occorrono.
+   L'affiancamento è aggiuntivo finché non scegli di includerlo.
+   I festivi sono contrassegnati manualmente nel calendario. Le
+   sospensioni includono le due date indicate.
+4. In Calendario apri il giorno. Puoi variare o saltare una sola
+   occorrenza libera e ripristinarla. Le variazioni puntuali prevalgono
+   sulle sospensioni e sulle regole per i festivi. Le chiusure di sede
+   restano vincolanti. Le fasce notturne compaiono nel giorno di inizio.
+5. Con Assegna medico scegli una persona e la provenienza. Direzione
+   indica una disposizione trascritta manualmente dal reparto. Eventuali
+   incompatibilità sono segnalate anche se la disposizione viene salvata.
+   Per rettificarla servono due conferme. Gli incarichi non sono
+   spostati dalle modifiche della serie. Configura i minuti fra presidi
+   in Attività → Trasferimenti. I tempi sono simmetrici.
+6. Il conteggio è indicativo. Verifica gli avvisi anche a minimo raggiunto.
+   Le qualifiche e le abilitazioni dipendono dai dati del reparto. Per
+   affiancare serve un autonomo assegnato alla medesima fascia.
+   Il prototipo non verifica tutti i vincoli individuali, le assenze,
+   i limiti legali o contrattuali. Nessuna pubblicazione ufficiale.
+
 ## Architettura e dati
 
-- index.html avvia la demo 0.7.2. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo 0.8.0. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/create.js gestisce il modulo, ui/entity-search.js la ricerca,
@@ -75,6 +108,11 @@ implementare. Usare solo dati fittizi, anche nelle foto e nei file.
   ui/person.js e ui/conditions.js
   gestiscono schede e regole con i controlli comuni di ui/fields.js.
   database/people.js contiene validazione, persistenza e calcoli per data.
+- ui/activities.js e ui/bands.js gestiscono il catalogo e le fasce.
+  ui/planning.js collega il calendario locale alle assegnazioni.
+  database/activities.js salva le configurazioni, database/agenda.js
+  calcola le ricorrenze e database/coverage.js verifica la copertura.
+  Le modifiche condividono la transazione con controllo della revisione.
 - ui/import.js legge le righe con database/workbook.js, eseguito in
   un worker temporaneo. [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js)
   è incluso senza modifiche in vendor con [licenza Apache 2.0](vendor/SheetJS-LICENSE.txt).

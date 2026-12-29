@@ -37,7 +37,7 @@ export function actions(unit, text) {
     </div>`
 }
 
-export function onSave(form, unit, save) {
+export function onSave(form, unit, save, target = 'personale') {
   const error = form.querySelector('#error')
   const submit = form.querySelector('#submit')
   form.addEventListener('invalid', event => {
@@ -54,7 +54,7 @@ export function onSave(form, unit, save) {
     submit.disabled = true
     try {
       await save()
-      if (form.isConnected) location.replace('#' + unit.id + '/personale')
+      if (form.isConnected) location.replace('#' + unit.id + '/' + target)
     } catch (issue) {
       error.textContent = issue.message
       error.focus()

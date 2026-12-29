@@ -4,10 +4,10 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.7.2 · Elenco e griglia del personale**
+**Versione 0.8.0 · Personale, attività e calendario locale**
 
 La creazione termina dopo ente, presidi, nome e ruolo. I reparti locali
-aprono direttamente l'elenco. Si possono inserire nome e cognome in serie,
+aprono la griglia unica del personale. Si possono inserire nome e cognome in serie,
 incollare due colonne o importare un file Excel. La griglia consente
 di assegnare qualifiche, ore e sedi a più persone con un salvataggio.
 La scheda raccoglie i dettagli facoltativi e le variazioni temporanee.
@@ -16,7 +16,11 @@ bastano due clic oltre all'incolla. Vedi [collaudo](TEST.md).
 Account simulati e dati fittizi nel solo browser. I backup di prova riguardano
 solo le note. La generazione dei turni è ancora in progettazione.
 
-Il prossimo confronto riguarda le attività per sede, TM-055.
+Ogni attività può avere fasce e fabbisogni diversi per sede. Il
+calendario registra manualmente assegnazioni e disposizioni, controlla
+i conflitti fra sedi e mostra la copertura. I festivi sono manuali.
+Rimangono da definire indisponibilità e preferenze, soglie operative,
+verifica legale e contrattuale, automazione e pubblicazione.
 Restano da verificare i dispositivi fisici e la gestione con account reali.
 
 Questa pagina documenta l’avanzamento del progetto. Per i turni in servizio valgono le comunicazioni ufficiali del reparto.

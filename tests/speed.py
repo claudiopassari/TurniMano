@@ -57,22 +57,23 @@ def measure(page, url, method):
     page.reload()
     expect(page.locator('.member')).to_have_count(30)
     layout(page)
-    visible = page.locator('.member').evaluate_all("""rows => rows.filter(r => {
+    visible = page.locator('#roster tr').evaluate_all("""rows => rows.filter(r => {
         const rect = r.getBoundingClientRect()
-        return rect.top >= 0 && rect.bottom <= innerHeight
+        const area = r.closest('.gridScroll').getBoundingClientRect()
+        return rect.top >= area.top && rect.bottom <= Math.min(innerHeight, area.bottom)
     }).length""")
     print('Righe intere', visible)
-    assert visible >= 6
+    assert visible >= 8
     register(page)
     page.click('#find')
     page.keyboard.type('Test30')
-    page.click('.member')
+    page.click('.member:visible')
     page.click('[name=first]')
     page.fill('[name=first]', 'Anna')
     page.click('#submit')
     expect(page.locator('#find')).to_have_value('Test30')
-    expect(page.locator('.member')).to_have_count(1)
-    expect(page.locator('.member')).to_contain_text('Anna')
+    expect(page.locator('.member:visible')).to_have_count(1)
+    expect(page.locator('.member:visible')).to_contain_text('Anna')
     print('Correzione con filtro', count(page))
     assert count(page) == 4
     if method == 'paste':
@@ -82,29 +83,29 @@ def measure(page, url, method):
 def common_hours(page):
     page.fill('#find', '')
     before = count(page)
-    page.click('nav:visible a[href="#3/personale/griglia"]')
     page.click('tr[data-person="1"] [data-site="4"]')
     page.click('#submit')
     page.wait_for_selector('#quick')
+    page.wait_for_selector('.gridSave', state='hidden')
     print('Escludi CTO', count(page) - before)
-    assert count(page) - before == 3
+    assert count(page) - before == 2
     before = count(page)
     page.click('a[href="#3/personale/regole"]')
     page.click('[name=hours]')
     page.keyboard.type('38')
     page.click('#submit')
     page.wait_for_selector('#quick')
+    page.wait_for_selector('.gridSave', state='hidden')
     print('Orario comune', count(page) - before)
     assert count(page) - before == 3
-    page.click('nav:visible a[href="#3/personale/griglia"]')
     expect(page.locator('[data-hours][placeholder="38"]')).to_have_count(30)
     expect(page.locator('[data-site="4"][data-state="1"]')).to_have_count(1)
     page.check('#all')
     page.locator('[data-title="1"]').first.check()
     page.click('#submit')
     page.wait_for_selector('#quick')
+    page.wait_for_selector('.gridSave', state='hidden')
     page.reload()
-    page.click('nav:visible a[href="#3/personale/griglia"]')
     expect(page.locator('[data-title="1"]:checked')).to_have_count(30)
 
 
@@ -115,7 +116,9 @@ if __name__ == '__main__':
             page = b.new_page(viewport={'width': 1212, 'height': 799},
                               permissions=['clipboard-read', 'clipboard-write'])
             page.set_default_timeout(6500)
-            page.on('pageerror', lambda e: print(str(e)[:150]))
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
             measure(page, sys.argv[1], method)
+            assert not errors, errors[:2]
             page.close()
         b.close()

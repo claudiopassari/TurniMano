@@ -1,3 +1,5 @@
+import { bindActivities } from './activities.js'
+import { bindPlanning } from './planning.js'
 import { bindRemoval } from './removal.js'
 import { bindStaff } from "./staff.js"
 import { bindProfiles } from "./profiles.js"
@@ -17,7 +19,7 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.7.2</small>'
+  let tools = '<small>Demo · v0.8.0</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const [name, site, role] = unit(id) ? summary(unit(id)) : wards[id]
@@ -78,10 +80,14 @@ function render() {
   document.title = root.querySelector('h1').textContent + ' · TurniMano'
   if (location.hash) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
+  if (item && page === 'attivita') bindActivities(main, item)
+  if (item && page === 'calendario') bindPlanning(main, item, render)
   if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)
 }
 
 root.onclick = event => {
+  root.querySelector('#directory')?.onLeave?.(event)
+  if (event.defaultPrevented) return
   const button = event.target.closest('[data-add]')
   if (!button) return
   const id = Number(button.dataset.add)

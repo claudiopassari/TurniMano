@@ -1,3 +1,5 @@
+import { activitiesPage } from './activities.js'
+import { daily, visibleSlots } from './planning.js'
 import { personnel } from "./staff.js"
 import { unit } from '../database/registry.js'
 import { overview, guide } from './guide.js'
@@ -15,7 +17,7 @@ export function navigation(page, id, compact = false) {
   if (unit(id)) {
     const local = {
       personale: sections.personale,
-      'personale/griglia': ['Griglia', 'list-checks'],
+      attivita: sections.attivita,
       calendario: sections.calendario,
       impostazioni: ['Impostazioni', 'settings']
     }
@@ -67,6 +69,7 @@ function dashboard(id, items) {
 
 // Le celle del mese e l'agenda condividono la stessa data locale.
 function calendar(id, day, mine, all) {
+  const item = unit(id)
   const list = mine ? all.filter(x => x[4] === people[0]) : all
   const base = id + '/calendario/'
   const path = n => base + n + (mine ? '/me' : '')
@@ -76,7 +79,8 @@ function calendar(id, day, mine, all) {
   let cells = '<div></div>'.repeat(pad)
   let n = first
   while (dateAt(n).getMonth() === date.getMonth()) {
-    const count = list.filter(x => x[0] === n).length
+    const count = item ? visibleSlots(item, n, mine).length
+      : list.filter(x => x[0] === n).length
     const selected = n === day ? 'aria-current="date"' : ''
     cells += `<a href="#${path(n)}" ${selected}
       aria-label="${format(n)}, turni: ${count}">
@@ -92,9 +96,9 @@ function calendar(id, day, mine, all) {
     <h2>${month}</h2>${arrow(n, 'right', 'Mese successivo')}</div>
     <div class="days">
     ${'LMMGVSD'.split('').map(d => '<b>'+d+'</b>').join('')}
-    ${cells}</div><small>Punto verde · Turni pubblicati</small>
+    ${cells}</div><small>${item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'}</small>
   </section>`
-  const detail = panel(format(day), agenda(list, day)
+  const detail = item ? daily(item, day, mine) : panel(format(day), agenda(list, day)
     + link(path(0), 'Oggi', 'calendar-days'))
   return `<div class="tabs">
     ${link(base + day, 'Reparto', '', mine ? '' : 'current')}
@@ -144,11 +148,11 @@ export function ward(page, id, offset, filter) {
   const items = shifts(id)
   const item = unit(id)
   if (item && page === 'oggi') page = 'personale'
-  const grid = item && page === 'personale' && offset === 'griglia'
-  const active = grid ? 'personale/griglia' : page
-  const title = grid ? 'Griglia' : sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
+  const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
   let content
-  if (item && page === "personale" && offset && !grid) return personnel(item, offset)
+  if (item && page === 'personale' && offset && offset !== 'griglia') {
+    return personnel(item, offset)
+  }
   if (item && page === 'guida') {
     const step = Number(offset)
     return `<div class="portal"><main>${guide(item,
@@ -156,6 +160,7 @@ export function ward(page, id, offset, filter) {
     )}</main></div>`
   }
   if (item && page === 'impostazioni') content = overview(item)
+  else if (item && page === 'attivita') content = activitiesPage(item, offset)
   else if (item && page === "personale") content = personnel(item, offset)
   else if (page === "oggi") content = dashboard(id, items)
   else if (page === 'calendario') {
@@ -165,14 +170,14 @@ export function ward(page, id, offset, filter) {
   } else content = preview(page, id, items)
 
   return `<div class="shell">
-    <nav aria-label="Sezioni">${navigation(active, id)}</nav>
+    <nav aria-label="Sezioni">${navigation(page, id)}</nav>
     <main class="${item ? 'local' : ''}">
       ${item ? '' : `<div class="label">${format(0)} · Demo</div>`}
       <h1>${title}</h1>
-      ${item && page === 'personale' && !grid
+      ${item && page === 'personale'
         ? '<small class="demoNote">Demo locale · Solo dati di prova</small>' : ''}
       ${content}
     </main>
-    <nav aria-label="Navigazione mobile">${navigation(active, id, true)}</nav>
+    <nav aria-label="Navigazione mobile">${navigation(page, id, true)}</nav>
   </div>`
 }

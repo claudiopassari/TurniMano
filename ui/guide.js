@@ -28,6 +28,7 @@ export function overview(item) {
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
     ${link('modifica/' + id, 'Modifica reparto', 'settings')}
   </section>` + panel('Organizzazione', `
+    ${row('Attività', 'Sedi, orari e fabbisogni', 'stethoscope', id + '/attivita')}
     ${row('Qualifiche', n + ' attive', 'users', id + '/guida/1')}
     ${row('Orari e abilitazioni', 'Regole comuni del reparto',
       'clock', id + '/personale/regole')}`) +

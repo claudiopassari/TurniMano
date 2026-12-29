@@ -38,7 +38,8 @@ def wizard(page, url):
     layout(page)
     next_step.click()
     expect(page.locator('.switch')).to_contain_text('Delegato del reparto')
-    expect(page.locator('main')).not_to_contain_text('Qualifiche')
+    expect(page.locator('#quick')).to_be_visible()
+    expect(page.locator('#quick [required]')).to_have_count(2)
     page.click('main a[href="#3/personale/nuovo"]')
 
 
