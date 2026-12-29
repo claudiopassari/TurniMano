@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 50 · 29 dicembre 2026 · Versione 0.5
+Revisione 51 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -999,3 +999,16 @@ Consentire il riallineamento al saldo ufficiale, senza duplicare addebiti.
 Verificare annullamenti e ferie a cavallo della data di aggiornamento.
 **Domanda.** Partire dal saldo aggiornabile dal medico o stimare anche
 la maturazione mensile secondo regole da verificare?
+
+### TM-051 · Contatori personali approvati
+
+**Decisione.** Ferie, permessi, recuperi orari e straordinari sono
+facoltativi, indipendenti e visibili solo al medico interessato.
+Saldi indicativi aggiornati dai movimenti registrati e riallineabili
+manualmente. Nessun blocco delle richieste. Nella prima versione
+si esclude il calcolo automatico delle maturazioni contrattuali.
+
+**Questione aperta.** Come registrare uno straordinario convertito
+in recupero? Proposta di un unico movimento confermato dal medico,
+con aggiornamento simultaneo dei due saldi e storico delle ore svolte.
+Verificare che un doppio invio non accrediti due volte le stesse ore.
