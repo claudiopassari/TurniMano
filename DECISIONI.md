@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 62 · 29 dicembre 2026 · Versione 0.5
+Revisione 63 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1196,3 +1196,22 @@ dare peso alto a equilibrio delle ore, notti, weekend e festivi,
 medio alla rotazione delle attività e basso alle preferenze facoltative.
 Tenere fuori dal punteggio le indisponibilità confermate. Consentire
 al responsabile di modificare i pesi e mostrare le ragioni della scelta.
+
+### TM-063 · Pesi e spiegazione delle assegnazioni, 7.9 approvata
+
+**Decisione.** Il responsabile può impostare ogni peso su disattivato,
+basso, medio o alto. Peso iniziale alto per equilibrio delle ore pianificate,
+notti, fine settimana e festivi. Medio per rotazione delle attività e
+distanza dall'ultima attività analoga. Basso per preferenze personali
+se abilitate. I vincoli obbligatori restano separati dal punteggio.
+Restano validi gli avvisi non bloccanti di TM-059 e TM-060.
+
+**Verifica.** «Perché questa assegnazione?» mostra al responsabile
+i criteri che hanno influito sulla scelta. Verificare che un criterio
+disattivato non incida e che i turni ufficiali siano riconoscibili.
+
+**Proposta 7.10.** Una prima bozza e, su richiesta, una seconda alternativa
+con gli stessi dati e vincoli. Confrontare scoperture, avvisi, distribuzione
+dei carichi e desiderata accolti. Evidenziare le assegnazioni diverse.
+Conservare la prima bozza se non si trova un'alternativa. La scelta
+della bozza da modificare resta separata dalla pubblicazione.
