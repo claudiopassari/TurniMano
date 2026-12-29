@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 43 · 29 dicembre 2026 · Versione 0.5
+Revisione 44 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -908,3 +908,18 @@ monte ore se previsto, lasciando il saldo provvisorio fino alla conferma.
 **Domanda.** Una sede specifica è obbligatoria o preferenziale?
 Distinguere i due casi per evitare assegnazioni incompatibili o
 esclusioni inutili. Verificare anche la decorrenza delle variazioni.
+
+**TM-043 approvata.** Monte ore comune modificabile per persona. Il PS
+occupa sempre la fascia e il reparto configura se includerlo nel monte
+ore. Restano da verificare i valori e il criterio effettivo del reparto.
+Tutte le sedi sono consentite di base. Per persona e sede si può indicare
+consentita, preferenziale o esclusa, con decorrenza e scadenza facoltativa.
+
+### TM-044 · Abilitazioni e vincoli individuali, 6.3 · Proposta
+
+**Domanda.** Quando serve confermare l'autonomia del singolo medico?
+Per attività ordinarie proporre regole per qualifica ed eccezioni
+individuali. Se l'attività richiede abilitazione esplicita, un dato
+mancante impedisce l'assegnazione automatica e richiede verifica.
+Controllare affiancamento ed esoneri alla data del turno. Segnalare
+eventuali conflitti con il PS ufficiale senza modificare il turno.
