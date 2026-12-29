@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 45 · 29 dicembre 2026 · Versione 0.5
+Revisione 46 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -939,3 +939,14 @@ o ricorrenza con scadenza, per giornata o fascia. L'indisponibilità
 approvata blocca nuove assegnazioni incompatibili. La preferenza orienta
 la scelta a parità di copertura e nel rispetto dei vincoli. Applicare
 TM-022 e segnalare conflitti con il PS senza modifiche automatiche.
+
+### TM-046 · Preferenze di turno facoltative
+
+**Decisione.** Includere nella 1.0 le preferenze per svolgere o evitare
+turni specifici. Ogni reparto può disattivarle mantenendo disponibili
+assenze ufficiali, indisponibilità e richieste di tempo libero.
+
+**Proposta da confermare.** Partire con preferenze disattivate. Quando
+sono disattivate, impedirne l'inserimento e ignorarle nella generazione,
+conservando lo storico e i turni pubblicati. Verificare che un cambio
+di impostazione non interferisca con le altre richieste o gli altri reparti.
