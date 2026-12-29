@@ -36,6 +36,7 @@
 | Modulo personale | TM-044 · Abilitazioni | Approvata | Regole per qualifica ed eccezioni individuali |
 | Modulo personale | TM-045 · Indisponibilità e preferenze | In discussione | Definire ricorrenze e fasce |
 | 1.0 | TM-046 · Preferenze di turno | Opzione approvata | Definire stato iniziale e gestione delle richieste esistenti |
+| Desiderata | TM-047 · Visibilità | Approvata | Modalità anonima predefinita. Definire gli avvisi di copertura |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |

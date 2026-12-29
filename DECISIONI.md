@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 46 · 29 dicembre 2026 · Versione 0.5
+Revisione 47 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -950,3 +950,14 @@ assenze ufficiali, indisponibilità e richieste di tempo libero.
 sono disattivate, impedirne l'inserimento e ignorarle nella generazione,
 conservando lo storico e i turni pubblicati. Verificare che un cambio
 di impostazione non interferisca con le altre richieste o gli altri reparti.
+
+### TM-047 · Visibilità dei desiderata, 6.5
+
+**Decisione.** Il responsabile sceglie per reparto tra privata,
+anonima (predefinita) e condivisa. In modalità anonima ogni medico
+vede le proprie richieste e il numero di colleghi che hanno chiesto
+libera la giornata, senza nomi né motivazioni.
+**Verifica.** Contare ogni collega una volta per giorno. Nei piccoli
+gruppi il conteggio può comunque permettere di intuire l'identità.
+**Domanda aperta.** In caso di possibile carenza di personale,
+avvisare e consentire l'invio per valutazione del referente?
