@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 59 · 29 dicembre 2026 · Versione 0.5
+Revisione 60 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1141,3 +1141,20 @@ tecnici e organizzativi e la protezione delle direttive ricevute.
 Distinguere dati insufficienti da anomalie rilevate. Verificare che
 l'avviso resti consultabile dopo la pubblicazione e si aggiorni quando
 si correggono gli orari. Applicare lo stesso criterio ai limiti del CCNL?
+
+### TM-060 · Regole organizzative interne, 7.6
+
+**Decisione.** Estendere ai limiti contrattuali gli avvisi non bloccanti
+di TM-059. Per ciascuna regola interna l'amministratore sceglie tra
+vincolante (esclude l'assegnazione automatica incompatibile), avviso
+(segnala e consente di procedere) e disattivata (nessun controllo interno).
+Disattivare una regola interna lascia attivi gli avvisi di legge e CCNL.
+
+**Verifica.** Provare le tre modalità su una stessa sequenza a cavallo
+di due mesi. Se un turno ufficiale crea un conflitto, conservarlo e
+segnalarlo secondo TM-053 e TM-058.
+
+**Proposta 7.7.** Quali regole includere nella prima versione?
+Giorni di lavoro consecutivi, notti consecutive, numero mensile di
+guardie e reperibilità conteggiate separatamente, fine settimana
+consecutivi lavorati e successioni tra attività. Nessuna soglia presunta.
