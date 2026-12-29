@@ -41,7 +41,8 @@
 | Desiderata | TM-049 · Priorità | Approvate | Chiarire gestione delle ferie in attesa di autorizzazione |
 | Contatori personali | TM-050, TM-051 e TM-052 | Ferie, permessi e recuperi | Straordinari rinviati |
 | Pianificazione | TM-053 · Direttive e attività residue | Logica approvata | Verificare importazione PDF |
-| Attività | TM-054 · Glossario definito | Proposta 7.1 | Configurazione per sede |
+| Attività | TM-054 e TM-055 · Configurazione per sede | 7.1 approvata | Nome, sigla, colore e sedi. Ambulatori distinti |
+| Attività | 7.2 · Orari | In discussione | Fasce per sede, ricorrenze ed eccezioni |
 | Modulo personale | TM-038 · Abilitazioni e vincoli operativi | Successivo | Deleghe, rettifiche, visibilità e storico |
 | Fino alla 1.0 inclusa | TM-033 · Gestione per reparto | Solo predisposizione interna | Verificare assenza di funzioni e ruoli visibili della Direzione |
 | Dopo la 1.0 | TM-029 e TM-033 · Direzione e Amministrazione | Da valutare | Separare consultazione e pianificazione su più unità autorizzate |

@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 54 · 29 dicembre 2026 · Versione 0.5
+Revisione 55 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1051,3 +1051,19 @@ reparto) è indipendente dal metodo di inserimento.
 **Proposta 7.1.** Definire ogni attività una sola volta e configurare
 orari e fabbisogni per sede. Verificare che due sedi possano avere
 orari diversi per la stessa attività.
+
+### TM-055 · Attività per sede, 7.1 approvata
+
+**Decisione.** Ogni attività ha nome completo, sigla, colore personalizzabile
+e una o più sedi. Giorni, orari e fabbisogni si definiscono per sede.
+Nella stessa sede possono coesistere più ambulatori distinti, ciascuno
+con organizzazione propria. La provenienza segue TM-053.
+
+**Verifica.** Cambiare gli orari di un ambulatorio in una sede lasciando
+invariati quelli delle altre sedi e degli altri ambulatori.
+
+**Proposta 7.2.** Per ciascuna sede indicare giorni e una o più fasce
+con inizio e fine, anche il giorno successivo. Prevedere una settimana
+tipo modificabile per singola data. Come gestire gli orari variabili?
+Verificare che un'eccezione sostituisca la fascia prevista senza
+duplicarla o modificare le assegnazioni ufficiali.
