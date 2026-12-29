@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 51 · 29 dicembre 2026 · Versione 0.5
+Revisione 52 · 29 dicembre 2026 · Versione 0.5
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1012,3 +1012,11 @@ si esclude il calcolo automatico delle maturazioni contrattuali.
 in recupero? Proposta di un unico movimento confermato dal medico,
 con aggiornamento simultaneo dei due saldi e storico delle ore svolte.
 Verificare che un doppio invio non accrediti due volte le stesse ore.
+
+### TM-052 · Straordinari rinviati
+
+**Revisione di TM-051.** Rimuovere dalla pianificazione attuale il
+contatore degli straordinari, la retribuzione e la conversione in recuperi.
+L'applicabilità al reparto resta da verificare. Restano previsti ferie,
+permessi e recuperi orari indipendenti. Nessun credito automatico per
+eventuali eccedenze delle ore pianificate.
