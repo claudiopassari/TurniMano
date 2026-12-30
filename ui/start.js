@@ -1,3 +1,4 @@
+import { doctor, personalPath } from './role.js'
 import { trialHeader, bindTrial, trialError } from './trial.js'
 import { bindPicker } from './doctor-picker.js'
 import { chooseProfile } from '../database/review.js'
@@ -25,7 +26,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.10.1</small>'
+  let tools = '<small>Demo · v0.11.0</small>'
   if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
   if (id !== null) {
     const me = unit(id)?.staff?.find(p => p.mine)
@@ -58,6 +59,10 @@ function render() {
     const [target, view] = path.split('/')
     if (target !== '3' || !pages.includes(view)) path = '3/calendario/0'
   }
+  if (doctor) {
+    path = personalPath(path)
+    if (location.hash !== '#' + path) history.replaceState(null, '', '#' + path)
+  }
   const [route, page, day, filter] = path.split('/')
   const id = Number(route)
   let view
@@ -84,7 +89,7 @@ function render() {
   }
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
-  if (trial) bindTrial(root)
+  if (trial) bindTrial(root, render)
   if (route === 'reparti') bindRemoval(main, render)
   if (creating && registry) bindForm(edit)
   if (main.querySelector("#profiles")) bindProfiles(item)

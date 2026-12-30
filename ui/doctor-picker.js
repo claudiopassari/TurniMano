@@ -19,7 +19,7 @@ function choices(unit) {
     fullName(a).localeCompare(fullName(b), 'it'))
   return people.map(p =>
     `<button type="button" data-doctor="${p.id}" aria-pressed="${!!p.mine}">
-      <b>${esc(p.code)}</b><span>${esc(fullName(p))}</span>
+      ${icon('user-round')}<b>${esc(p.code)}</b><span>${esc(fullName(p))}</span>
     </button>`).join('')
 }
 

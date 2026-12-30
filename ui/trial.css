@@ -108,3 +108,79 @@
   .trial .brand b { display: none }
   .doctorGrid button b { display: none }
 }
+
+/* Schedario di reparto */
+header.trial { background: #e4f5fb }
+.trial .brand { margin-right: auto }
+.roles {
+  display: flex;
+  padding: 3px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #bbdcd9;
+}
+.roles button { background: transparent; color: var(--ink); flex: 1 }
+.roles [aria-pressed=true] { background: var(--mint); color: #134b45 }
+.folders { display: block; padding-top: 24px }
+.folders nav:first-child {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  padding: 0;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.folders nav:first-child a {
+  margin: 0;
+  border-radius: 15px 15px 0 0;
+  background: #dcedf6;
+  border-bottom: 3px solid transparent;
+}
+.folders nav a:nth-child(even) { background: #fae5ed }
+.folders nav a:hover { color: #06594f }
+.folders nav a[aria-current] {
+  background: var(--mint);
+  border-color: var(--green);
+}
+.folders main {
+  background: white;
+  padding: 24px;
+  border-radius: 0 18px 18px 18px;
+  border: 1px solid var(--edge);
+  margin-bottom: 40px;
+}
+.folders h1 {
+  background: url(ospedale.svg) right bottom / auto 100% no-repeat;
+  padding: 10px 125px 10px 0;
+  overflow-wrap: anywhere;
+}
+.folders .member {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: #e1f4fb;
+  padding: 6px;
+  border-radius: 10px;
+}
+.member svg, .doctorGrid svg { flex: none; color: var(--green) }
+.folders tr:nth-child(even) .member { background: #fae8ef }
+.doctorGrid button { grid-template-columns: auto auto 1fr }
+.doctorGrid span { overflow-wrap: anywhere; min-width: 0 }
+@media (max-width: 960px) {
+  .trial > div { flex-wrap: wrap }
+  .roles { order: 4; width: 100% }
+}
+@media (max-width: 820px) {
+  .folders { padding-top: 10px }
+  .folders nav:first-child { display: none }
+  .folders nav:last-child { display: flex }
+  .folders nav:last-child a { flex: 1; min-width: 0; border-radius: 10px }
+  .folders main { padding: 0 0 130px; background: transparent; border: 0 }
+  .folders h1 { font-size: 24px; background-size: 86px auto; padding-right: 90px }
+}
+.folders .calendarTabs + .profileButton {
+  position: static;
+  max-width: 100%;
+}
+.doctorGrid [aria-pressed=true] svg { color: white }

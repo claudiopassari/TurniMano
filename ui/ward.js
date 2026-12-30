@@ -1,3 +1,4 @@
+import { doctor } from './role.js'
 import { doctorPicker } from './doctor-picker.js'
 import { calendarTabs, monthGrid, marker } from './month.js'
 import { wishPage } from './wishes.js'
@@ -19,10 +20,17 @@ const mobile = {
 
 export function navigation(page, id, compact = false) {
   if (unit(id)) {
+    if (doctor) {
+      return [['calendario', 'I miei turni', 'calendar-days', '/0/me'],
+        ['richieste', 'Le mie richieste', 'clipboard-list', '/mie']]
+        .map(([key, title, symbol, suffix]) =>
+          `<a href="#${id}/${key}${suffix}" ${page === key ? 'aria-current="page"' : ''}>
+            ${icon(symbol)}${title}</a>`).join('')
+    }
     const local = {
+      calendario: sections.calendario,
       personale: sections.personale,
       attivita: sections.attivita,
-      calendario: sections.calendario,
       richieste: mobile.richieste,
       impostazioni: ['Impostazioni', 'settings']
     }
@@ -168,7 +176,7 @@ export function ward(page, id, offset, filter) {
       : calendar(id, offsetDay, filter === 'me', items)
   } else content = preview(page, id, items)
 
-  return `<div class="shell">
+  return `<div class="shell${item ? ' folders' : ''}">
     <nav aria-label="Sezioni">${navigation(page, id)}</nav>
     <main class="${item ? 'local' : ''}">
       ${item ? '' : `<div class="label">${format(0)} · Demo</div>`}

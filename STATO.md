@@ -4,9 +4,15 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.10.1 · Reparto dimostrativo**
+**Versione 0.11.0 · Schedario demo**
 
-[Apri la demo](https://claudiopassari.github.io/TurniMano/?demo=20).
+TM-076 · Ramo demo-prototipo da de6edca.
+TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
+e aprire http://127.0.0.1:8781/?demo=20. Il selettore Medico / Responsabile
+cambia la vista nella scheda del browser. Nessuna autenticazione reale.
+TM-078 · Prossimo incremento previsto, scenario con 30 medici e più mesi.
+
+[Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
 Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici
 fittizi e i possibili conflitti. Il ripristino agisce solo sulla prova.
 Il cambio di medico richiede due tocchi.

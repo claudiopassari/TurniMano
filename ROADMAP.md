@@ -69,3 +69,9 @@
 
 La sequenza indica le dipendenze. Le date dei prossimi rilasci sono aperte.
 Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
+
+## Ramo demo-prototipo
+
+- TM-076 · Base 0.10.1 conservata su main.
+- TM-077 · Schedario, targhette e simulazione dei due ruoli in ?demo=20.
+- TM-078 · Previsti 30 medici fittizi e programmazione su più mesi.

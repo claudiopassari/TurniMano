@@ -249,3 +249,13 @@ richiedono cinque tocchi, compresa l'apertura di Desiderata.
 
 Superati anche i test JavaScript e, in Chromium, layout, leave e units.
 Da verificare su dispositivi fisici, in Edge e in Safari.
+
+## 0.11.0 · TM-077
+
+Linux, Chromium locale, dati fittizi. Con server locale eseguire
+`python tests/roles.py http://127.0.0.1:8781/`.
+Prima della modifica mancava il selettore. Ora a 390 e 1280 px il cambio
+richiede un tocco, conserva il giorno e limita la vista Medico anche sui
+link gestionali diretti. Verificati ricarica e ritorno al responsabile.
+Superati anche trial.py e wishes.py in Chromium dopo ripetizione per
+timeout di avvio. Restano da verificare altri motori e dispositivi fisici.

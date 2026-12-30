@@ -1,3 +1,4 @@
+import { doctor } from './role.js'
 import { format, dateAt, icon, link } from './common.js'
 import { dateKey } from './planning.js'
 import { review } from '../database/review.js'
@@ -8,7 +9,7 @@ export function calendarTabs(id, day, view) {
     view === path ? 'current' : '')
   return `<div class="tabs calendarTabs">
     ${tab('/desiderata', 'Desiderata')}
-    ${tab('', 'Reparto')}
+    ${doctor ? '' : tab('', 'Reparto')}
     ${tab('/me', 'I miei turni')}</div>`
 }
 

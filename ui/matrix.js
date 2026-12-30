@@ -3,7 +3,7 @@ import {
 } from '../database/people.js'
 import { openSites } from '../database/schedule.js'
 import { locked, saveMatrix, titlesFor } from '../database/matrix.js'
-import { escape as esc } from './common.js'
+import { escape as esc, icon } from './common.js'
 import { key } from '../database/registry.js'
 
 const cycle = [places[0], places[2], places[1]]
@@ -72,7 +72,8 @@ function renderRow(unit, person, titles, sites, twin) {
   return `<tr data-person="${id}">
     <th scope="row"><div>
       <input type="checkbox" class="pick" aria-label="Seleziona ${name}">
-      <a class="member" href="#${unit.id}/personale/${id}">${name}
+      <a class="member" href="#${unit.id}/personale/${id}">
+        ${icon('user-round')}<span>${name}</span>
         ${details ? '<small>' + details + '</small>' : ''}
       </a>
     </div></th>

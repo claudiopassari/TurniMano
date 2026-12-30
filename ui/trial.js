@@ -1,3 +1,4 @@
+import { doctor, selectRole } from './role.js'
 import { resetTrial } from '../database/registry.js'
 import { escape as esc, icon } from './common.js'
 
@@ -7,12 +8,28 @@ export function trialHeader(item) {
       <b aria-hidden="true"></b>
       <span>${esc(item.name)}<small>Demo · Pini e CTO</small></span>
     </a>
+    <div class="roles" role="group" aria-label="Ruolo demo">
+      <button data-role="medico" aria-pressed="${doctor}">Medico</button>
+      <button data-role="responsabile" aria-pressed="${!doctor}">Responsabile</button>
+    </div>
     <button id="restart" class="light">Ripristina</button>
     <a href="./#reparti" class="exitTrial">Esci ${icon('log-out')}</a>
   </div></header>`
 }
 
-export function bindTrial(root) {
+export function bindTrial(root, render) {
+  for (const role of root.querySelectorAll('[data-role]')) {
+    role.onclick = () => {
+      if (role.getAttribute('aria-pressed') === 'true') return
+      selectRole(role.dataset.role)
+      const path = location.hash
+      if (!doctor && path.endsWith('/me')) {
+        history.replaceState(null, '', path.slice(0, -3))
+      }
+      render()
+      root.querySelector('[data-role][aria-pressed=true]').focus()
+    }
+  }
   const button = root.querySelector('#restart')
   button.onclick = () => {
     const dialog = document.createElement('dialog')
@@ -31,6 +48,7 @@ export function bindTrial(root) {
       dialog.inert = true
       try {
         await resetTrial()
+        selectRole('responsabile')
         // Ricrea anche i filtri temporanei e le selezioni della griglia.
         history.replaceState(null, '', '?demo=20')
         location.reload()

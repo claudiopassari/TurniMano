@@ -1,3 +1,4 @@
+import { doctor } from './role.js'
 import { staff } from '../database/people.js'
 import { dayNumber, dayString } from '../database/agenda.js'
 import { decide, savePolicy, submitRequest } from '../database/requests.js'
@@ -42,7 +43,7 @@ export function requestsPage(unit, page, day) {
   const state = views.get(key) || { months: 3, filter: 'all' }
   if (day) state.filter = 'all'
   views.set(key, state)
-  const links = tabs.map(([k, title]) =>
+  const links = tabs.filter(([key]) => !doctor || key === 'mie').map(([k, title]) =>
     link(unit.id + '/richieste/' + k, title, '', view === k ? 'current' : ''))
   return `<div id="requests" data-view="${view}">
     <div class="tabs">${links.join('')}</div>
