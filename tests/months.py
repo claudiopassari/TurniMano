@@ -15,7 +15,7 @@ with sync_playwright() as driver:
     expect(p.locator('.periods [aria-current]')).to_contain_text('100%')
     p.click('#prevYear')
     p.click('[data-month-key="2026-12"]')
-    expect(p.locator('.shift')).to_have_count(3)
+    expect(p.locator('.shift')).to_have_count(8)
     p.click('#today')
     month(p, '2027-03')
     p.click('summary:text-is("Simula avanzamento")')

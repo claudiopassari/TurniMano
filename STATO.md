@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.17.0 · Calendario per fasi**
+**Versione 0.18.0 · Attività per presidio e coperture**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -85,3 +85,22 @@ Restano da verificare i dispositivi fisici e la gestione con account reali.
 Questa pagina documenta l’avanzamento del progetto. Per i turni in servizio valgono le comunicazioni ufficiali del reparto.
 
 TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l’avanzamento dei mesi. Ogni mese apre l’ultima fase raggiunta. Le fasi precedenti sono consultabili in sola lettura.
+
+## 0.18.0 · TM-084 e TM-085
+
+Aprire /?demo=30&account=1#3/attivita per la matrice di prova.
+Otto postazioni comprese le due sale al Pini e Farmacia condivisa.
+Orari e fabbisogni sono esempi. Ogni riga corrisponde a una squadra.
+I nuovi reparti creati con gli account simulati adottano la stessa scheda.
+Le modifiche alle serie decorrono dopo gli incarichi registrati.
+Le prove precedenti senza personalizzazioni conservano le vecchie fasce
+fino al 28 febbraio 2027. Le configurazioni personalizzate restano disponibili.
+
+Per provare una criticità aprire marzo 2027 come Marta Riva.
+Aprire Criticità, chiedere l'intervento e passare ad Andrea Villa.
+I nomi dei colleghi dipendono dalla visibilità del reparto.
+Le notifiche locali sono ricalcolate al cambio vista o dopo una modifica.
+Le scadenze usano la data di prova dell'8 gennaio 2027.
+Stima per qualifica e per attività esclusive simultanee. La compatibilità
+tra attività si applica nella stessa sede. Verificare a mano i gruppi misti
+con attività condivisibili. Non è un sistema di pianificazione certificato.

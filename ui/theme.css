@@ -49,15 +49,12 @@
 [data-theme=dark] .folders tr:nth-child(even) .member { background: #533747 }
 [data-theme=dark] .days a[aria-current] { background: #166c61; color: white }
 [data-theme=dark] .palette summary { background: #28464d }
-[data-theme=dark] .palette button[data-kind],
-[data-theme=dark] .days button[data-tint]:not([data-tint=""]) {
+#wishBoard .palette button[data-kind],
+#wishBoard .days button[data-tint]:not([data-tint=""]) {
   background: var(--wash);
   color: var(--accent);
 }
-[data-theme=dark] .palette button[aria-pressed=true] {
-  background: var(--accent);
-  color: white;
-}
+
 [data-theme=dark] .roles [aria-pressed=true] { color: #153731; background: #8ddfc9 }
 [data-theme=dark] .folders nav a[aria-current] { color: #153731; background: #8ddfc9 }
 [data-theme=dark] .profileButton:hover span { color: inherit }

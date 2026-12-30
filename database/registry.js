@@ -1,3 +1,4 @@
+import { upgradePosts } from './posts.js'
 import { account } from '../database/account.js'
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
 import { protectedDate } from './agenda.js'
@@ -79,6 +80,7 @@ export function transaction(change) {
           s.id > 2 || s.entity !== 'asstgp' || used.has(s.id))
         state.localEntities = []
       }
+      if (historyModule) upgradePosts(state.units[0])
       historyModule?.seedHistory(state)
       if (!change) return
       try {
@@ -166,7 +168,10 @@ export function saveUnit(input, id) {
     ensure(!duplicate, 'Reparto già presente. Aprilo da I miei reparti.')
     const item = current || {
       id: state.nextUnit++, step: 2, owner: 'demo',
-      config: {}
+      config: {}, ...(account ? { posts: true, leavePolicy: { preferences: true }, profiles: [
+        { id: 1, name: 'Dirigente medico', active: true },
+        { id: 2, name: 'Medico specializzando', active: true }
+      ] } : {})
     }
     item.version = (item.version || 0) + 1
     item.entity = input.entity

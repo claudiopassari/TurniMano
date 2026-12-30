@@ -1,3 +1,5 @@
+import { bySite } from './agenda.js'
+import { rank } from '../database/posts.js'
 import { review } from '../database/review.js'
 import { decide } from '../database/requests.js'
 import { reviewPanel } from './review.js'
@@ -5,7 +7,7 @@ import { wishes, entries, effectiveDays, live, preference, touches } from '../da
 import { registry } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
 import { slots, bookings, repeats } from '../database/agenda.js'
-import { coverage, saveBooking, suitability } from '../database/coverage.js'
+import { coverage, saveBooking, suitability, nearby } from '../database/coverage.js'
 import { changeDate, toggleHoliday } from '../database/activities.js'
 import { escape as esc, dateAt, format, link, panel } from './common.js'
 import { select, input, value } from './fields.js'
@@ -18,21 +20,25 @@ export function dateKey(offset) {
 
 export function visibleSlots(unit, offset, mine) {
   const day = dateKey(offset)
-  const list = slots(unit, day)
+  const list = slots(unit, day).filter(s => bySite(unit,s))
   if (!mine) return list
   const me = staff(unit).find(p => p.mine)
   return list.filter(s => bookings(unit, s).some(b => b.person === me?.id))
 }
 
-function editor(unit, slot) {
+function editor(unit, slot, gaps) {
   const ids = bookings(unit, slot).map(b => b.person)
   const people = staff(unit).filter(p => !ids.includes(p.id))
-  people.sort((a, b) => fullName(a).localeCompare(fullName(b), 'it'))
-  const names = people.map(p => {
-    const state = suitability(unit, slot, p)
+  const adjacent = nearby(unit, slot)
+  const options = people.map(p => {
+    const state = suitability(unit, slot, p, adjacent)
     const hint = state.errors[0] || wishes(unit, slot, p.id) || state.status
-    return [p.id, fullName(p) + ' · ' + p.code + ' · ' + hint]
+    const order = !gaps ? 0 : state.errors.length ? 9 : rank(gaps, p)
+    const role = gaps && unit.profiles.find(r => r.id === p.profile)?.name
+    return { order, id: p.id, text: [fullName(p), p.code, role, hint].filter(Boolean).join(' · ') }
   })
+  options.sort((a,b) => a.order - b.order || a.text.localeCompare(b.text,'it'))
+  const names = options.map(o => [o.id,o.text])
   const sources = [['reparto', 'Reparto'], ['direzione', 'Direzione']]
   return `<details>
     <summary>Assegna medico</summary>
@@ -61,9 +67,11 @@ const reset = '<button type="button" class="light" data-reset>Ripristina serie</
 
 function detail(unit, slot, mine) {
   const task = unit.tasks.find(t => t.id === slot.task)
-  const site = registry.sites.find(s => s.id === slot.site)
-  const rows = bookings(unit, slot)
+  const places = slot.sites.map(id => registry.sites.find(s => s.id === id).name)
   const status = coverage(unit, slot)
+  const gaps = Object.entries(status.gaps || {}).map(([id,n]) =>
+    esc(unit.profiles.find(p => p.id === Number(id))?.name) + ' × ' + n)
+  const rows = bookings(unit, slot)
   const names = rows.map(b => {
     const person = staff(unit).find(p => p.id === b.person)
     const label = b.source === 'reparto' ? 'Reparto' : 'Direzione'
@@ -79,11 +87,12 @@ function detail(unit, slot, mine) {
   const auto = slot.rule.autonomy ? ' · Autonomi richiesti ' + slot.rule.autonomy : ''
   return `<article class="shift" data-key="${slot.key}"
     style="border-color:${task.color}">
-    <strong>${time} · ${esc(site.name)}</strong>
-    <div>${esc(task.code)} · ${esc(task.name)}${night}</div>
+    <strong>${time} · ${esc(places.join(' + '))}</strong>
+    <div>${esc(slot.rule.code || task.code)} · ${esc(slot.rule.title || task.name)}${night}</div>
     <small>Copertura ${status.count} / ${slot.rule.min}${need}${auto}</small>
+    ${gaps.length ? '<small class="warn">Mancano · ' + gaps.join(' · ') + '</small>' : ''}
     ${warnings.join('')}${names.join('')}
-    ${mine ? '' : editor(unit, slot)}
+    ${mine ? '' : editor(unit, slot, status.gaps)}
     ${!mine && !rows.length ? change(slot) : ''}</article>`
 }
 
@@ -91,7 +100,7 @@ function skipped(unit, day) {
   const lines = []
   for (const task of unit.tasks || []) {
     for (const rule of task.rules || []) {
-      if (!rule.changes?.[day]?.skip || !repeats(rule, day)) continue
+      if (!bySite(unit, {sites: rule.sites || [rule.site]}) || !rule.changes?.[day]?.skip || !repeats(rule, day)) continue
       const site = registry.sites.find(s => s.id === rule.site)
       lines.push(`<div data-key="${day}/${task.id}/${rule.id}">
         <small>${esc(task.name)} · ${esc(site.name)} · ${rule.from} sospesa</small>

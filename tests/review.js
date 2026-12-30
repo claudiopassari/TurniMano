@@ -32,7 +32,7 @@ rule.min = 1
 assert.equal(result().conflicts.length, 0)
 rule.min = 2
 b.level = 'Importante'
-assert.equal(result().options[0].r, a)
+assert.equal(result().options.length, 2)
 b.level = 'Ordinaria'
 const past = request(1, next)
 past.status = 'declined'

@@ -81,3 +81,23 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 - TM-082 · Cambio tra account dimostrativi e ruolo determinato dal reparto.
 
 TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l’avanzamento dei mesi. Ogni mese apre l’ultima fase raggiunta. Le fasi precedenti sono consultabili in sola lettura.
+
+## TM-084 e TM-085 · Calendario e attività della demo
+
+- Scelta del desiderata con bordo, colore invariato e scelta esplicita dell'attività.
+- Matrice per presidio. Copertura per qualifica, compatibilità, turni settimanali.
+- Criticità non bloccanti. Primo accordo tra colleghi tramite contatto e ritiro.
+  Passaggio manuale o alla scadenza al responsabile. Priorità solo informativa.
+- Filtro per presidio e agenda di sette giorni per i turni.
+
+### Prossimi incrementi da concordare
+
+1. Scambi prima della consegna. Proposta, risposta, conferma e storico.
+2. Selezione delle sole richieste istituzionali. Riepilogo PDF da trascrivere
+   sul foglio cartaceo. Nessun invio automatico alla Direzione.
+3. Rientro dalla Direzione. Trascrizione manuale mensile, poi scansione
+   con OCR e verifica obbligatoria di un delegato o del responsabile.
+4. Secondi scambi per presidio confrontando turni ricevuti e accordi.
+   Conservare la versione originale e tracciare le approvazioni.
+5. Deleghe per presidio, notifiche sincronizzate e conferma delle variazioni.
+   L'accesso della Direzione rimane fuori dalla demo.

@@ -316,3 +316,13 @@ Superati anche roles.py (390 e 1280 px), months.py, history.py, accounts.py
 e trial.py. Test JS months e history superati. Nessun dispositivo fisico.
 
 TM-083 · Superati calendar83.py, months.py, history.py e switch.py. Verificati selettore annuale, sette fasi, desiderata, storico, cambio account e visibilità dei recapiti.
+
+## 0.18.0 · TM-084 e TM-085
+
+- Node · tests/posts.js copre i due presidi, i posti distinti, la sostituzione
+  per qualifica, i turni simultanei e la conservazione delle assegnazioni.
+  Eseguiti anche gli altri sette script JS in tests.
+- Chromium · tests/posts.py verifica l'editor, due turni, i colori nei due temi,
+  filtro, agenda, preferenze, avvisi e cambio ruolo. Prova con dati fittizi.
+- Regressioni Chromium · months, history, calendar83, switch, roles, accounts.
+  Dimensioni simulate da 320 a 1280 pixel. Nessuna prova su telefoni fisici.

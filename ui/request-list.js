@@ -17,8 +17,8 @@ function warning(unit, risk, me) {
   const { slot, count, alternatives, booked } = risk
   const offset = dayNumber(slot.day) - dayNumber(today())
   const task = unit.tasks.find(t => t.id === slot.task)
-  const site = registry.sites.find(s => s.id === slot.site)
-  const title = [date(slot.day), slot.from, task.code, site.name].join(' · ')
+  const sites = slot.sites.map(id => registry.sites.find(s => s.id === id).name)
+  const title = [date(slot.day), slot.from, slot.rule.code || task.code, sites.join(' + ')].join(' · ')
   const names = alternatives.slice(0, 3).map(c => fullName(c.person))
   const solution = names.length ? 'Da valutare · ' + names.join(', ')
     : 'Valuta altre date o una diversa copertura.'

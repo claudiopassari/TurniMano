@@ -1,3 +1,5 @@
+import { alerts, deadline } from './coordination.js'
+import { siteFilter, week } from './agenda.js'
 import { colleagues } from './colleagues.js'
 import { months, snapshot, monthState } from './months.js'
 import { doctor } from './role.js'
@@ -194,9 +196,14 @@ export function ward(page, id, offset, filter) {
       } else {
         content = calendar(id, offsetDay, doctor, items, footer)
       }
+      const agenda = selected === phase && (phase === 7 || !doctor && phase >= 4)
+      if (agenda) content += week(item, offsetDay, doctor, visibleSlots)
       content = `<div class="cycle"><div class="line">
+        ${agenda ? siteFilter(item) : ''}
         <a id="today" href="#${id}/calendario/0">Oggi</a></div>
-        ${content}${months(item, offsetDay, state)}</div>`
+        ${selected === phase ? `<div id="issues" aria-live="polite">${alerts(item)}</div>` : ''}
+        ${content}${selected === phase && phase <= 2 ? deadline(item,state.key) : ''}
+        ${months(item, offsetDay, state)}</div>`
     } else {
       content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
         : calendar(id, offsetDay, filter === 'me', items)

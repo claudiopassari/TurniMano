@@ -21,17 +21,18 @@ function capture(state, u, month) {
         !preference(r.kind) && touches(r, effectiveDays(r), c.slot))
       const time = r.from ? ' ' + r.from + '–' + r.to : ''
       rows.push({ day, person: r.person, name: names.get(r.person), alert,
-        kind: 'wish', text: types[r.kind] + time + ' · ' + outcome(r) })
+        kind: 'wish', text: types[r.kind] +
+          (r.task ? ' ' + u.tasks.find(t => t.id === r.task)?.name : '') + time + ' · ' + outcome(r) })
     }
   }
   for (let n = dayNumber(month + '-01'); dayString(n).startsWith(month); n++) {
     const day = dayString(n)
     for (const slot of slots(u, day)) {
       const task = u.tasks.find(t => t.id === slot.task)
-      const site = state.sites.find(s => s.id === slot.site)
+      const sites = slot.sites.map(id => state.sites.find(s => s.id === id).name)
       for (const b of bookings(u, slot)) {
         rows.push({ day, person: b.person, name: names.get(b.person), kind: b.source,
-          text: task.name + ' · ' + site.name + ' · ' + slot.from + '–' + slot.to })
+          text: (slot.rule.title || task.name) + ' · ' + sites.join(' + ') + ' · ' + slot.from + '–' + slot.to })
       }
     }
   }

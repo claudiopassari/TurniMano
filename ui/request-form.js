@@ -153,7 +153,7 @@ export function rulesForm(unit) {
         vale come accordo interno. L’autorizzazione resta separata.</small>
       <div class="policyOptions">${approvals.join('')}</div>
     </section>
-    <section><h2>Limiti mensili per medico</h2>
+    <section ${unit.posts ? 'hidden' : ''}><h2>Limiti mensili per medico</h2>
       <small>Ogni richiesta attiva conta una volta per mese interessato.</small>
       <div class="basicRequest">${caps.join('')}</div>
     </section>

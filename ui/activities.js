@@ -1,3 +1,4 @@
+import { postFields, postList, bindPost } from './posts.js'
 import { statuses } from '../database/people.js'
 import { openSites } from '../database/schedule.js'
 import { saveActivity, pair, saveTravel } from '../database/activities.js'
@@ -54,6 +55,7 @@ function locationPanel(unit, task, site, single) {
 
 function activityForm(unit, task, sites) {
   const profiles = unit.profiles?.filter(p => p.active) || []
+  const simple = unit.posts && (!task.id || task.needs)
   const roles = profiles.map(p => select(p.name, 'role-' + p.id,
     statuses, task.defaults?.[p.id]))
   const others = (unit.tasks || []).filter(t => t.id !== task.id)
@@ -67,7 +69,7 @@ function activityForm(unit, task, sites) {
         ${input('Sigla', 'code', task.code, 'required maxlength="12"')}
         ${input('Colore', 'color', task.color || '#239c87', 'type="color"')}
       </div>
-      <details>
+      ${simple ? postFields(unit, task, sites) : `<details>
         <summary>Abilitazioni e affiancamento</summary>
         <div class="pair">${roles.join('')}</div>
         ${tick('explicit', 1, 'Richiedi abilitazione verificata', task.explicit)}
@@ -80,7 +82,7 @@ function activityForm(unit, task, sites) {
         ${matches.join('')}</details>` : ''}
     </section>
     <h2 class="siteHeading">Sedi e fasce</h2>
-    ${sites.map(s => locationPanel(unit, task, s, sites.length === 1)).join('')}
+    ${sites.map(s => locationPanel(unit, task, s, sites.length === 1)).join('')}`}
     ${actions(unit)}</form>`
 }
 
@@ -96,9 +98,9 @@ export function activitiesPage(unit, page) {
     ${sites.length > 1 ? link(unit.id + '/attivita/trasferimenti',
       'Trasferimenti', 'clock') : ''}
     </div>
-    <section class="taskList">${tasks.map(t => card(unit, t)).join('')
+    ${unit.posts ? postList(unit, tasks, sites) : `<section class="taskList">${tasks.map(t => card(unit, t)).join('')
       || '<small>Qui troverai le attività del reparto e le loro sedi.</small>'}
-    </section>`
+    </section>`}`
 }
 
 function collect(form, unit, old) {
@@ -156,6 +158,7 @@ export function bindActivities(main, unit) {
     code.value = abbr.toUpperCase().slice(0, 12)
   }
   task.oninput()
+  if (form.querySelector("#shifts")) return bindPost(form, unit, old)
   for (const box of form.querySelectorAll('.taskSite')) {
     const toggle = box.querySelector('[name=location]')
     const list = box.querySelector('.bands')

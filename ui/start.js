@@ -1,3 +1,5 @@
+import { bindAlerts } from './coordination.js'
+import { bindSite } from './agenda.js'
 import { bindMonths } from './months.js'
 import { personal } from '../database/personal.js'
 import { applyTheme } from './preferences.js'
@@ -29,7 +31,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.17.0</small>'
+  let tools = '<small>Demo · v0.18.0</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -100,6 +102,8 @@ function render() {
   if (trial) {
     bindTrial(root, page, day, filter)
     bindMonths(main, item, render)
+    bindSite(main, render)
+    bindAlerts(main, item, render)
   }
   else bindAccount(main)
   if (route === 'reparti') bindRemoval(main, render)
