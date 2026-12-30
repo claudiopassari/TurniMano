@@ -1,6 +1,7 @@
 """TM-081 · Calendario storico di reparto e personale."""
 import sys
 from switch import switch
+from calendar83 import month
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as driver:
@@ -24,17 +25,18 @@ with sync_playwright() as driver:
     expect(modal).not_to_contain_text('Villa')
     p.keyboard.press('Escape')
     switch(p, 2, 1)
-    p.click('[data-month-key="2027-03"]')
+    month(p, '2027-03')
+    p.click('summary:text-is("Simula avanzamento")')
     p.select_option('#phase select', '3')
     p.click('#phase button')
-    expect(p.locator('.periods [aria-current]')).to_contain_text('3/7')
+    expect(p.locator('.steps83 [aria-current]')).to_have_text('3')
     p.reload()
     p.click('#timeline')
     expect(modal.locator('option')).to_have_count(3)
     modal.locator('select').select_option('0')
     p.keyboard.press('Escape')
-    expect(p.locator('.periods [aria-current]')).to_contain_text('3/7')
-    p.click('[data-month-key="2027-01"]')
+    expect(p.locator('.steps83 [aria-current]')).to_have_text('3')
+    month(p, '2027-01')
     p.on('dialog', lambda d: d.accept())
     p.locator('[data-remove]').first.click()
     expect(p.locator('#daily')).to_contain_text('Da coprire')

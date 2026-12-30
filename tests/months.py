@@ -1,6 +1,7 @@
 """TM-080 · Navigazione e fasi indipendenti nella demo da 30."""
 import sys
 from switch import switch
+from calendar83 import month
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as driver:
@@ -9,26 +10,32 @@ with sync_playwright() as driver:
     url = sys.argv[1]
     p.goto(url + '?account=1#reparti')
     p.click('.tryWard')
-    expect(p.locator('.periods a')).to_have_count(6)
+    p.click('#chooseMonth')
+    expect(p.locator('.periods a')).to_have_count(12)
     expect(p.locator('.periods [aria-current]')).to_contain_text('100%')
+    p.click('#prevYear')
     p.click('[data-month-key="2026-12"]')
     expect(p.locator('.shift')).to_have_count(3)
-    p.click('[data-month-key="2027-03"]')
+    p.click('#today')
+    month(p, '2027-03')
+    p.click('summary:text-is("Simula avanzamento")')
     p.select_option('#phase select', '3')
     p.click('#phase button')
-    expect(p.locator('.periods [aria-current]')).to_contain_text('3/7')
+    expect(p.locator('.steps83 [aria-current]')).to_have_text('3')
     p.reload()
+    p.click('#chooseMonth')
     expect(p.locator('[data-month-key="2027-02"]')).to_contain_text('5/7')
-    expect(p.locator('.periods [aria-current]')).to_contain_text('3/7')
+    p.click('#closeYear')
+    expect(p.locator('.steps83 [aria-current]')).to_have_text('3')
     switch(p, 1, 2)
     expect(p.locator('#phase')).to_have_count(0)
-    p.click('.calendarTabs a:first-child')
-    p.click('[data-month-key="2027-04"]')
+    month(p, '2027-04')
     p.click('[data-kind=holiday]')
     p.click('[data-date="2027-04-15"]')
     expect(p.locator('[data-date="2027-04-15"]')).to_have_attribute('data-tint', 'holiday')
-    p.click('[data-month-key="2027-03"]')
-    expect(p.locator('[data-date="2027-03-08"]')).to_have_attribute('data-tint', 'off')
+    month(p, '2027-03')
+    p.click('.days a[href*="/59/"]')
+    expect(p.locator('#archive')).to_contain_text('Giorno libero')
     for width in [320, 390, 1280]:
         p.set_viewport_size({'width': width, 'height': 844})
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -37,6 +44,7 @@ with sync_playwright() as driver:
     expect(p.locator('.member')).to_have_count(30)
     p.click('#restart')
     p.click('dialog .danger')
+    p.click('#chooseMonth')
     expect(p.locator('[data-month-key="2027-03"]')).to_contain_text('2/7')
     assert not p.page_errors()
     print('Fasi, ruoli, desiderata e ripristino OK')

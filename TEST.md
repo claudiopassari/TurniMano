@@ -314,3 +314,5 @@ verificati giorno del calendario, ultima data toccata nei desiderata e
 richiesta salvata visibile soltanto al medico corretto nella vista personale.
 Superati anche roles.py (390 e 1280 px), months.py, history.py, accounts.py
 e trial.py. Test JS months e history superati. Nessun dispositivo fisico.
+
+TM-083 · Superati calendar83.py, months.py, history.py e switch.py. Verificati selettore annuale, sette fasi, desiderata, storico, cambio account e visibilità dei recapiti.

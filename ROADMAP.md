@@ -79,3 +79,5 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 - TM-079 · Profilo personale, matricola per struttura, foto, temi e importazione esplicita.
 - TM-081 · Storico di sola lettura per mese, fase, ruolo e revisione.
 - TM-082 · Cambio tra account dimostrativi e ruolo determinato dal reparto.
+
+TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l’avanzamento dei mesi. Ogni mese apre l’ultima fase raggiunta. Le fasi precedenti sono consultabili in sola lettura.

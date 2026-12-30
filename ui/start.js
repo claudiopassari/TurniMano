@@ -29,7 +29,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.16.0</small>'
+  let tools = '<small>Demo · v0.17.0</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -63,6 +63,7 @@ function render() {
     }
     const pages = ['calendario', 'personale', 'attivita',
       'richieste', 'impostazioni', 'guida', 'oggi']
+    if (doctor && unit(3).phases) pages.push('colleghi')
     const [target, view] = path.split('/')
     if (target !== '3' || !pages.includes(view)) path = '3/calendario/0'
   }
@@ -86,7 +87,7 @@ function render() {
     view = header(null, true) + '<main class="portal">' + body + '</main>'
   } else if (item && page === 'guida') {
     view = header(id, true) + ward(page, id, day, filter)
-  } else if (route && (members.has(id) || item) && wardPages.includes(page)) {
+  } else if (route && (members.has(id) || item) && (wardPages.includes(page) || (doctor && page === 'colleghi'))) {
     view = header(id, true) + ward(page, id, day, filter)
   } else if (portalPages.includes(route)) {
     view = header(null, true) + '<main class="portal">'
@@ -126,7 +127,7 @@ function render() {
   if (main.querySelector('#wishBoard')) bindWishes(main, item, render)
   else {
     resetBrush()
-    if (item && page === 'calendario') {
+    if (item && main.querySelector('#daily')) {
       bindPlanning(main, item, render)
     }
   }

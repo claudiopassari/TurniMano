@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.16.0 · Cambio account rapido**
+**Versione 0.17.0 · Calendario per fasi**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -83,3 +83,5 @@ Restano da sviluppare avvisi normativi, automazione e pubblicazione.
 Restano da verificare i dispositivi fisici e la gestione con account reali.
 
 Questa pagina documenta l’avanzamento del progetto. Per i turni in servizio valgono le comunicazioni ufficiali del reparto.
+
+TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l’avanzamento dei mesi. Ogni mese apre l’ultima fase raggiunta. Le fasi precedenti sono consultabili in sola lettura.

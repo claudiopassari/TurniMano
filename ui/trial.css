@@ -304,3 +304,37 @@ dialog.timeline {
   .trial .signedProfile { width: 100% }
   .trial #switchAccount { margin-left: auto }
 }
+
+.cycle > .line { justify-content: flex-end; margin: 0 }
+#today { padding: 0 16px; border-radius: 12px; background: var(--mint); color: var(--ink) }
+#chooseMonth { font-size: 17px; padding: 8px; text-transform: capitalize }
+#yearMenu {
+  width: min(94vw, 760px);
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+}
+#yearMenu .periods { grid-template-columns: repeat(3,minmax(0,1fr)) }
+#yearMenu h2, #yearMenu .line { margin: 0 }
+#yearMenu button { min-width: 44px }
+.steps83 {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 3px;
+  border-top: 1px solid var(--edge);
+  margin: 12px 0 6px;
+  padding-top: 12px;
+}
+.month .steps83 > * {
+  width: 100%; padding: 0; min-height: 44px;
+  border-radius: 12px; color: var(--ink); background: var(--paper);
+}
+.month .steps83 [aria-current] { background: #08695e; color: white }
+.month .steps83 button:disabled { opacity: .46; cursor: default }
+.cycle .dates section:last-child { grid-row: auto }
+.colleagues { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 10px }
+.colleague { margin: 0; padding: 16px; overflow-wrap: anywhere }
+.cycle details { margin-top: 10px }

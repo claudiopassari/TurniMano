@@ -156,6 +156,10 @@ function populateMonths(unit) {
     Object.assign(task.rules[0], { start: '2026-11-01', end: '' })
   }
   for (const p of unit.staff) {
+    if (p.id <= 6) {
+      p.email = p.code.toLowerCase() + '@example.org'
+      p.shareEmail = true
+    }
     p.profile = p.id <= 25 ? 1 : 2
     if (p.terms.length) p.terms[0].start = '2026-11-01'
   }

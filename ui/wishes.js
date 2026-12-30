@@ -1,3 +1,4 @@
+import { doctor } from './role.js'
 import { doctorPicker, bindPicker } from './doctor-picker.js'
 import { dayNumber } from '../database/agenda.js'
 import { unit, trial } from '../database/registry.js'
@@ -69,12 +70,12 @@ function recap(u, month) {
     </div>`)
   return `<h2>Le mie desiderata</h2>
     ${list.join('') || '<small>Nessuna richiesta attiva nel mese.</small>'}
-    ${link(u.id + '/richieste/mie', 'Storico e richieste avanzate', 'clipboard-list')}`
+    ${doctor && u.phases ? '' : link(u.id + '/richieste/mie', 'Storico e richieste avanzate', 'clipboard-list')}`
 }
 
-export function wishPage(u, day) {
+export function wishPage(u, day, footer = '') {
   const me = personal(u)
-  const head = calendarTabs(u.id, day, '/desiderata')
+  const head = footer ? '' : calendarTabs(u.id, day, '/desiderata')
   const path = n => u.id + '/calendario/' + n + '/desiderata'
   const cell = (n, number) => `<button data-date="${dateKey(n)}"
     ${me ? '' : 'disabled'} aria-label="${format(n)}" data-label="${format(n)}"
@@ -82,7 +83,7 @@ export function wishPage(u, day) {
     ${number}<span></span></button>`
   const month = dateKey(day).slice(0, 7)
   const legend = '<small>· In attesa &nbsp; ✓ Accolta &nbsp; ◇ Accordo interno</small>'
-  const grid = monthGrid(day, path, cell, me ? legend : '')
+  const grid = monthGrid(day, path, cell, me ? legend : '', footer)
   const preview = staff(u).length ? `<div class="wishWorkspace">
     <small id="wishNote">Scegli il profilo una volta per attivare i giorni.</small>
     ${grid}</div>` : ''
@@ -220,6 +221,9 @@ export function bindWishes(main, u, render) {
       if (!trial) view.href = '#' + u.id + '/calendario/' + offset
       const updated = unit(u.id)
       paint(root, updated, me.id)
+      const requests = main.querySelector('#myRequests')
+      if (requests?.open) requests.onToggleOpen()
+      else requests?.querySelector('#requests')?.remove()
       note.textContent = shortDate(date) + ' · ' + result
       root.querySelector('#recap').innerHTML = recap(updated, root.dataset.month)
     }).catch(issue => {

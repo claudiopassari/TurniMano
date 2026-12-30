@@ -32,7 +32,7 @@ export function bindTrial(root, page, day, filter) {
     const offset = Number(board?.dataset.offset ?? sessionStorage.getItem(key)) || 0
     const base = '3/calendario/' + offset
     const links = [1, 2, 3].filter(id => id !== (account || 1)).map(id => {
-      const view = page === 'calendario' && filter === 'desiderata'
+      const view = board || (page === 'calendario' && filter === 'desiderata')
         ? '/desiderata' : id === 1 ? '' : '/me'
       const path = page === 'richieste'
         ? '3/richieste/' + (id === 1 ? 'reparto' : 'mie') : base + view
