@@ -1,3 +1,5 @@
+import { personal } from '../database/personal.js'
+import { applyTheme } from './preferences.js'
 import { account } from '../database/account.js'
 import { bindAccount } from './accounts.js'
 import { doctor, personalPath, selectRole } from './role.js'
@@ -28,8 +30,12 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.12.0</small>'
-  if (signed) tools = link('profilo', people[(account || 1) - 1], 'user-round', 'account')
+  let tools = '<small>Demo · v0.13.0</small>'
+  if (signed) {
+    const p = account && personal()
+    const name = p ? esc(p.first + ' ' + p.last) : people[0]
+    tools = link('profilo', name, 'user-round', 'account')
+  }
   if (id !== null) {
     const me = unit(id)?.staff?.find(p => p.mine)
     if (me) {
@@ -139,6 +145,7 @@ root.onclick = event => {
   location.hash = id + '/oggi'
 }
 async function start() {
+  applyTheme()
   try {
     await connect()
     if (trial && account && location.hash === '#entra') {

@@ -76,3 +76,4 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 - TM-077 · Schedario, targhette e simulazione dei due ruoli in ?demo=20.
 - TM-078 · Accesso simulato, home personale e creazione in due passaggi.
 - Successivo · Previsti 30 medici fittizi e programmazione su più mesi.
+- TM-079 · Profilo personale, matricola per struttura, foto, temi e importazione esplicita.

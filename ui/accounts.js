@@ -1,3 +1,6 @@
+import { personal } from '../database/personal.js'
+import { preferences, bindPreferences } from './preferences.js'
+import { escape as esc } from './common.js'
 import { account } from '../database/account.js'
 import { people } from '../database/demo.js'
 import { icon, link, panel } from './common.js'
@@ -5,9 +8,11 @@ import { icon, link, panel } from './common.js'
 const preference = 'turnimano.compact.' + account
 
 function badge(id) {
-  const name = people[id - 1]
-  const initials = name.split(' ').map(word => word[0]).join('')
-  return `<b>${initials}</b><span>${name}
+  const { first, last, photo } = personal(id)
+  const name = esc(first + ' ' + last)
+  const avatar = photo ? `<img class="portrait" src="${photo}" alt="">`
+    : `<b>${esc(first[0] + last[0])}</b>`
+  return `${avatar}<span>${name}
     <small>${id === 1 ? 'Responsabile' : 'Medico'} · Chirurgia della Mano</small></span>`
 }
 
@@ -47,6 +52,7 @@ export function bindAccount(main) {
     if (method) enter.textContent = method === 'email' ? 'Entra con email' : 'Entra con Google'
     else enter.href = '?account=' + button.dataset.account + '#reparti'
   }
+  if (main.querySelector('#personal')) bindPreferences(main.querySelector('#personal'))
   const compact = main.querySelector('#compact')
   if (compact) {
     compact.checked = localStorage.getItem(preference) === '1'
@@ -55,14 +61,7 @@ export function bindAccount(main) {
 }
 
 export function personalHome(page, local) {
-  const identity = `<div class="identity">${badge(account)}</div>`
-  if (page === 'profilo') {
-    return link('reparti', 'I miei reparti', 'arrow-left') +
-      '<h1>Profilo</h1>' + identity + panel('Preferenze',
-        `<label><input id="compact" type="checkbox"> Vista compatta dei reparti</label>
-        <p>Preferenza salvata su questo dispositivo.</p>
-        <a href="./">Cambia account</a>`)
-  }
+  if (page === 'profilo') return preferences()
   const demo = `<a class="tryWard" href="?demo=20&account=${account}#entra">
     <i>${icon('calendar-days')}</i><span>Chirurgia della Mano
     <small>Pini · CTO · ${account === 1 ? 'Responsabile' : 'Medico'} · Demo</small>

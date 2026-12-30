@@ -220,3 +220,21 @@ export function saveProfiles(id, rows) {
     item.step = 2
   })
 }
+
+// Leggi le sedi della prova senza cambiare l'archivio attivo del portale.
+export async function trialSnapshot() {
+  const name = 'TurniMano-prova-20'
+  const { sample } = await import('./trial.js')
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(name, 1)
+    open.onupgradeneeded = () => open.result.createObjectStore('local')
+    open.onerror = open.onblocked = () => reject(new Error('Prova non disponibile'))
+    open.onsuccess = () => {
+      const connection = open.result
+      const read = connection.transaction('local').objectStore('local').get('state')
+      connection.close()
+      read.onsuccess = () => resolve(read.result || sample())
+      read.onerror = () => reject(read.error)
+    }
+  })
+}

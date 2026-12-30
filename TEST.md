@@ -270,3 +270,14 @@ il ritorno alla home e la separazione dei reparti creati. Verificata la
 creazione in due passaggi con uno e sette presidi e la ripresa della bozza.
 Nessuna prova su dispositivi fisici o autenticazione esterna.
 Layout verificato da tests/layout.py a 320, 390, 768 e 1280 px in Chromium.
+
+## 0.13.0 · TM-079
+
+Avviare il server locale e lanciare
+`python tests/preferences.py http://127.0.0.1:8795/` sulla porta indicata.
+Prima mancava il modulo personale. Chromium Linux, 390 px, prova superata
+per foto PNG, persistenza al ricaricamento, nome, presidi, matricola,
+importazione e salvataggio in Personale, separazione dei profili e
+modalità scura, chiara e automatica con sistema scuro simulato.
+Restano da verificare altri motori, dispositivi fisici e contrasto completo.
+Superata anche la regressione tests/accounts.py sui tre account demo.

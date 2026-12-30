@@ -1,3 +1,6 @@
+import { personal } from '../database/personal.js'
+import { account } from '../database/account.js'
+import { trial } from '../database/registry.js'
 import {
   clean, uniqueCode, staff, savePeople, fullName, sameName
 } from '../database/people.js'
@@ -72,11 +75,17 @@ function historyEntry(unit, revision) {
     ${lines.map(text => `<small>${esc(text)}</small>`).join('')}</p>`
 }
 
+function importId(p) {
+  if (trial) return [1, 2, 3].includes(p.id) ? p.id : 0
+  return !p.id || p.mine ? account : 0
+}
+
 export function personForm(unit, person) {
   const p = person || { rules: [], terms: [] }
   const history = (p.history || []).slice().reverse()
     .map(r => historyEntry(unit, r))
   return `<form id="person" autocomplete="off">
+    ${importId(p) ? '<button type="button" class="light" id="importProfile">Importa profilo</button>' : ''}
     ${details(unit, p)}
     <details id="participation"><summary>Partecipazione ai turni
       ${p.start || p.end ? `<small>${esc(p.start || 'Inizio libero')} –
@@ -113,7 +122,7 @@ async function thumbnail(file) {
   } finally { URL.revokeObjectURL(url) }
 }
 
-function photoControl(form) {
+export function photoControl(form) {
   const file = form.querySelector('#photo')
   const preview = form.querySelector('#avatar')
   const clear = form.querySelector('#clearPhoto')
@@ -158,6 +167,24 @@ export function bindPerson(form, unit, person) {
   }
   fields.first.oninput = fields.last.oninput = refresh
   refresh()
+  const importer = form.querySelector('#importProfile')
+  if (importer) importer.onclick = () => {
+    const data = personal(importId(person || {}))
+    data.serial = data.serials[unit.entity]
+    for (const field of ['first', 'last', 'serial', 'phone', 'email']) {
+      if (data[field]) fields[field].value = data[field]
+    }
+    if (data.photo) {
+      const avatar = form.querySelector('#avatar')
+      avatar.src = data.photo
+      avatar.hidden = form.querySelector('#clearPhoto').hidden = false
+    }
+    if (!trial && !others.some(p => p.mine)) fields.mine.checked = true
+    if (data.phone && data.phone !== person?.phone) fields.consent.checked = false
+    refresh()
+    form.querySelector('#contacts').open = true
+    form.querySelector('#photoStatus').textContent = 'Dati importati. Verifica e salva la scheda.'
+  }
   const original = person || { terms: [] }
   bindConditions(form, unit, original)
   onSave(form, unit, () => {

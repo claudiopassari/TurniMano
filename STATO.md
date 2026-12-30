@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.12.0 · Accesso e reparti simulati**
+**Versione 0.13.0 · Profilo e preferenze**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -16,6 +16,14 @@ Pini–CTO. Villa conserva i reparti locali precedenti. Gli altri due profili
 hanno archivi locali separati per i reparti creati in due passaggi.
 La scelta di un ruolo nella prova non modifica la titolarità dei reparti.
 Usare una scheda alla volta per la simulazione. Solo dati fittizi.
+TM-079 · Dalla home aprire il proprio nome. Foto, recapiti, matricole
+per ente e tema sono salvati per account in localStorage. Usare dati fittizi.
+In Personale aprire la scheda collegata o una nuova scheda locale,
+scegliere Importa profilo, verificare e salvare. Nella prova Pini–CTO
+il responsabile può importare i tre profili nelle corrispondenti schede.
+I dati vuoti non cancellano quelli esistenti. Nessuna sincronizzazione
+automatica. Presidi in sola lettura nel profilo, gestiti dal reparto.
+Il ripristino del reparto di prova non cancella le preferenze personali.
 Restano da sviluppare lo scenario con 30 medici e i mesi multipli.
 
 [Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
