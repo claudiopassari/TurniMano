@@ -14,7 +14,7 @@ export function calendarTabs(id, day, view) {
 }
 
 // Calendario personale e di reparto condividono le date civili locali.
-export function monthGrid(day, path, cell, legend) {
+export function monthGrid(day, path, cell, legend, footer = '') {
   const date = dateAt(day)
   const first = day - date.getDate() + 1
   const pad = (dateAt(first).getDay() + 6) % 7
@@ -30,10 +30,10 @@ export function monthGrid(day, path, cell, legend) {
        ${icon('chevron-' + direction)}</a>`
   return `<section class="month"><div class="line">
     ${arrow(first - 1, 'left', 'Mese precedente')}
-    <h2>${month}</h2>${arrow(n, 'right', 'Mese successivo')}</div>
+    ${footer ? `<button class="light" aria-haspopup="dialog" id="chooseMonth">${month} ▾</button>` : `<h2>${month}</h2>`}${arrow(n, 'right', 'Mese successivo')}</div>
     <div class="days">
     ${'LMMGVSD'.split('').map(d => '<b>' + d + '</b>').join('')}
-    ${cells}</div>${legend}</section>`
+    ${cells}</div>${legend}${footer}</section>`
 }
 
 export function marker(unit, offset) {

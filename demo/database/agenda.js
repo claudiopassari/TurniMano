@@ -18,9 +18,10 @@ export function repeats(rule, day) {
 }
 
 export function instance(unit, task, rule, day) {
-  if (!task.sites.includes(rule.site) || !repeats(rule, day)) return
-  const open = date => unit.periods.some(p =>
-    p.site === rule.site && active(p, date))
+  if ((!rule.archived && !task.sites.includes(rule.site)) || !repeats(rule, day)) return
+  const sites = rule.sites || [rule.site]
+  const open = date => sites.every(id => unit.periods.some(p =>
+    p.site === id && active(p, date)))
   if (!open(day)) return
   const override = rule.changes?.[day]
   if (override?.skip) return
@@ -36,7 +37,7 @@ export function instance(unit, task, rule, day) {
   if (to !== '00:00' && !open(last)) return
   return {
     key: [day, task.id, rule.id].join('/'),
-    day, last, from, to, site: rule.site, task: task.id, rule,
+    day, last, from, to, sites, site: rule.site, task: task.id, rule,
     changed: Boolean(override)
   }
 }

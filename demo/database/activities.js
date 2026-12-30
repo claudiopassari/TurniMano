@@ -17,6 +17,23 @@ function validate(unit, task) {
   ensure(key(task.code) && !others.some(t => key(t.code || '') === key(task.code)),
     'Inserisci una sigla diversa per ogni attività.')
   ensure(task.sites.length, 'Seleziona almeno una sede.')
+  if (task.needs) {
+    ensure(Object.values(task.needs).every(n => Number.isInteger(n) && n >= 0)
+      && Object.values(task.needs).some(n => n > 0), 'Indica almeno una persona.')
+    const weekly = task.rules.filter(r => !r.archived)
+    ensure(weekly.length, 'Aggiungi almeno un turno.')
+    const intervals = []
+    const minutes = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3))
+    for (const r of weekly) {
+      for (const d of r.days) {
+        const a = 1440 * d + minutes(r.from)
+        const b = 1440 * (d + (r.to < r.from ? 1 : 0)) + minutes(r.to)
+        ensure(!intervals.some(([x,y]) => [-10080,0,10080].some(k =>
+          a < y + k && x + k < b)), 'Turni sovrapposti. Controlla giorni e orari.')
+        intervals.push([a,b])
+      }
+    }
+  }
   const seen = new Set()
   for (const r of task.rules) {
     checkClock(r.from, r.to)

@@ -84,3 +84,47 @@
   .times input[type=date] { font-size: 14px }
   #activity .week { gap: 0 10px }
 }
+
+.postGrid { overflow: auto; margin: 14px 0; border-radius: 12px }
+.postGrid table { border-collapse: collapse; width: 100%; text-align: center }
+.postGrid thead th { background: var(--paper); padding: 10px 6px; font-size: 14px }
+.postGrid th:first-child { text-align: left; width: 65%; padding-left: 10px }
+.postGrid tbody tr { border-bottom: 1px solid var(--edge) }
+.postGrid tbody tr:hover { background: var(--paper) }
+.postGrid th a { padding-block: 9px; color: var(--ink) }
+.postGrid th a span {
+  border-inline-start: 5px solid var(--post);
+  border-radius: 6px;
+  background: color-mix(in srgb,var(--post) 13%,transparent);
+  padding: 6px;
+  width: 78px;
+  font-size: 14px;
+}
+.postGrid small { font-weight: 550; font-size: 13px }
+.postGrid .flag { justify-content: center; min-width: 46px; text-decoration: none }
+.flag b { width: 28px; border-radius: 8px; color: var(--muted); background: var(--paper) }
+.flag[data-enabled=true] b, #requiredTeam { color: #15574b; background: #cff4e4 }
+#requiredTeam { padding: 5px 12px; border-radius: 12px; font-weight: bold }
+#activity .line { margin-top: 0 }
+#activity .shiftRow { margin-top: 16px; padding-block: 6px 12px }
+.shiftRow legend { font-weight: 750; padding-right: 10px }
+.shiftRow .tick { padding-inline: 5px; gap: 5px }
+.shiftRow .tick:has(:checked) { background: var(--paper); border-radius: 8px }
+#activity .shiftRow .week { gap: 5px }
+#activity .shiftRow .times { grid-template-columns: repeat(2,minmax(0,1fr)) auto }
+@media (max-width: 600px) {
+  .postGrid th:first-child { padding-left: 2px }
+  .postGrid th a { flex-direction: column; align-items: start; gap: 2px; font-size: 14px }
+  .postGrid th a span { padding: 2px 6px; width: auto; font-size: 12px }
+  #activity .shiftRow .times { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+#bySite { margin-right: auto; max-width: 100% }
+#bySite label { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px }
+#bySite select { width: auto; max-width: 42vw; min-height: 44px; padding: 6px }
+.weekAgenda section { padding: 12px 20px; margin-top: 8px }
+.agendaRow { border-left: 4px solid; margin: 6px 0; padding: 4px 10px }
+#issues summary { color: inherit; margin: 0 }
+#issues article { background: var(--paper); color: var(--ink); margin-top: 10px; padding: 14px; border-radius: 10px }
+#issues article > div { margin-block: 10px }
+#issues article a { color: var(--green) }
+#issues article button { padding: 10px }

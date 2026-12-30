@@ -1,8 +1,10 @@
+import { trial } from '../database/registry.js'
 import { staff, fullName } from '../database/people.js'
 import { escape as esc, icon, link } from './common.js'
 
 // Lo stesso selettore funziona anche senza una scheda già collegata.
 export function doctorPicker(unit) {
+  if (trial) return ''
   const me = staff(unit).find(p => p.mine)
   if (!staff(unit).length) return `<section>Aggiungi prima i medici del reparto.
     ${link(unit.id + '/personale', 'Apri Personale', 'users')}</section>`

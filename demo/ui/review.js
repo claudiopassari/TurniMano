@@ -13,13 +13,17 @@ const name = (unit, id) => {
 
 function warning(unit, risk) {
   const { slot, count, assigned, alternatives, missing } = risk
-  const site = registry.sites.find(s => s.id === slot.site)
+  const sites = slot.sites.map(id => registry.sites.find(s => s.id === id).name)
   const task = unit.tasks.find(t => t.id === slot.task)
   const date = slot.day.slice(5).split('-').reverse().join('/')
-  const title = [date, slot.from + '–' + slot.to, task.code, site.name]
+  const title = [date, slot.from + '–' + slot.to, slot.rule.code || task.code, sites.join(' + ')]
   const detail = []
-  if (missing) {
+  if (risk.joint) detail.push('Turni simultanei · Posti scoperti nel gruppo ' + missing)
+  else if (missing) {
     detail.push(`Disponibili ${count} su ${slot.rule.min} richiesti`)
+    for (const [id,n] of Object.entries(risk.gaps || {})) {
+      detail.push(esc(unit.profiles.find(p => p.id === Number(id))?.name) + ' · Mancano ' + n)
+    }
     if (risk.need > risk.autonomous) {
       detail.push(`Autonomi ${risk.autonomous} su ${risk.need}`)
     }
@@ -47,7 +51,7 @@ function advice(unit, report) {
     const when = date ? 'il ' + date.split('-').reverse().join('/') : 'un’altra data'
     tip = `Per ${result} il conflitto, valuta ${when} con ${choice}.`
     tip += names.length > 1 ? ' A parità decidi tu.'
-      : ' Stima per fascia, priorità e storico di tre mesi.'
+      : ' Stima per fascia e storico di tre mesi.'
   }
   return `<div class="attention" data-risk>
     <b>Se si accolgono tutte le richieste</b>

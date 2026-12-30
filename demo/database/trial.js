@@ -1,3 +1,4 @@
+import { demoPosts } from './posts.js'
 // TM-075. Dati esclusivamente fittizi, ricreati a ogni ripristino.
 import { slots, dayNumber, dayString } from './agenda.js'
 
@@ -145,6 +146,9 @@ export function sample(size = 20) {
 
 function populateMonths(unit) {
   unit.code = 'Demo 30'
+  unit.posts = true
+  unit.tasks = demoPosts()
+  unit.leavePolicy.visibility = 'shared'
   const extra = ['Ferri Diego', 'Longo Elisa', 'Rizzo Sara', 'Testa Marco',
     'Bruno Anna', 'Villa Fabio', 'Rosati Guido', 'Leone Silvia', 'Sanna Rita', 'Doria Luca']
   unit.staff = people.concat(extra).map(doctor)
@@ -152,10 +156,11 @@ function populateMonths(unit) {
     '2026-11': 7, '2026-12': 7, '2027-01': 7,
     '2027-02': 5, '2027-03': 2, '2027-04': 1
   }
-  for (const task of unit.tasks) {
-    Object.assign(task.rules[0], { start: '2026-11-01', end: '' })
-  }
   for (const p of unit.staff) {
+    if (p.id <= 6) {
+      p.email = p.code.toLowerCase() + '@example.org'
+      p.shareEmail = true
+    }
     p.profile = p.id <= 25 ? 1 : 2
     if (p.terms.length) p.terms[0].start = '2026-11-01'
   }
@@ -166,13 +171,20 @@ function populateMonths(unit) {
     const i = n - start
     const received = day.startsWith('2027-02')
     for (const slot of slots(unit, day)) {
-      if (received && slot.task !== 3) continue
+      const guard = [3,7].includes(slot.task)
+      if (received && !guard) continue
+      const senior = j => 4 + (3 * i + j) % 22
+      const trainee = j => 26 + (i + j) % 5
+      const plan = {
+        1: [senior(0), trainee(0)], 4: [senior(1), trainee(1)],
+        5: [senior(2), trainee(2)], 2: [senior(3), trainee(3), trainee(4)],
+        6: [1 + i % 3, 1 + (i + 1) % 3], 8: [senior(4)],
+        3: [senior(10)], 7: [received && day === '2027-02-08' ? 1 : 1 + (i + 2) % 3]
+      }
       const { site, from, to } = slot
-      const ids = slot.task === 1 ? [1 + i % 3, 1 + (i + 1) % 3]
-        : slot.task === 2 ? [0, 1, 2].map(j => 4 + (3 * i + j) % 22).concat(26 + i % 5)
-        : [received && day === '2027-02-08' ? 1 : 4 + (3 * i + 10) % 22]
+      const ids = plan[slot.task]
       unit.bookings[slot.key] = ids.map(person => ({
-        person, site, from, to, source: slot.task === 3 ? 'direzione' : 'reparto'
+        person, site, from, to, source: guard ? 'direzione' : 'reparto'
       }))
     }
   }

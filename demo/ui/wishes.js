@@ -1,6 +1,8 @@
+import { alerts } from './coordination.js'
+import { doctor } from './role.js'
 import { doctorPicker, bindPicker } from './doctor-picker.js'
 import { dayNumber } from '../database/agenda.js'
-import { unit } from '../database/registry.js'
+import { unit, trial } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
 import { chooseProfile, onDate } from '../database/review.js'
 import { decide, outcome, submitRequest, risks } from '../database/requests.js'
@@ -10,7 +12,7 @@ import {
 import { description } from './review.js'
 import { dateKey } from './planning.js'
 import { calendarTabs, monthGrid } from './month.js'
-import { input } from './fields.js'
+import { input, select } from './fields.js'
 import { link, format } from './common.js'
 
 const labels = {
@@ -24,7 +26,7 @@ const timed = k => ['permit', 'recovery'].includes(k)
 const shortDate = day => day.slice(5).split('-').reverse().join('/')
 let brush
 export function resetBrush() {
-  brush = { kind: '', level: priority[0], from: '', to: '' }
+  brush = { kind: '', task: 0, level: priority[0], from: '', to: '' }
 }
 resetBrush()
 
@@ -39,12 +41,16 @@ function tools(u) {
     !preference(k) || policy(u).preferences)
   const buttons = kinds.map(k =>
     `<button type="button" data-kind="${k}" aria-pressed="${brush.kind === k}">
-      ${labels[k][0]}</button>`)
+      ${u.posts && preference(k) ? (k === 'prefer' ? 'Vorrei fare' : 'Vorrei evitare') : labels[k][0]}</button>`)
   return `<div class="palette">
     ${buttons.join('')}
     <details><summary>Priorità</summary>
+      <small>Indicativa · Non decide le assegnazioni</small>
       <div class="levels">${levels()}</div>
     </details></div>
+    ${u.posts ? `<div id="wishTarget" ${preference(brush.kind) ? '' : 'hidden'}>
+      ${select('Attività', 'wishTask', [[0,'Qualsiasi attività'],
+        ...(u.tasks || []).map(t => [t.id,t.name])],brush.task)}</div>` : ''}
     <div class="times" id="wishTime" ${timed(brush.kind) ? '' : 'hidden'}>
       ${input('Dalle', 'from', brush.from, 'type="time"')}
       ${input('Alle', 'to', brush.to, 'type="time"')}
@@ -54,7 +60,9 @@ function tools(u) {
 function instructions() {
   if (!brush.kind) return 'Scegli il tipo, poi tocca i giorni.'
   const level = brush.level === priority[0] ? '' : ' · ' + brush.level
-  return labels[brush.kind][0] + level + ' · Tocca per inviare o ritirare.'
+  const name = brush.task && preference(brush.kind)
+    ? (brush.kind === 'prefer' ? 'Vorrei fare' : 'Vorrei evitare') : labels[brush.kind][0]
+  return name + level + ' · Tocca per inviare o ritirare.'
 }
 
 function recap(u, month) {
@@ -69,12 +77,12 @@ function recap(u, month) {
     </div>`)
   return `<h2>Le mie desiderata</h2>
     ${list.join('') || '<small>Nessuna richiesta attiva nel mese.</small>'}
-    ${link(u.id + '/richieste/mie', 'Storico e richieste avanzate', 'clipboard-list')}`
+    ${doctor && u.phases ? '' : link(u.id + '/richieste/mie', 'Storico e richieste avanzate', 'clipboard-list')}`
 }
 
-export function wishPage(u, day) {
+export function wishPage(u, day, footer = '') {
   const me = personal(u)
-  const head = calendarTabs(u.id, day, '/desiderata')
+  const head = footer ? '' : calendarTabs(u.id, day, '/desiderata')
   const path = n => u.id + '/calendario/' + n + '/desiderata'
   const cell = (n, number) => `<button data-date="${dateKey(n)}"
     ${me ? '' : 'disabled'} aria-label="${format(n)}" data-label="${format(n)}"
@@ -82,7 +90,7 @@ export function wishPage(u, day) {
     ${number}<span></span></button>`
   const month = dateKey(day).slice(0, 7)
   const legend = '<small>· In attesa &nbsp; ✓ Accolta &nbsp; ◇ Accordo interno</small>'
-  const grid = monthGrid(day, path, cell, me ? legend : '')
+  const grid = monthGrid(day, path, cell, me ? legend : '', footer)
   const preview = staff(u).length ? `<div class="wishWorkspace">
     <small id="wishNote">Scegli il profilo una volta per attivare i giorni.</small>
     ${grid}</div>` : ''
@@ -121,7 +129,7 @@ function colleagueNote(u, id, day) {
 async function toggle(u, data) {
   const { person, kind, start, from, to } = data
   const rows = onDate(u, start, person)
-  const match = rows.find(r => r.kind === kind && !r.task &&
+  const match = rows.find(r => r.kind === kind && r.task === data.task &&
     r.from === from && r.to === to && effectiveDays(r).includes(start))
   if (match) {
     if (match.status !== 'pending') return outcome(match) + ' · Modifica protetta.'
@@ -133,7 +141,7 @@ async function toggle(u, data) {
   const saved = unit(u.id)
   const r = entries(saved).at(-1)
   const warn = risks(saved, r).length ? ' · Possibile conflitto' : ''
-  return labels[kind][0] + ' · ' + result + warn + colleagueNote(saved, person, start)
+  return (data.task ? (kind === 'prefer' ? 'Vorrei fare' : 'Vorrei evitare') : labels[kind][0]) + ' · ' + result + warn + colleagueNote(saved, person, start)
 }
 
 export function bindWishes(main, u, render) {
@@ -155,6 +163,11 @@ export function bindWishes(main, u, render) {
   paint(root, u, me.id)
   root.onchange = e => {
     const { name, value } = e.target
+    if (name === 'wishTask') {
+      brush.task = Number(value)
+      note.textContent = instructions()
+      return
+    }
     if (!['from', 'to'].includes(name)) return
     brush[name] = value
     note.textContent = instructions()
@@ -181,10 +194,19 @@ export function bindWishes(main, u, render) {
         b.setAttribute('aria-pressed', b.dataset.kind === brush.kind)
       }
       time.hidden = !timed(brush.kind)
+      const target = root.querySelector('#wishTarget')
+      if (target) target.hidden = !preference(brush.kind)
       note.textContent = instructions()
       return
     }
     if (!date) return
+    if (trial) {
+      const offset = dayNumber(date) - dayNumber(dateKey(0))
+      root.dataset.offset = offset
+      for (const tab of main.querySelectorAll('.calendarTabs a')) {
+        tab.hash = tab.hash.replace(/calendario\/-?\d+/, 'calendario/' + offset)
+      }
+    }
     if (!brush.kind) {
       const rows = onDate(unit(u.id), date, me.id)
       note.textContent = rows.map(r => labels[r.kind][0] + ' · ' + outcome(r))
@@ -192,7 +214,8 @@ export function bindWishes(main, u, render) {
       return
     }
     const data = {
-      person: me.id, kind: brush.kind, start: date, task: 0,
+      person: me.id, kind: brush.kind, start: date,
+      task: preference(brush.kind) ? brush.task : 0,
       level: brush.level, from: '', to: ''
     }
     if (timed(brush.kind)) {
@@ -210,9 +233,14 @@ export function bindWishes(main, u, render) {
       if (!root.isConnected) return
       const offset = dayNumber(date) - dayNumber(dateKey(0))
       const view = main.querySelector('.calendarTabs a.current + a')
-      view.href = '#' + u.id + '/calendario/' + offset
+      if (!trial) view.href = '#' + u.id + '/calendario/' + offset
       const updated = unit(u.id)
       paint(root, updated, me.id)
+      const box = main.querySelector('#issues')
+      if (box) box.innerHTML = alerts(updated)
+      const requests = main.querySelector('#myRequests')
+      if (requests?.open) requests.onToggleOpen()
+      else requests?.querySelector('#requests')?.remove()
       note.textContent = shortDate(date) + ' · ' + result
       root.querySelector('#recap').innerHTML = recap(updated, root.dataset.month)
     }).catch(issue => {

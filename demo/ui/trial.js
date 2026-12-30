@@ -1,36 +1,52 @@
 import { account, home } from '../database/account.js'
-import { doctor, selectRole } from './role.js'
+import { badge } from './accounts.js'
+import { doctor } from './role.js'
 import { resetTrial, trialSize } from '../database/registry.js'
 import { escape as esc, icon } from './common.js'
 
 export function trialHeader(item) {
   return `<header class="trial"><div>
-    <a class="brand" href="#3/calendario" aria-label="Calendario della demo">
+    <a class="brand" href="#3/calendario" aria-label="Calendario di Quorum">
       <b aria-hidden="true"></b>
-      <span>${esc(item.name)}<small>Demo · Pini e CTO</small></span>
+      <span>${esc(item.name)}<small>Quorum · Demo 0.18.1 · Pini e CTO</small></span>
     </a>
-    <div class="roles" role="group" aria-label="Ruolo demo">
-      <button data-role="medico" aria-pressed="${doctor}">Medico</button>
-      <button data-role="responsabile" aria-pressed="${!doctor}">Responsabile</button>
+    <div class="identity signedProfile" data-profile="${account || 1}">
+      ${badge(account || 1)}
     </div>
-    <button id="restart" class="light">Ripristina</button>
+    ${doctor ? '' : '<button id="restart" class="light">Ripristina</button>'}
+    <button id="switchAccount" aria-haspopup="dialog">Cambia account</button>
     <a href="${home}" class="exitTrial">Esci ${icon('log-out')}</a>
   </div></header>`
 }
 
-export function bindTrial(root, render) {
-  for (const role of root.querySelectorAll('[data-role]')) {
-    role.onclick = () => {
-      if (role.getAttribute('aria-pressed') === 'true') return
-      selectRole(role.dataset.role)
-      const path = location.hash
-      if (!doctor && path.endsWith('/me')) {
-        history.replaceState(null, '', path.slice(0, -3))
-      }
-      render()
-      root.querySelector('[data-role][aria-pressed=true]').focus()
-    }
+export function bindTrial(root, page, day, filter) {
+  const key = 'turnimano.calendar.' + trialSize
+  if (page === 'calendario') {
+    sessionStorage.setItem(key, /^-?\d{1,6}$/.test(day) ? day : '0')
   }
+  root.querySelector('#switchAccount').onclick = () => {
+    const dialog = document.createElement('dialog')
+    dialog.className = 'accountMenu'
+    dialog.setAttribute('aria-labelledby', 'switchTitle')
+    const board = root.querySelector('#wishBoard')
+    const offset = Number(board?.dataset.offset ?? sessionStorage.getItem(key)) || 0
+    const base = '3/calendario/' + offset
+    const links = [1, 2, 3].filter(id => id !== (account || 1)).map(id => {
+      const view = board || (page === 'calendario' && filter === 'desiderata')
+        ? '/desiderata' : id === 1 ? '' : '/me'
+      const path = page === 'richieste'
+        ? '3/richieste/' + (id === 1 ? 'reparto' : 'mie') : base + view
+      return `<a data-account="${id}" class="identity"
+        href="?demo=${trialSize}&account=${id}#${path}">${badge(id)}</a>`
+    })
+    dialog.innerHTML = `<div class="line"><h2 id="switchTitle">Cambia account</h2>
+      <button class="light">Chiudi</button></div>${links.join('')}`
+    root.append(dialog)
+    dialog.onclose = () => dialog.remove()
+    dialog.querySelector('button').onclick = () => dialog.close()
+    dialog.showModal()
+  }
+  if (doctor) return
   const button = root.querySelector('#restart')
   button.onclick = () => {
     const dialog = document.createElement('dialog')
@@ -49,7 +65,6 @@ export function bindTrial(root, render) {
       dialog.inert = true
       try {
         await resetTrial()
-        selectRole(account > 1 ? 'medico' : 'responsabile')
         // Ricrea anche i filtri temporanei e le selezioni della griglia.
         history.replaceState(null, '', location.search + (account ? '#entra' : ''))
         location.reload()

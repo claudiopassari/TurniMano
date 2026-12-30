@@ -37,7 +37,7 @@ function content(unit, view, day, state) {
     requestList(unit, me, state.months, state.filter, valid ? day : '')
 }
 
-export function requestsPage(unit, page, day) {
+export function requestsPage(unit, page, day, embedded = false) {
   const view = tabs.some(([k]) => k === page) ? page : 'reparto'
   const key = unit.id + '/richieste/' + view
   const state = views.get(key) || { months: 3, filter: 'all' }
@@ -46,7 +46,7 @@ export function requestsPage(unit, page, day) {
   const links = tabs.filter(([key]) => !doctor || key === 'mie').map(([k, title]) =>
     link(unit.id + '/richieste/' + k, title, '', view === k ? 'current' : ''))
   return `<div id="requests" data-view="${view}">
-    <div class="tabs">${links.join('')}</div>
+    ${embedded ? '' : `<div class="tabs">${links.join('')}</div>`}
     <small>Demo locale · Ruoli simulati · Solo dati fittizi</small>
     <div id="requestMessage" tabindex="-1" role="status"></div>
     ${content(unit, view, day, state)}

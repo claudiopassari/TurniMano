@@ -1,3 +1,5 @@
+import { simultaneous } from './concurrent.js'
+import { vacancies, rank } from './posts.js'
 import { ensure, today } from './registry.js'
 import { editUnit, staff } from './people.js'
 import { bookings, dayNumber, dayString, slots } from './agenda.js'
@@ -49,7 +51,7 @@ export function prepare(unit, data) {
   const days = dates(start, end, weekdays)
   const r = { person, kind, task, days, from, to, level,
     status: 'pending', granted: [], created: today(), history: [] }
-  limitCheck(unit, r)
+  if (!unit.posts) limitCheck(unit, r)
   const conflict = entries(unit).some(other => {
     if (!live(other) || other.person !== person) return false
     const sameGroup = preference(other.kind) === pref
@@ -78,6 +80,7 @@ function affected(unit, r) {
 export function risks(unit, r) {
   if (preference(r.kind) || !live(r)) return []
   const result = []
+  const joint = new Map()
   for (const slot of affected(unit, r)) {
     const ids = bookings(unit, slot).map(b => b.person)
     const absent = new Set([r.person])
@@ -87,6 +90,10 @@ export function risks(unit, r) {
       }
     }
     const estimate = capacity(unit, slot, absent)
+    if (!estimate.short && slot.rule.needs) {
+      if (!joint.has(slot.day)) joint.set(slot.day, simultaneous(unit,slot.day,r))
+      estimate.short = joint.get(slot.day).some(c => c.keys.includes(slot.key))
+    }
     const { count, short, alternatives } = estimate
     const booked = ids.includes(r.person)
     if (booked || short) result.push({ slot, booked, short, count, alternatives })
@@ -99,6 +106,7 @@ export function capacity(unit, slot, absent) {
   const ids = bookings(unit, slot).map(b => b.person)
   const task = unit.tasks.find(t => t.id === slot.task)
   const possible = []
+  const available = []
   const adjacent = nearby(unit, slot)
   let count = 0
   let autonomous = 0
@@ -108,6 +116,7 @@ export function capacity(unit, slot, absent) {
     if (absent.has(p.id)) continue
     const state = suitability(unit, slot, p, adjacent)
     if (state.errors.length) continue
+    available.push(p)
     if (state.autonomous) autonomous++
     if (state.trainee) {
       trainees++
@@ -115,6 +124,14 @@ export function capacity(unit, slot, absent) {
     }
     if (!state.trainee || task.countTrainees) count++
     if (!ids.includes(p.id)) possible.push({ person: p, state })
+  }
+  if (slot.rule.needs) {
+    const { missing, gaps } = vacancies(slot.rule.needs, available)
+    const assigned = available.filter(p => ids.includes(p.id))
+    const open = vacancies(slot.rule.needs, assigned).gaps
+    const alternatives = possible.filter(({person}) => rank(open, person) < 3)
+      .sort((a,b) => rank(open, a.person) - rank(open, b.person))
+    return { count, missing, gaps, short: missing > 0, alternatives, autonomous, need: 0 }
   }
   const need = Math.max(slot.rule.autonomy, paired ? 1 : 0)
   if (!autonomous && task.countTrainees) count -= trainees

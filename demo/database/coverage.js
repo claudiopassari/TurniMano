@@ -1,3 +1,4 @@
+import { accepts, vacancies } from './posts.js'
 import { unavailable } from './availability.js'
 import { ensure } from './registry.js'
 import { staff, active, statusAt, siteAt, editUnit } from './people.js'
@@ -15,7 +16,7 @@ function conflict(unit, slot, other) {
   const c = minutes(other.day, other.from)
   const d = minutes(other.last, other.to)
   const gap = Math.max(a - d, c - b)
-  const same = slot.site === other.site
+  const same = slot.sites.some(id => other.sites.includes(id))
   if (gap < 0) {
     if (!same) return 'Presenza simultanea in sedi diverse'
     if (!unit.compatible?.[pair(slot.task, other.task)]) return 'Sovrapposizione'
@@ -44,8 +45,11 @@ export function suitability(unit, slot, person, others = nearby(unit, slot)) {
   const absent = unavailable(unit, slot, person.id)
   if (absent) errors.push('Indisponibilità confermata')
   if (dates.some(d => !active(person, d))) errors.push('Fuori organico')
-  if (dates.some(d => siteAt(person, slot.site, d) === 'Esclusa')) {
+  if (!slot.sites.some(site => dates.every(d => siteAt(person, site, d) !== 'Esclusa'))) {
     errors.push('Sede esclusa')
+  }
+  if (slot.rule.needs && !accepts(slot.rule.needs, person.profile)) {
+    errors.push("Qualifica non prevista")
   }
   if (slot.rule.profile && slot.rule.profile !== person.profile) {
     errors.push('Qualifica non prevista')
@@ -74,10 +78,12 @@ export function coverage(unit, slot, list = bookings(unit, slot)) {
   let autonomous = 0
   let trainees = 0
   let absent = 0
+  const eligible = []
   const ids = new Set(list.map(b => b.person))
   for (const id of ids) {
     const p = staff(unit).find(p => p.id === id)
     const result = suitability(unit, slot, p, others)
+    if (!result.errors.length) eligible.push(p)
     if (result.absent) absent++
     else {
       if (result.autonomous) autonomous++
@@ -88,6 +94,10 @@ export function coverage(unit, slot, list = bookings(unit, slot)) {
   const { min, max, autonomy } = slot.rule
   if (max && ids.size - absent > max) issues.push('Superato il massimo di presenze')
   if (trainees && !autonomous) issues.push('Affiancamento senza autonomo')
+  if (slot.rule.needs) {
+    const { gaps, missing } = vacancies(slot.rule.needs, eligible)
+    return { count: eligible.length, missing, issues, autonomous, gaps }
+  }
   const count = ids.size - absent - (task.countTrainees ? 0 : trainees)
   const missing = Math.max(0, min - count, autonomy - autonomous)
   return { count, missing, issues, autonomous }

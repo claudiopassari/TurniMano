@@ -1,4 +1,7 @@
-import { months } from './months.js'
+import { alerts, deadline } from './coordination.js'
+import { siteFilter, week } from './agenda.js'
+import { colleagues } from './colleagues.js'
+import { months, snapshot, monthState } from './months.js'
 import { doctor } from './role.js'
 import { doctorPicker } from './doctor-picker.js'
 import { calendarTabs, monthGrid, marker } from './month.js'
@@ -21,6 +24,14 @@ const mobile = {
 
 export function navigation(page, id, compact = false) {
   if (unit(id)) {
+    if (doctor && unit(id).phases) {
+      return [['calendario','Calendario','calendar-days'],['colleghi','Colleghi','users']]
+        .map(([key,title,symbol]) => {
+          const selected = (page === 'colleghi' ? page : 'calendario') === key
+          return `<a href="#${id}/${key}" ${selected ? 'aria-current="page"' : ''}>
+            ${icon(symbol)}${title}</a>`
+        }).join('')
+    }
     if (doctor) {
       return [['calendario', 'I miei turni', 'calendar-days', '/0/me'],
         ['richieste', 'Le mie richieste', 'clipboard-list', '/mie']]
@@ -82,7 +93,7 @@ function dashboard(id, items) {
 }
 
 // Le celle del mese e l'agenda condividono la stessa data locale.
-function calendar(id, day, mine, all) {
+function calendar(id, day, mine, all, footer = '') {
   const item = unit(id)
   const list = mine ? all.filter(x => x[4] === people[0]) : all
   const base = id + '/calendario/'
@@ -100,10 +111,10 @@ function calendar(id, day, mine, all) {
   const note = published ? 'Punto · Turni pubblicati nella simulazione' : item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'
   const legend = item && !mine ? `<small>Numero · Desiderata &nbsp;
     <b>!</b> Conflitto &nbsp; <b>?</b> Da verificare &nbsp; ✓ Valutate</small>` : ''
-  const grid = monthGrid(day, path, cell, legend + '<small>' + note + '</small>')
+  const grid = monthGrid(day, path, cell, legend + '<small>' + note + '</small>', footer)
   const detail = item ? daily(item, day, mine) : panel(format(day), agenda(list, day)
     + link(path(0), 'Oggi', 'calendar-days'))
-  if (item) return calendarTabs(id, day, mine ? '/me' : '') +
+  if (item) return (footer ? '' : calendarTabs(id, day, mine ? '/me' : '')) +
     (trial ? doctorPicker(item) : '') +
     `<div class="split dates localMonth">${grid}${detail}</div>`
   return `<div class="tabs">
@@ -154,7 +165,7 @@ export function ward(page, id, offset, filter) {
   const items = shifts(id)
   const item = unit(id)
   if (item && page === 'oggi') page = 'personale'
-  const title = sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
+  const title = page === 'colleghi' ? 'Colleghi' : sections[page]?.[0] || mobile[page]?.[0] || 'Avvisi'
   let content
   if (item && page === 'personale' && offset && offset !== 'griglia') {
     return personnel(item, offset)
@@ -165,7 +176,8 @@ export function ward(page, id, offset, filter) {
       Number.isInteger(step) && step > 0 && step < 7 ? step : Math.max(2, item.step || 2)
     )}</main></div>`
   }
-  if (item && page === 'impostazioni') content = overview(item)
+  if (item && page === 'colleghi') content = colleagues(item)
+  else if (item && page === 'impostazioni') content = overview(item)
   else if (item && page === 'richieste') content = requestsPage(item, offset, filter)
   else if (item && page === 'attivita') content = activitiesPage(item, offset)
   else if (item && page === "personale") content = personnel(item, offset)
@@ -174,10 +186,28 @@ export function ward(page, id, offset, filter) {
     const day = Number(offset)
     const valid = Number.isInteger(day) && Math.abs(day) < 365000
     const offsetDay = valid ? day : 0
-    const view = filter === 'desiderata' ? '/desiderata' : filter === 'me' ? '/me' : ''
-    content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
-      : calendar(id, offsetDay, filter === 'me', items)
-    if (item) content = months(item, offsetDay, view) + content
+    if (item?.phases) {
+      const state = monthState(item, offsetDay, filter)
+      const { phase, selected, footer } = state
+      if (selected < phase || (doctor && phase > 1 && phase < 7)) {
+        content = snapshot(item, offsetDay, state)
+      } else if (phase === 1) {
+        content = wishPage(item, offsetDay, footer)
+      } else {
+        content = calendar(id, offsetDay, doctor, items, footer)
+      }
+      const agenda = selected === phase && (phase === 7 || !doctor && phase >= 4)
+      if (agenda) content += week(item, offsetDay, doctor, visibleSlots)
+      content = `<div class="cycle"><div class="line">
+        ${agenda ? siteFilter(item) : ''}
+        <a id="today" href="#${id}/calendario/0">Oggi</a></div>
+        ${selected === phase ? `<div id="issues" aria-live="polite">${alerts(item)}</div>` : ''}
+        ${content}${selected === phase && phase <= 2 ? deadline(item,state.key) : ''}
+        ${months(item, offsetDay, state)}</div>`
+    } else {
+      content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
+        : calendar(id, offsetDay, filter === 'me', items)
+    }
   } else content = preview(page, id, items)
 
   return `<div class="shell${item ? ' folders' : ''}">

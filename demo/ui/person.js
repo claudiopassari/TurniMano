@@ -32,7 +32,7 @@ function details(unit, p) {
       <input type="checkbox" name="confirmName">
       Ho verificato l’omonimia. È una persona diversa.</label>
     <details id="contacts"><summary>Recapiti, profilo e foto</summary>
-      <label class="tick"><input name="mine" type="checkbox"
+      <label class="tick"><input name="mine" type="checkbox" ${trial ? 'disabled' : ''}
         ${p.mine ? 'checked' : ''}>Collega al mio profilo demo</label>
       <div class="pair">
         ${input('Titolo', 'title', p.title, 'maxlength="30"')}
@@ -44,6 +44,8 @@ function details(unit, p) {
       <label class="tick"><input type="checkbox" name="consent"
         ${p.consent ? 'checked' : ''}>Consenso alla condivisione del numero
         con i colleghi</label>
+      <label class="tick"><input type="checkbox" name="shareEmail"
+        ${p.shareEmail ? 'checked' : ''}>Consenso alla condivisione dell’email con i colleghi</label>
       <label>Foto facoltativa (JPG o PNG, massimo 5 MB)
         <input type="file" id="photo" accept="image/jpeg,image/png"></label>
       <div class="line">
@@ -180,6 +182,7 @@ export function bindPerson(form, unit, person) {
       avatar.hidden = form.querySelector('#clearPhoto').hidden = false
     }
     if (!trial && !others.some(p => p.mine)) fields.mine.checked = true
+    if (data.email && data.email !== person?.email) fields.shareEmail.checked = false
     if (data.phone && data.phone !== person?.phone) fields.consent.checked = false
     refresh()
     form.querySelector('#contacts').open = true
@@ -195,6 +198,7 @@ export function bindPerson(form, unit, person) {
       title: get('title'),
       serial: get('serial'), email: get('email').toLowerCase(),
       phone: get('phone'), consent: Boolean(get('phone')) && fields.consent.checked,
+      shareEmail: Boolean(get('email')) && fields.shareEmail.checked,
       mine: fields.mine.checked, ...dates(form.querySelector('#participation')),
       ...readConditions(form, original)
     }

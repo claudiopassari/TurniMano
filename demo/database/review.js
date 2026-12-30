@@ -1,10 +1,11 @@
+import { simultaneous } from './concurrent.js'
 import { dayNumber, dayString, slots, bookings } from './agenda.js'
 import { editUnit, staff, active } from './people.js'
 import { ensure } from './registry.js'
 import { history } from './balances.js'
 import { capacity, risks } from './requests.js'
 import {
-  entries, live, effectiveDays, touches, priority, preference
+  entries, live, effectiveDays, touches, preference
 } from './availability.js'
 
 // Il profilo di prova è unico per reparto come nella scheda personale.
@@ -39,10 +40,16 @@ function affectedSlots(unit, day, requests) {
 
 function forecast(unit, shifts, skip) {
   const result = []
+  const joint = new Map()
   for (const { slot, overlaps } of shifts) {
     const absent = new Set(overlaps.filter(r => r !== skip).map(r => r.person))
     const assigned = bookings(unit, slot).filter(b => absent.has(b.person))
     const estimate = capacity(unit, slot, absent)
+    if (!estimate.short && slot.rule.needs) {
+      if (!joint.has(slot.day)) joint.set(slot.day, simultaneous(unit,slot.day,null,skip))
+      const issue = joint.get(slot.day).find(c => c.keys.includes(slot.key))
+      if (issue) Object.assign(estimate, { short: true, joint: issue, missing: issue.missing })
+    }
     if (estimate.short || assigned.length) {
       result.push({ slot, assigned, ...estimate })
     }
@@ -62,7 +69,7 @@ export function review(unit, day, details = false) {
 }
 
 // Simula una sola decisione per volta. Nessuna modifica alle richieste.
-// A parità di effetto tutela priorità, rifiuti pregressi e giorni concessi.
+// A parità di effetto tutela rifiuti pregressi e giorni concessi.
 function suggest(unit, shifts, conflicts, absences) {
   const options = []
   for (const r of absences) {
@@ -82,7 +89,7 @@ function suggest(unit, shifts, conflicts, absences) {
     options.push({ r, gain, h, resolves: !after.length })
   }
   const compare = (a, b) => Number(b.resolves) - Number(a.resolves)
-    || b.gain - a.gain || priority.indexOf(a.r.level) - priority.indexOf(b.r.level)
+    || b.gain - a.gain
     || a.h.declined - b.h.declined || b.h.granted - a.h.granted
   options.sort(compare)
   return options.filter(o => !compare(o, options[0]))

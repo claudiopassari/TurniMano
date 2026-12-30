@@ -1,12 +1,12 @@
+import { bindAlerts } from './coordination.js'
+import { bindSite } from './agenda.js'
 import { bindMonths } from './months.js'
 import { personal } from '../database/personal.js'
 import { applyTheme } from './preferences.js'
 import { account } from '../database/account.js'
 import { bindAccount } from './accounts.js'
-import { doctor, personalPath, selectRole } from './role.js'
+import { doctor, personalPath } from './role.js'
 import { trialHeader, bindTrial, trialError } from './trial.js'
-import { bindPicker } from './doctor-picker.js'
-import { chooseProfile } from '../database/review.js'
 import { bindWishes, resetBrush } from './wishes.js'
 import { bindRequests } from './requests.js'
 import { bindActivities } from './activities.js'
@@ -30,8 +30,8 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
-  const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.15.0</small>'
+  const logo = link(home, '<b aria-hidden="true"></b>Quorum', '', 'brand')
+  let tools = '<small>Demo · v0.18.1</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -65,6 +65,7 @@ function render() {
     }
     const pages = ['calendario', 'personale', 'attivita',
       'richieste', 'impostazioni', 'guida', 'oggi']
+    if (doctor && unit(3).phases) pages.push('colleghi')
     const [target, view] = path.split('/')
     if (target !== '3' || !pages.includes(view)) path = '3/calendario/0'
   }
@@ -88,7 +89,7 @@ function render() {
     view = header(null, true) + '<main class="portal">' + body + '</main>'
   } else if (item && page === 'guida') {
     view = header(id, true) + ward(page, id, day, filter)
-  } else if (route && (members.has(id) || item) && wardPages.includes(page)) {
+  } else if (route && (members.has(id) || item) && (wardPages.includes(page) || (doctor && page === 'colleghi'))) {
     view = header(id, true) + ward(page, id, day, filter)
   } else if (portalPages.includes(route)) {
     view = header(null, true) + '<main class="portal">'
@@ -99,8 +100,10 @@ function render() {
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
   if (trial) {
-    bindTrial(root, render)
+    bindTrial(root, page, day, filter)
     bindMonths(main, item, render)
+    bindSite(main, render)
+    bindAlerts(main, item, render)
   }
   else bindAccount(main)
   if (route === 'reparti') bindRemoval(main, render)
@@ -120,7 +123,7 @@ function render() {
     event.preventDefault()
     main.focus()
   }
-  document.title = root.querySelector('h1').textContent + ' · TurniMano'
+  document.title = root.querySelector('h1').textContent + ' · Quorum'
   if (location.hash) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
   if (item && page === 'richieste') bindRequests(main, item, render)
@@ -128,12 +131,8 @@ function render() {
   if (main.querySelector('#wishBoard')) bindWishes(main, item, render)
   else {
     resetBrush()
-    if (item && page === 'calendario') {
+    if (item && main.querySelector('#daily')) {
       bindPlanning(main, item, render)
-      if (trial) bindPicker(main, item, async person => {
-        await chooseProfile(id, person)
-        if (main.isConnected) render()
-      })
     }
   }
   if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)
@@ -153,10 +152,6 @@ async function start() {
   try {
     await connect()
     if (trial && account && location.hash === '#entra') {
-      selectRole(account === 1 ? 'responsabile' : 'medico')
-      if (!unit(3)?.staff.some(p => p.mine && p.id === account)) {
-        await chooseProfile(3, account)
-      }
       history.replaceState(null, '', '#3/calendario/0')
     }
   } catch {

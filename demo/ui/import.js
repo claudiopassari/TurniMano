@@ -55,7 +55,7 @@ async function download() {
   a.href = URL.createObjectURL(new Blob([buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   }))
-  a.download = 'Personale-TurniMano.xlsx'
+  a.download = 'Personale-Quorum.xlsx'
   document.body.append(a)
   a.click()
   a.remove()
