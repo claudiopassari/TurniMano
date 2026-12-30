@@ -1,4 +1,6 @@
-import { doctor, personalPath } from './role.js'
+import { account } from '../database/account.js'
+import { bindAccount } from './accounts.js'
+import { doctor, personalPath, selectRole } from './role.js'
 import { trialHeader, bindTrial, trialError } from './trial.js'
 import { bindPicker } from './doctor-picker.js'
 import { chooseProfile } from '../database/review.js'
@@ -12,7 +14,7 @@ import { bindProfiles } from "./profiles.js"
 import { connect, unit, remember, registry, trial } from '../database/registry.js'
 import { form, bindForm } from './create.js'
 import { summary } from './guide.js'
-import { wards, sections } from '../database/demo.js'
+import { wards, sections, people } from '../database/demo.js'
 import { icon, link, escape as esc } from './common.js'
 import { login, portal } from './access.js'
 import { ward } from './ward.js'
@@ -26,8 +28,8 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.11.0</small>'
-  if (signed) tools = link('profilo', 'Andrea Villa', 'user-round', 'account')
+  let tools = '<small>Demo · v0.12.0</small>'
+  if (signed) tools = link('profilo', people[(account || 1) - 1], 'user-round', 'account')
   if (id !== null) {
     const me = unit(id)?.staff?.find(p => p.mine)
     if (me) {
@@ -90,6 +92,7 @@ function render() {
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
   if (trial) bindTrial(root, render)
+  else bindAccount(main)
   if (route === 'reparti') bindRemoval(main, render)
   if (creating && registry) bindForm(edit)
   if (main.querySelector("#profiles")) bindProfiles(item)
@@ -138,7 +141,18 @@ root.onclick = event => {
 async function start() {
   try {
     await connect()
+    if (trial && account && location.hash === '#entra') {
+      selectRole(account === 1 ? 'responsabile' : 'medico')
+      if (!unit(3)?.staff.some(p => p.mine && p.id === account)) {
+        await chooseProfile(3, account)
+      }
+      history.replaceState(null, '', '#3/calendario/0')
+    }
   } catch {
+    if (trial && account) {
+      root.innerHTML = trialError()
+      return
+    }
     // Il percorso dimostrativo resta disponibile senza IndexedDB.
   }
   window.addEventListener('hashchange', render)

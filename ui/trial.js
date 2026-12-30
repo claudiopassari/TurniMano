@@ -1,3 +1,4 @@
+import { account, home } from '../database/account.js'
 import { doctor, selectRole } from './role.js'
 import { resetTrial } from '../database/registry.js'
 import { escape as esc, icon } from './common.js'
@@ -13,7 +14,7 @@ export function trialHeader(item) {
       <button data-role="responsabile" aria-pressed="${!doctor}">Responsabile</button>
     </div>
     <button id="restart" class="light">Ripristina</button>
-    <a href="./#reparti" class="exitTrial">Esci ${icon('log-out')}</a>
+    <a href="${home}" class="exitTrial">Esci ${icon('log-out')}</a>
   </div></header>`
 }
 
@@ -48,9 +49,9 @@ export function bindTrial(root, render) {
       dialog.inert = true
       try {
         await resetTrial()
-        selectRole('responsabile')
+        selectRole(account > 1 ? 'medico' : 'responsabile')
         // Ricrea anche i filtri temporanei e le selezioni della griglia.
-        history.replaceState(null, '', '?demo=20')
+        history.replaceState(null, '', location.search + (account ? '#entra' : ''))
         location.reload()
       } catch (issue) {
         dialog.inert = false
@@ -64,6 +65,6 @@ export function bindTrial(root, render) {
 export function trialError() {
   return `<main class="portal"><h1>Demo non disponibile</h1>
     <p>Controlla la connessione e il salvataggio dei dati nel browser.</p>
-    <a href="?demo=20" class="primary">Riprova</a>
-    <a href="./#reparti">Torna ai miei reparti</a></main>`
+    <a href="?demo=20${account ? '&account=' + account + '#entra' : ''}" class="primary">Riprova</a>
+    <a href="${home}">Torna ai miei reparti</a></main>`
 }

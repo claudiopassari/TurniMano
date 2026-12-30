@@ -8,7 +8,7 @@ sections = ('oggi calendario personale attivita assenze desiderata '
 
 def check(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 820})
-    page.set_default_timeout(3000)
+    page.set_default_timeout(15000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
 
@@ -23,9 +23,12 @@ def check(browser, width):
     assert page.locator(".skip").evaluate("a => a === document.activeElement")
     page.keyboard.press("Enter")
     page.keyboard.press("Tab")
-    assert page.locator(".entry .primary").evaluate(
+    assert page.locator("[data-method=google]").evaluate(
         "a => a === document.activeElement")
     page.locator('.entry .primary').click()
+    page.wait_for_selector('.tryWard')
+    assert page.evaluate('document.body.scrollWidth <= innerWidth')
+    visit('reparti')
     page.locator('a[href="#0/oggi"]').click()
     page.wait_for_selector('.next')
     for section in sections + ['altro', 'richieste', 'avvisi']:

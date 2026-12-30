@@ -259,3 +259,14 @@ richiede un tocco, conserva il giorno e limita la vista Medico anche sui
 link gestionali diretti. Verificati ricarica e ritorno al responsabile.
 Superati anche trial.py e wishes.py in Chromium dopo ripetizione per
 timeout di avvio. Restano da verificare altri motori e dispositivi fisici.
+
+## 0.12.0 · TM-078
+
+Con server locale eseguire `python tests/accounts.py http://127.0.0.1:8781/`.
+Prima della modifica mancavano i tre profili selezionabili. In Chromium
+Linux a 390 e 1280 px superati gli accessi simulati con i tre profili,
+la preferenza compatta dopo ricarica, la vista del ruolo nel reparto demo,
+il ritorno alla home e la separazione dei reparti creati. Verificata la
+creazione in due passaggi con uno e sette presidi e la ripresa della bozza.
+Nessuna prova su dispositivi fisici o autenticazione esterna.
+Layout verificato da tests/layout.py a 320, 390, 768 e 1280 px in Chromium.

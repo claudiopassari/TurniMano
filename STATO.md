@@ -4,13 +4,19 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.11.0 · Schedario demo**
+**Versione 0.12.0 · Accesso e reparti simulati**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
 e aprire http://127.0.0.1:8781/?demo=20. Il selettore Medico / Responsabile
 cambia la vista nella scheda del browser. Nessuna autenticazione reale.
-TM-078 · Prossimo incremento previsto, scenario con 30 medici e più mesi.
+TM-078 · Aprire http://127.0.0.1:8781/ per iniziare dall’accesso.
+Google ed email sono simulati. Villa, Riva e Conti condividono la prova
+Pini–CTO. Villa conserva i reparti locali precedenti. Gli altri due profili
+hanno archivi locali separati per i reparti creati in due passaggi.
+La scelta di un ruolo nella prova non modifica la titolarità dei reparti.
+Usare una scheda alla volta per la simulazione. Solo dati fittizi.
+Restano da sviluppare lo scenario con 30 medici e i mesi multipli.
 
 [Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
 Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici

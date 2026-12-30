@@ -1,10 +1,12 @@
+import { account } from '../database/account.js'
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
 import { protectedDate } from './agenda.js'
 
 // Il parametro sceglie fra due archivi fissi, mai un nome arbitrario.
 export const trial = new URLSearchParams(globalThis.location?.search)
   .get('demo') === '20'
-const databaseName = trial ? 'TurniMano-prova-20' : 'TurniMano-reparti'
+const databaseName = trial ? 'TurniMano-prova-20' : 'TurniMano-reparti' +
+  (account > 1 ? '-' + account : '')
 let db, official, sample
 export let registry
 export let catalog

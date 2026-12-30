@@ -184,3 +184,31 @@ header.trial { background: #e4f5fb }
   max-width: 100%;
 }
 .doctorGrid [aria-pressed=true] svg { color: white }
+
+.signIn .roles { width: 100%; margin: 20px 0 }
+.signIn h2 { font-size: 17px }
+.signIn .identity, .myUnits .identity {
+  width: 100%;
+  color: var(--ink);
+  text-align: left;
+  border: 2px solid transparent;
+  padding: 10px;
+  margin: 8px 0;
+  gap: 12px;
+}
+.signIn .identity[aria-pressed=true] { border-color: var(--green); background: #e4f8ef }
+.signIn .identity[aria-pressed=false] svg { visibility: hidden }
+.identity svg { margin-left: auto; flex: none }
+.identity[data-account="2"] b { background: #f9dbe6 }
+.identity[data-account="3"] b { background: #cae9fa }
+.signIn #enter { width: 100%; justify-content: center; margin-top: 12px }
+.myUnits .identity { background: #e5f4fb; padding: 14px }
+.myUnits .line { flex-wrap: wrap; margin-top: 20px }
+.myUnits .tryWard { display: flex; gap: 12px; margin: 12px 0 }
+.myUnits .tryWard span { min-width: 0 }
+.myUnits.compact section, .myUnits.compact .tryWard { padding: 12px; margin-top: 8px }
+#unit .twoSteps { grid-template-columns: repeat(2, 1fr) }
+@media (max-width: 480px) {
+  .myUnits .tryWard i { display: none }
+  .signIn .identity { gap: 8px; font-size: 15px }
+}

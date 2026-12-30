@@ -1,3 +1,5 @@
+import { account } from '../database/account.js'
+import { personalHome, signIn } from './accounts.js'
 import { summary } from './guide.js'
 import { unit, registry } from '../database/registry.js'
 import { wards } from '../database/demo.js'
@@ -15,6 +17,7 @@ const stages = {
 }
 
 export function login(page) {
+  if (!page || page === 'accesso') return signIn()
   const [title, intro, action, next] = Object.hasOwn(stages, page) ? stages[page] : stages.accesso
   const other = !page || page === 'accesso'
     ? link('registrati', 'Registrati') + link('recupero', 'Recupera accesso')
@@ -52,7 +55,7 @@ export function portal(page, members) {
         '<p>Traumatologia · Pini · Medico</p>' +
         '<button data-add="2">Accetta invito demo</button>'))
   }
-  if (page === 'profilo') {
+  if (!account && page === 'profilo') {
     return back + '<h1>Profilo</h1>' + panel('Andrea Villa',
       '<p>Account dimostrativo · Preferenze in progettazione</p>' +
       link('accesso', 'Esci dalla demo', 'log-out'))
@@ -63,6 +66,7 @@ export function portal(page, members) {
     <button class="removeUnit" data-delete="${id}"
       aria-label="Elimina reparto ${esc(unit(id).name)}">Elimina reparto</button>
     </div>`).join('')
+  if (account) return personalHome(page, local)
   return `<div class="label">Area personale</div>
     <h1>I miei reparti</h1><p>Seleziona il reparto in cui lavorare.</p>
     <a class="tryWard" href="?demo=20">

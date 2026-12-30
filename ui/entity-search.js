@@ -62,7 +62,9 @@ export function setupSearch(change) {
     get('fullName').textContent = e.name
     if (notify) {
       input.dispatchEvent(new Event('change', { bubbles: true }))
-      get('save').focus()
+      const name = get('name')
+      if (name && name.offsetWidth && !name.value) name.focus()
+      else get('save').focus()
     }
   }
 

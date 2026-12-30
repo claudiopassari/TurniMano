@@ -1,3 +1,4 @@
+import { account } from '../database/account.js'
 import { draftFor } from '../database/form-draft.js'
 import {
   registry, entity, key, today, saveUnit
@@ -136,18 +137,19 @@ function values(item) {
 function show(step, focus = true) {
   const form = get('unit')
   form.dataset.step = step
-  const titles = ['Ente', 'Presidi', 'Reparto', 'Ruolo']
+  const titles = account ? ['Struttura e reparto', 'Presidi'] : ['Ente', 'Presidi', 'Reparto', 'Ruolo']
   get('steps').hidden = false
   get('steps').innerHTML = titles.map((title, i) =>
     `<span ${i === step ? 'aria-current="step"' : ''}>${i+1} · ${title}</span>`
   ).join('')
   form.querySelectorAll('section').forEach((section, i) => {
-    section.hidden = i !== step
+    const group = account && i === 2 ? 0 : i
+    section.hidden = group !== step
     if (i === step && focus) section.querySelector('h2').focus()
   })
   get('previous').hidden = step === 0
   get('save').disabled = step === 0 && !get('query').dataset.id
-  get('save').textContent = step === 3 ? 'Crea reparto' : 'Avanti'
+  get('save').textContent = step === (account ? 1 : 3) ? 'Crea reparto' : 'Avanti'
   get('error').textContent = ''
   if (step === 3) {
     const data = values()
@@ -187,7 +189,7 @@ function validate(item, step) {
         : 'Presidio già inserito. Rimuovi la riga duplicata.')
     }
   }
-  if (!item && step === 2 && !key(input.name)) {
+  if (!item && step === (account ? 0 : 2) && !key(input.name)) {
     throw Error('Indica il nome del reparto.')
   }
   return true
@@ -208,6 +210,10 @@ export function bindForm(item) {
   const draft = draftFor(item)
   trackDraft(item, draft, choose)
   if (!item) {
+    if (account) {
+      setRole('Responsabile')
+      get('steps').classList.add('twoSteps')
+    }
     const step = Number(form.dataset.step || 0)
     show(entity(get('query').dataset.id || '') ? step : 0, false)
     get('previous').onclick = () => show(Number(form.dataset.step) - 1)
@@ -224,7 +230,7 @@ export function bindForm(item) {
     const step = Number(form.dataset.step)
     try {
       if (!validate(item, step)) return
-      if (!item && step < 3) return show(step + 1)
+      if (!item && step < (account ? 1 : 3)) return show(step + 1)
       save.disabled = true
       get('previous').disabled = true
       const id = await saveUnit(values(item), item?.id)

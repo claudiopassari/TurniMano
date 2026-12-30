@@ -74,4 +74,5 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 
 - TM-076 · Base 0.10.1 conservata su main.
 - TM-077 · Schedario, targhette e simulazione dei due ruoli in ?demo=20.
-- TM-078 · Previsti 30 medici fittizi e programmazione su più mesi.
+- TM-078 · Accesso simulato, home personale e creazione in due passaggi.
+- Successivo · Previsti 30 medici fittizi e programmazione su più mesi.
