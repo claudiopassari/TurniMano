@@ -20,7 +20,7 @@ export async function download(row) {
   })
   if (file.size > maxBytes) throw new Error('size')
   const link = document.createElement('a')
-  link.download = 'TurniMano-' + row.id + '-' + data.copied + '.json'
+  link.download = 'Quorum-' + row.id + '-' + data.copied + '.json'
   link.href = URL.createObjectURL(file)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 60000)

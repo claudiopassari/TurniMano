@@ -1,11 +1,18 @@
-# TurniMano · 0.10.1
+# Quorum · 0.18.1
 
-[Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
+[Pagina di prova](https://claudiopassari.github.io/TurniMano/demo/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.10.1
+## Prova di Quorum
 
-[Apri il reparto dimostrativo](https://claudiopassari.github.io/TurniMano/?demo=20).
+Scegli Andrea Villa per entrare come responsabile, Marta Riva o Luca Conti come medico.
+Apri Chirurgia della Mano. Cambia account conserva la data selezionata.
+Le 30 persone sono fittizie. I dati della prova restano nel browser.
+Il nome del repository e gli identificatori di archiviazione restano invariati.
+
+## Prova storica della versione 0.10.1
+
+[Apri il reparto dimostrativo](https://claudiopassari.github.io/TurniMano/demo/?demo=20).
 Trovi 20 medici fittizi, due sedi, tre attività, 40 desiderata e 17 incarichi.
 La data di riferimento della prova è l'8 gennaio 2027.
 
@@ -21,7 +28,7 @@ e riporta la sola demo alla situazione iniziale. **Esci** apre il portale.
 ### Prova in un reparto creato da te
 
 Apri un reparto locale con personale da
-[I miei reparti](https://claudiopassari.github.io/TurniMano/#reparti).
+[I miei reparti](https://claudiopassari.github.io/TurniMano/demo/#reparti).
 Scegli una volta il profilo demo. Tocca Ferie, poi il 3, l'8 e il 15.
 La scelta si salva subito nel browser. Tocca di nuovo lo stesso giorno
 con lo stesso tipo per ritirare una richiesta giornaliera in attesa.
@@ -37,7 +44,7 @@ restano locali. Per provare un altro medico cambia il profilo demo.
 
 ### Primo reparto
 
-Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/#crea).
+Apri [Crea reparto](https://claudiopassari.github.io/TurniMano/demo/#crea).
 Scrivi alcune parole, ad esempio «Gaetano Pini CTO». Scegli un risultato
 con un tocco oppure con le frecce e Invio. Il campo mostra il nome scelto
 e la conferma. Per cambiare ente modifica il testo e scegli di nuovo.
@@ -157,7 +164,7 @@ Non vengono inviati messaggi o richieste a persone o enti esterni.
 - database/trial.js genera il campione TM-075. Il parametro demo=20
   seleziona l'archivio IndexedDB TurniMano-prova-20. ui/trial.js gestisce
   uscita e ripristino. ui/doctor-picker.js gestisce la scelta del medico.
-- index.html avvia la demo 0.10.1. ui/start.js gestisce gli indirizzi interni,
+- index.html avvia la demo Quorum. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/month.js disegna il mese. ui/wishes.js gestisce i tocchi,

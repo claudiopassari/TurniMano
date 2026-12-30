@@ -1,10 +1,10 @@
-# TurniMano
+# Quorum
 
 Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazione delle variazioni da smartphone.
 
 ## Stato della progettazione
 
-**Versione 0.18.0 · Attività per presidio e coperture**
+**Versione 0.18.1 · Quorum**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -104,3 +104,7 @@ Le scadenze usano la data di prova dell'8 gennaio 2027.
 Stima per qualifica e per attività esclusive simultanee. La compatibilità
 tra attività si applica nella stessa sede. Verificare a mano i gruppi misti
 con attività condivisibili. Non è un sistema di pianificazione certificato.
+
+TM-086 · Quorum è il nome della demo sul ramo demo-prototipo.
+GitHub Pages espone la copia statica in /TurniMano/demo/.
+Restano invariati l'applicazione principale, i dati locali e il formato dei backup.

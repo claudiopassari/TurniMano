@@ -22,7 +22,7 @@ export function signIn() {
       ${badge(i+1)}${icon('check')}</button>`).join('')
   return `<main class="welcome">
     <div class="scene">
-      <div class="label">TurniMano</div>
+      <div class="label">Quorum</div>
       <h2>I turni del tuo reparto,<br>in un solo posto.</h2>
       <img src="ui/ospedale.svg" alt="">
     </div>

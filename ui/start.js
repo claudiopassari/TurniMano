@@ -30,8 +30,8 @@ const wardPages = [...Object.keys(sections), 'avvisi', 'richieste', 'altro']
 function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
-  const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.18.0</small>'
+  const logo = link(home, '<b aria-hidden="true"></b>Quorum', '', 'brand')
+  let tools = '<small>Demo · v0.18.1</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -123,7 +123,7 @@ function render() {
     event.preventDefault()
     main.focus()
   }
-  document.title = root.querySelector('h1').textContent + ' · TurniMano'
+  document.title = root.querySelector('h1').textContent + ' · Quorum'
   if (location.hash) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
   if (item && page === 'richieste') bindRequests(main, item, render)

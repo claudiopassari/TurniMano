@@ -6,9 +6,9 @@ import { escape as esc, icon } from './common.js'
 
 export function trialHeader(item) {
   return `<header class="trial"><div>
-    <a class="brand" href="#3/calendario" aria-label="Calendario della demo">
+    <a class="brand" href="#3/calendario" aria-label="Calendario di Quorum">
       <b aria-hidden="true"></b>
-      <span>${esc(item.name)}<small>Demo · Pini e CTO</small></span>
+      <span>${esc(item.name)}<small>Quorum · Demo 0.18.1 · Pini e CTO</small></span>
     </a>
     <div class="identity signedProfile" data-profile="${account || 1}">
       ${badge(account || 1)}

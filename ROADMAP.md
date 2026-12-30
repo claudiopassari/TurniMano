@@ -101,3 +101,5 @@ TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l�
    Conservare la versione originale e tracciare le approvazioni.
 5. Deleghe per presidio, notifiche sincronizzate e conferma delle variazioni.
    L'accesso della Direzione rimane fuori dalla demo.
+
+TM-086 · Quorum 0.18.1 sul ramo demo-prototipo. Pubblicazione su GitHub Pages nella sola cartella demo.

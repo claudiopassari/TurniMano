@@ -326,3 +326,5 @@ TM-083 · Superati calendar83.py, months.py, history.py e switch.py. Verificati 
   filtro, agenda, preferenze, avvisi e cambio ruolo. Prova con dati fittizi.
 - Regressioni Chromium · months, history, calendar83, switch, roles, accounts.
   Dimensioni simulate da 320 a 1280 pixel. Nessuna prova su telefoni fisici.
+
+TM-086 · tests/quorum.py verifica in Chromium a 360 px il nome e la versione, accesso medico, sette fasi, cambio account e otto postazioni del responsabile. Prova locale superata.
