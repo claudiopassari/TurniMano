@@ -243,3 +243,39 @@ header.trial { background: #e4f5fb }
   .periods a { padding: 5px; font-size: 14px }
   .periods small { font-size: 12px; line-height: 1.25 }
 }
+
+#timeline { margin: 10px 0 }
+dialog.timeline {
+  width: min(94vw, 680px);
+  max-height: 90vh;
+  padding: clamp(10px, 3vw, 24px);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+.timeline .line { justify-content: space-between; margin: 0 }
+.timeline h2 { margin: 0; font-size: 19px }
+.timeline select { width: 100%; min-width: 0 }
+.pastDays {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  text-align: center;
+  gap: 3px;
+  margin: 12px 0;
+}
+.timeline .pastDays button {
+  padding: 2px;
+  gap: 2px;
+  font-size: 14px;
+  background: transparent;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+}
+.timeline .pastDays [aria-pressed=true] {
+  background: var(--mint);
+  border-color: var(--green);
+}
+.historyBody p { padding: 8px; border-left: 4px solid var(--green); overflow-wrap: anywhere }
+.historyBody p b { color: #a33048 }
+[data-theme=dark] .historyBody p b { color: #ffbcca }

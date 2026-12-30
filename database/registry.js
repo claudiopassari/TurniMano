@@ -7,7 +7,7 @@ export const trialSize = scenario === '30' ? 30 : scenario === '20' ? 20 : 0
 export const trial = trialSize > 0
 const databaseName = trial ? 'TurniMano-prova-' + trialSize
   : 'TurniMano-reparti' + (account > 1 ? '-' + account : '')
-let db, official, sample
+let db, official, sample, historyModule
 export let registry
 export let catalog
 
@@ -36,6 +36,7 @@ function initial() {
 }
 
 export async function connect() {
+  if (trialSize === 30) historyModule = await import('./timeline.js')
   if (trial) sample = (await import('./trial.js')).sample
   const response = await fetch(new URL('./enti.json', import.meta.url))
   if (!response.ok) throw new Error('catalog')
@@ -74,12 +75,17 @@ export function transaction(change) {
           s.id > 2 || s.entity !== 'asstgp' || used.has(s.id))
         state.localEntities = []
       }
+      historyModule?.seedHistory(state)
       if (!change) return
       try {
         if (state.revision !== registry.revision) {
           throw new Error('Archivio modificato altrove. Ricarica prima di riprovare.')
         }
         result = change(state)
+        if (historyModule) {
+          if (!state.units[0].timeline) historyModule.seedHistory(state)
+          else historyModule.trackHistory(state)
+        }
         state.revision++
         store.put(state, 'state')
       } catch (error) {

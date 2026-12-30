@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.14.0 · Pini e CTO su sei mesi**
+**Versione 0.15.0 · Storico mensile interattivo**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -36,6 +36,13 @@ Aprile è in raccolta. I mesi si aprono dalle schede o dalle frecce.
 Il responsabile può simulare fasi indipendenti sui mesi futuri.
 L’indicatore non certifica la copertura e non invia o pubblica turni.
 Ripristina riporta allo stato iniziale solo la prova attiva.
+
+TM-081 · Calendario → Storico di gennaio 2027 → Fase e versione.
+Sola lettura. Il responsabile vede il reparto e il medico le proprie voci.
+Le versioni precedenti alla prova e le fasi saltate sono ricostruzioni
+dimostrative. Le revisioni successive registrano i dati di calendario
+nel browser. Δ evidenzia modifiche rispetto alla stessa fase.
+Ripristina azzera anche lo storico della prova selezionata.
 
 [Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
 Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici

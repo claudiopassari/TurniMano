@@ -295,3 +295,12 @@ separazione dei ruoli, desiderata in mesi distinti e ripristino.
 Larghezze emulate 320, 390 e 1280 px. Restano da verificare dispositivi
 fisici e altri motori. La rotazione fittizia non verifica norme o contratti.
 Superati anche accounts.py, preferences.py e trial.py per la demo storica.
+
+## 0.15.0 · TM-081
+
+Con server locale eseguire python tests/history.py http://127.0.0.1:8781/.
+Chromium Linux a 390 px, sette fasi di gennaio, filtro medico, sola lettura,
+persistenza di marzo e confronto dopo rimozione di un incarico superati.
+Superati tests/months.py e i test JS con Node 24, incluso tests/history.js
+per immutabilità delle versioni passate, ricostruzioni e assenza di doppioni.
+Non provato su dispositivo fisico.

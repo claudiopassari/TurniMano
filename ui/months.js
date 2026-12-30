@@ -1,3 +1,4 @@
+import { bindTimeline } from './timeline.js'
 import { dayNumber } from '../database/agenda.js'
 import { editUnit } from '../database/people.js'
 import { today } from '../database/registry.js'
@@ -38,10 +39,13 @@ export function months(unit, offset, view) {
       <small role="alert"></small>
     </form>` : ''
   return `<div class="periods" aria-label="Mesi del reparto">${cards.join('')}</div>
+    ${unit.timeline?.[selected]?.length ? `<button id="timeline" class="light"
+      data-key="${selected}">Storico di ${format(offset, {month:'long',year:'numeric'})}</button>` : ''}
     ${controls}`
 }
 
 export function bindMonths(main, unit, render) {
+  bindTimeline(main, unit)
   const form = main.querySelector('#phase')
   if (!form || doctor) return
   form.onsubmit = async event => {
