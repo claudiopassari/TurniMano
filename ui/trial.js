@@ -1,0 +1,51 @@
+import { resetTrial } from '../database/registry.js'
+import { escape as esc, icon } from './common.js'
+
+export function trialHeader(item) {
+  return `<header class="trial"><div>
+    <a class="brand" href="#3/calendario" aria-label="Calendario della demo">
+      <b aria-hidden="true"></b>
+      <span>${esc(item.name)}<small>Demo · Pini e CTO</small></span>
+    </a>
+    <button id="restart" class="light">Ripristina</button>
+    <a href="./#reparti" class="exitTrial">Esci ${icon('log-out')}</a>
+  </div></header>`
+}
+
+export function bindTrial(root) {
+  const button = root.querySelector('#restart')
+  button.onclick = () => {
+    const dialog = document.createElement('dialog')
+    dialog.setAttribute('aria-labelledby', 'resetTitle')
+    dialog.innerHTML = `<h2 id="resetTitle">Ripristinare la demo?</h2>
+      <p>Perderai le modifiche di prova su questo browser.
+        Ritroverai i 20 medici e le 40 richieste iniziali.
+        Gli altri reparti resteranno invariati.</p>
+      <div role="alert"></div>
+      <div class="line"><button class="light" autofocus>Annulla</button>
+      <button class="danger">Ripristina demo</button></div>`
+    root.append(dialog)
+    dialog.onclose = () => dialog.remove()
+    dialog.querySelector('.light').onclick = () => dialog.close()
+    dialog.querySelector('.danger').onclick = async () => {
+      dialog.inert = true
+      try {
+        await resetTrial()
+        // Ricrea anche i filtri temporanei e le selezioni della griglia.
+        history.replaceState(null, '', '?demo=20')
+        location.reload()
+      } catch (issue) {
+        dialog.inert = false
+        dialog.querySelector('[role=alert]').textContent = issue.message
+      }
+    }
+    dialog.showModal()
+  }
+}
+
+export function trialError() {
+  return `<main class="portal"><h1>Demo non disponibile</h1>
+    <p>Controlla la connessione e il salvataggio dei dati nel browser.</p>
+    <a href="?demo=20" class="primary">Riprova</a>
+    <a href="./#reparti">Torna ai miei reparti</a></main>`
+}

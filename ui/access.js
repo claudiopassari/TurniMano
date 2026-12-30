@@ -31,6 +31,8 @@ export function login(page) {
         <span>Andrea Villa<small>Medico · Profilo demo</small></span>
       </div>
       ${link(next, action + icon('arrow-right'), '', 'primary')}
+      ${title === 'Accedi' ?
+        '<a class="tryLink" href="?demo=20">Prova reparto demo</a>' : ''}
       <div class="line">${other}</div>
     </div>
   </main>`
@@ -63,6 +65,11 @@ export function portal(page, members) {
     </div>`).join('')
   return `<div class="label">Area personale</div>
     <h1>I miei reparti</h1><p>Seleziona il reparto in cui lavorare.</p>
+    <a class="tryWard" href="?demo=20">
+      <i>${icon('calendar-days')}</i>
+      <span>Prova reparto demo<small>Chirurgia della Mano · 20 medici<br>
+        40 desiderata · Gennaio 2027</small></span>${icon('arrow-right')}
+    </a>
     <div id="removalStatus" role="status"></div>
     ${ids.length ? panel('In questo browser', local) : ''}
     ${panel('Reparti di esempio', Array.from(members, item).join(''))}

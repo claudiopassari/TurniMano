@@ -1,3 +1,4 @@
+import { doctorPicker, bindPicker } from './doctor-picker.js'
 import { dayNumber } from '../database/agenda.js'
 import { unit } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
@@ -9,8 +10,8 @@ import {
 import { description } from './review.js'
 import { dateKey } from './planning.js'
 import { calendarTabs, monthGrid } from './month.js'
-import { input, select } from './fields.js'
-import { link, format, escape as esc } from './common.js'
+import { input } from './fields.js'
+import { link, format } from './common.js'
 
 const labels = {
   holiday: ['Ferie', 'FE'], off: ['Giorno libero', 'GL'],
@@ -27,14 +28,10 @@ export function resetBrush() {
 }
 resetBrush()
 
-function profile(u, me) {
-  const people = staff(u).map(p => [p.id, fullName(p) + ' · ' + p.code])
-  people.sort((a, b) => a[1].localeCompare(b[1], 'it'))
-  if (!people.length) return `<section>Aggiungi prima i medici del reparto.
-    ${link(u.id + '/personale', 'Apri Personale', 'users')}</section>`
-  if (!me) people.unshift(['', 'Scegli il tuo nome'])
-  return `<div class="demoProfile">
-    ${select('Profilo demo', 'profileDemo', people, me?.id)}</div>`
+function levels() {
+  return priority.map(level =>
+    `<button type="button" data-level="${level}"
+      aria-pressed="${level === brush.level}">${level}</button>`).join('')
 }
 
 function tools(u) {
@@ -46,7 +43,7 @@ function tools(u) {
   return `<div class="palette">
     ${buttons.join('')}
     <details><summary>Priorità</summary>
-      ${select('Priorità delle prossime richieste', 'level', priority, brush.level)}
+      <div class="levels">${levels()}</div>
     </details></div>
     <div class="times" id="wishTime" ${timed(brush.kind) ? '' : 'hidden'}>
       ${input('Dalle', 'from', brush.from, 'type="time"')}
@@ -95,7 +92,7 @@ export function wishPage(u, day) {
     ${grid}
     <section id="recap">${recap(u, month)}</section></div>` : preview
   return head + `<div id="wishBoard" data-month="${month}">
-    ${profile(u, me)}<div role="alert" id="wishError"></div>${content}</div>`
+    ${doctorPicker(u)}<div role="alert" id="wishError"></div>${content}</div>`
 }
 
 // Aggiorna solo le celle. Il dito e il focus restano sullo stesso giorno.
@@ -141,43 +138,43 @@ async function toggle(u, data) {
 
 export function bindWishes(main, u, render) {
   const root = main.querySelector('#wishBoard')
-  const demo = root.querySelector('[name=profileDemo]')
-  if (!demo) return
   const error = root.querySelector('#wishError')
   const me = personal(u)
   let queue = Promise.resolve()
-  demo.onchange = async () => {
-    if (!demo.value) return
-    root.inert = true
-    try {
-      await queue
-      await chooseProfile(u.id, Number(demo.value))
-      if (root.isConnected) {
-        resetBrush()
-        render()
-      }
-    } catch (issue) {
-      root.inert = false
-      demo.value = me?.id || ''
-      error.textContent = issue.message
+  bindPicker(main, u, async id => {
+    await queue
+    await chooseProfile(u.id, id)
+    if (root.isConnected) {
+      resetBrush()
+      render()
     }
-  }
+  })
   if (!me) return
   const note = root.querySelector('#wishNote')
   const time = root.querySelector('#wishTime')
   paint(root, u, me.id)
   root.onchange = e => {
     const { name, value } = e.target
-    if (!['level', 'from', 'to'].includes(name)) return
+    if (!['from', 'to'].includes(name)) return
     brush[name] = value
     note.textContent = instructions()
-    if (name === 'level') e.target.closest('details').open = false
   }
   root.onclick = e => {
     const button = e.target.closest('button')
     if (!button) return
     error.textContent = ''
-    const { kind, date } = button.dataset
+    const { kind, date, level } = button.dataset
+    if (level) {
+      brush.level = level
+      for (const b of root.querySelectorAll('[data-level]')) {
+        b.setAttribute('aria-pressed', b.dataset.level === level)
+      }
+      const panel = button.closest('details')
+      panel.open = false
+      panel.querySelector('summary').focus({ preventScroll: true })
+      note.textContent = instructions()
+      return
+    }
     if (kind) {
       brush.kind = brush.kind === kind ? '' : kind
       for (const b of root.querySelectorAll('[data-kind]')) {

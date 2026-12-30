@@ -1,6 +1,6 @@
 # TurniMano · Registro dei brainstorming e delle decisioni
 
-Revisione 74 · Versione 0.10.0 · Dalle desiderata ai turni della Direzione
+Revisione 75 · Versione 0.10.1 · Reparto dimostrativo
 
 Le prime schede sintetizzano la conversazione. Le domande sono riformulate
 per facilitarne la consultazione. Le misure di prevenzione e i test sono
@@ -1692,3 +1692,38 @@ una fascia alla volta e non garantisce la copertura simultanea di più
 servizi. Il cambio di profilo simula più medici nello stesso archivio.
 Per account distinti e sincronizzazione servirà la fase Firebase.
 Prossimo confronto TM-053 sulle disposizioni ricevute dalla Direzione.
+
+### TM-075 · Reparto di prova pronto all'uso · 29 dicembre 2026
+
+**Come valutare le funzioni senza configurare un reparto?** Claudio
+richiede una demo già popolata con circa venti medici e le loro desiderata.
+Prediligere scelte dirette con un tocco ai menu a tendina.
+
+**Prova effettuata nella 0.10.0.** Creato in Chrome condiviso il reparto
+locale Chirurgia della Mano · Demo 20. Gennaio 2027 contiene 20 medici
+fittizi, due presidi, tre attività, 40 richieste e 17 incarichi. Verificati
+dopo ricarica i conflitti dell'8, del 16–17 e del 22, con il 12 come
+confronto senza conflitti. Il profilo iniziale è Andrea Villa.
+
+**Come renderlo accessibile da qualsiasi telefono?** Proposta da
+autorizzare. Un collegamento diretto apre la demo con il mese già
+selezionato. Permettere di cambiare profilo toccando il nome nella griglia.
+Usare un archivio separato e un comando di ripristino con conferma per
+la sola demo. Verificare che due aperture non duplichino il reparto e
+che il ripristino non modifichi gli altri archivi. La versione pubblica
+attuale mantiene i dati esclusivamente nel browser di creazione.
+
+**PROCEDI ricevuto per TM-075.** La prova pubblica si apre direttamente
+sull'8 gennaio 2027, con dati fittizi e una data di riferimento fissa.
+Un archivio IndexedDB dedicato evita collisioni con reparti omonimi.
+Il ripristino richiede conferma e conserva il controllo sulle revisioni
+per non sovrascrivere cambiamenti effettuati da un'altra finestra.
+Verificare il ritorno al portale, il cambio di medico con pulsanti,
+il salvataggio al tocco e il rientro senza duplicazioni.
+
+**Esito 0.10.1.** Il collegamento diretto e il comando Prova reparto demo
+aprono il calendario di reparto. La griglia dei medici e i pulsanti
+della priorità sono disponibili anche in Desiderata nei reparti locali.
+Il cambio di profilo simula l'identità nella prova. Non concede diritti
+di accesso reali. Con due finestre, una revisione superata impedisce
+il ripristino e suggerisce di ricaricare. Il collaudo TM-075 è in TEST.md.

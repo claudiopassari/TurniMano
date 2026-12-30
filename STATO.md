@@ -4,7 +4,12 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.10.0 · Desiderata e conflitti nel calendario**
+**Versione 0.10.1 · Reparto dimostrativo**
+
+[Apri la demo](https://claudiopassari.github.io/TurniMano/?demo=20).
+Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici
+fittizi e i possibili conflitti. Il ripristino agisce solo sulla prova.
+Il cambio di medico richiede due tocchi.
 
 La creazione termina dopo ente, presidi, nome e ruolo. I reparti vuoti
 aprono Personale. Da I miei reparti, quelli locali con personale aprono
@@ -28,7 +33,7 @@ ufficiali vengono solo annotate. I saldi sono indicativi.
 Il medico seleziona il tipo e tocca i giorni. Il responsabile vede anche
 le richieste dei colleghi, confronta le alternative e decide nel calendario.
 La stima vale per singola fascia. La raccolta da dispositivi diversi
-richiede account reali e sincronizzazione. Prossimo confronto sui turni
+richiede account reali e sincronizzazione. Prossimo confronto TM-053 sui turni
 ricevuti dalla Direzione e sul PDF, prima della pianificazione residua.
 Restano da sviluppare avvisi normativi, automazione e pubblicazione.
 Restano da verificare i dispositivi fisici e la gestione con account reali.

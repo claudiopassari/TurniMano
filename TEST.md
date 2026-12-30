@@ -229,3 +229,23 @@ autorizzazioni reali, conteggi contrattuali o conformità normativa.
 - axe-core in Chromium. Nessuna violazione segnalata nelle cinque
   viste controllate fra 320 e 1240 px. La simulazione non sostituisce
   prove su telefoni fisici, Edge, Safari o account reali.
+
+## 0.10.1 · TM-075
+
+Eseguire con server locale attivo, ripetendo per chromium, firefox e webkit.
+
+- `python tests/trial.py http://127.0.0.1:8781/ chromium`
+- `python tests/wishes.py http://127.0.0.1:8781/ chromium`
+
+Superati su tutti e tre i motori in Linux. Apertura diretta a 390 px,
+20 medici, tre attività, 40 richieste di cui 23 in attesa. Quattro date
+con conflitto. Verificate le proposte dell'8 e del 22, la copertura
+del 12 e i sostituti del 16. A 1280 px, cambio di profilo in due tocchi,
+ferie il 26, ricarica, annullamento e ripristino con conferma.
+La seconda finestra obsoleta non può sovrascrivere la prima. Il reparto
+creato nel portale conserva il suo medico e non viene duplicato.
+Con profilo già scelto, tre giorni di ferie dal calendario di reparto
+richiedono cinque tocchi, compresa l'apertura di Desiderata.
+
+Superati anche i test JavaScript e, in Chromium, layout, leave e units.
+Da verificare su dispositivi fisici, in Edge e in Safari.

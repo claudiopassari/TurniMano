@@ -48,6 +48,7 @@
 | 0.9.0 | TM-050–052 · Saldi indicativi | Demo personale | Ferie, permessi e recuperi. Straordinari rinviati |
 | 0.10.0 · Raccolta | TM-073 e TM-074 · Calendario personale | Demo locale | Tutti i medici, compreso il responsabile, inseriscono le proprie desiderata. Profili simulati nella demo |
 | 0.10.0 · Conflitti | TM-048, TM-049 e TM-074 · Calendario di reparto | Stima per fascia | Proposta automatica e decisione del responsabile. Segue la trascrizione sul foglio cartaceo |
+| 0.10.1 | TM-075 · [Reparto già popolato](https://claudiopassari.github.io/TurniMano/?demo=20) | Collaudato su tre motori | 20 medici, 40 desiderata, cambio profilo in due tocchi e ripristino separato |
 | 3 · Direzione | TM-053 · Turni ricevuti | Inserimento manuale locale | Verificare l'inserimento manuale e sviluppare l'importazione controllata del PDF |
 | 4 · Turni residui | TM-059–064 · Preparazione del generatore | Da validare | Pianificare solo ciò che la Direzione lascia da assegnare |
 | Attività | TM-054 e TM-055 · Configurazione per sede | 0.8.0 locale | Nome, sigla, colore e sedi. Ambulatori distinti |

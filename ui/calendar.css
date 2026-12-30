@@ -16,21 +16,6 @@
   margin-top: 12px;
   padding: clamp(14px, 2vw, 24px);
 }
-.demoProfile label {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  gap: 10px;
-  margin-top: 6px;
-}
-.demoProfile select {
-  max-width: 290px;
-  flex: 1;
-  padding: 6px;
-  min-height: 40px;
-  margin: 0;
-  font-size: 16px;
-}
 .wishWorkspace {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);

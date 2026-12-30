@@ -6,9 +6,9 @@ from personnel import layout
 
 
 def profile(page, person):
-    page.select_option('[name=profileDemo]', str(person))
-    page.wait_for_selector('#wishBoard:not([inert]) [data-date]')
-    expect(page.locator('[name=profileDemo]')).to_have_value(str(person))
+    page.click('[data-profile]')
+    page.click(f'[data-doctor="{person}"]')
+    expect(page.locator('[data-profile]')).to_have_attribute('data-profile', str(person))
 
 
 def wishes(page, url):
@@ -40,7 +40,7 @@ def wishes(page, url):
     expect(page.locator('.wishRow')).to_have_count(2)
     page.reload()
     expect(page.locator('.wishRow')).to_have_count(2)
-    expect(page.locator('[name=profileDemo]')).to_have_value('1')
+    expect(page.locator('[data-profile]')).to_have_attribute('data-profile', '1')
     page.click('[data-kind=holiday]')
     for i in [3, 15]:
         cells.nth(i - 1).click()
@@ -79,7 +79,7 @@ def conflict(page):
     expect(page.locator('.wishRow')).to_have_count(0)
     page.click('[data-kind=holiday]')
     page.click('.palette summary')
-    page.select_option('[name=level]', 'Importante')
+    page.click('[data-level="Importante"]')
     page.click('[aria-current=date]')
     expect(page.locator('#wishNote')).to_contain_text('Possibile conflitto')
     expect(page.locator('#wishNote')).not_to_contain_text('Prova Ada')

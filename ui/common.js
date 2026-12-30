@@ -1,3 +1,5 @@
+import { today } from '../database/registry.js'
+
 // Il markup riceve solo etichette interne e dati di esempio.
 export function icon(name) {
   return `<svg aria-hidden="true" width="21" height="21">
@@ -21,7 +23,7 @@ export function panel(title, body) {
 }
 
 export function dateAt(offset = 0) {
-  const now = new Date()
+  const now = new Date(today() + 'T12:00:00')
   now.setHours(12, 0, 0, 0)
   now.setDate(now.getDate() + offset)
   return now

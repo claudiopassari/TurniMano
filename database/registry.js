@@ -1,7 +1,11 @@
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
 import { protectedDate } from './agenda.js'
 
-let db, official
+// Il parametro sceglie fra due archivi fissi, mai un nome arbitrario.
+export const trial = new URLSearchParams(globalThis.location?.search)
+  .get('demo') === '20'
+const databaseName = trial ? 'TurniMano-prova-20' : 'TurniMano-reparti'
+let db, official, sample
 export let registry
 export let catalog
 
@@ -10,6 +14,7 @@ export function key(text) {
 }
 
 export function today() {
+  if (trial) return '2027-01-08'
   const date = new Date()
   const offset = date.getTimezoneOffset() * 60000
   return new Date(date.getTime() - offset).toISOString().slice(0, 10)
@@ -23,16 +28,18 @@ function initial() {
     units: [],
     requests: [],
     // Riservato ad incarichi futuri, senza concessione di permessi.
-    entityRoles: []
+    entityRoles: [],
+    ...(trial ? sample() : {})
   }
 }
 
 export async function connect() {
+  if (trial) sample = (await import('./trial.js')).sample
   const response = await fetch(new URL('./enti.json', import.meta.url))
   if (!response.ok) throw new Error('catalog')
   official = await response.json()
   db = await new Promise((resolve, reject) => {
-    const req = indexedDB.open('TurniMano-reparti', 1)
+    const req = indexedDB.open(databaseName, 1)
     req.onupgradeneeded = () => req.result.createObjectStore('local')
     req.onerror = req.onblocked = () => reject(new Error('database'))
     req.onsuccess = () => resolve(req.result)
@@ -78,6 +85,15 @@ export function transaction(change) {
         tx.abort()
       }
     }
+  })
+}
+
+// Una sola transazione. Mantieni la revisione per proteggere le altre schede.
+export function resetTrial() {
+  ensure(trial && db?.name === 'TurniMano-prova-20', 'Ripristino non disponibile.')
+  return transaction(state => {
+    const revision = state.revision
+    Object.assign(state, initial(), { revision })
   })
 }
 

@@ -27,7 +27,7 @@ export function updateStandard(person, change) {
   const rest = person.terms.filter(t => t !== old)
   if (old && old.start < today()) {
     // Conserva l'intervallo precedente fino a ieri.
-    const d = new Date()
+    const d = new Date(today() + 'T12:00:00')
     d.setDate(d.getDate() - 1)
     const end = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
     rest.push({ ...old, end: end.toISOString().slice(0, 10) })

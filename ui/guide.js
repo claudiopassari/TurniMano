@@ -1,5 +1,5 @@
 import { profiles } from "./profiles.js"
-import { entity, siteNames } from '../database/registry.js'
+import { entity, siteNames, trial } from '../database/registry.js'
 import { escape as esc, link, panel, row } from './common.js'
 
 const stages = [
@@ -26,14 +26,14 @@ export function overview(item) {
   return `<section class="next">
     <h2>${summary(item)[0]}</h2>
     <p>${esc(entity(item.entity).name)} · ${summary(item)[1]}</p>
-    ${link('modifica/' + id, 'Modifica reparto', 'settings')}
+    ${trial ? '' : link('modifica/' + id, 'Modifica reparto', 'settings')}
   </section>` + panel('Organizzazione', `
     ${row('Attività', 'Sedi, orari e fabbisogni', 'stethoscope', id + '/attivita')}
     ${row('Richieste', 'Visibilità e convalida', 'clipboard-list', id + '/richieste/regole')}
     ${row('Qualifiche', n + ' attive', 'users', id + '/guida/1')}
     ${row('Orari e abilitazioni', 'Regole comuni del reparto',
       'clock', id + '/personale/regole')}`) +
-    link(id + '/archivio', 'Collaudo backup delle note', 'archive')
+    (trial ? '' : link(id + '/archivio', 'Collaudo backup delle note', 'archive'))
 }
 
 export function guide(item, step) {

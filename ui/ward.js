@@ -1,10 +1,11 @@
+import { doctorPicker } from './doctor-picker.js'
 import { calendarTabs, monthGrid, marker } from './month.js'
 import { wishPage } from './wishes.js'
 import { requestsPage } from './requests.js'
 import { activitiesPage } from './activities.js'
 import { daily, visibleSlots } from './planning.js'
 import { personnel } from "./staff.js"
-import { unit } from '../database/registry.js'
+import { unit, trial } from '../database/registry.js'
 import { overview, guide } from './guide.js'
 import { sections, requests, shifts, people, activities } from '../database/demo.js'
 import { link, row, panel, format, icon } from './common.js'
@@ -93,6 +94,7 @@ function calendar(id, day, mine, all) {
   const detail = item ? daily(item, day, mine) : panel(format(day), agenda(list, day)
     + link(path(0), 'Oggi', 'calendar-days'))
   if (item) return calendarTabs(id, day, mine ? '/me' : '') +
+    (trial ? doctorPicker(item) : '') +
     `<div class="split dates localMonth">${grid}${detail}</div>`
   return `<div class="tabs">
     ${link(base + day, 'Reparto', '', mine ? '' : 'current')}

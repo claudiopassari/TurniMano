@@ -1,11 +1,26 @@
-# TurniMano · 0.10.0
+# TurniMano · 0.10.1
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
 
-## Prova della versione 0.10.0
+## Prova della versione 0.10.1
 
-Per provare **Desiderata**, apri un reparto locale con personale da
+[Apri il reparto dimostrativo](https://claudiopassari.github.io/TurniMano/?demo=20).
+Trovi 20 medici fittizi, due sedi, tre attività, 40 desiderata e 17 incarichi.
+La data di riferimento della prova è l'8 gennaio 2027.
+
+- L'8, accogliendo tutte le richieste, rimarrebbe un medico su due in sala.
+- Il 12 trovi tre richieste compatibili e la copertura completa.
+- Il 16 verifica la guardia notturna e i possibili sostituti.
+
+Tocca **Cambia medico** e poi un nome. In **Desiderata** scegli Ferie
+e tocca il 26. Torna in **Reparto** per vedere la nuova richiesta.
+Le modifiche restano in questo browser. **Ripristina** chiede conferma
+e riporta la sola demo alla situazione iniziale. **Esci** apre il portale.
+
+### Prova in un reparto creato da te
+
+Apri un reparto locale con personale da
 [I miei reparti](https://claudiopassari.github.io/TurniMano/#reparti).
 Scegli una volta il profilo demo. Tocca Ferie, poi il 3, l'8 e il 15.
 La scelta si salva subito nel browser. Tocca di nuovo lo stesso giorno
@@ -139,7 +154,10 @@ Non vengono inviati messaggi o richieste a persone o enti esterni.
 
 ## Architettura e dati
 
-- index.html avvia la demo 0.10.0. ui/start.js gestisce gli indirizzi interni,
+- database/trial.js genera il campione TM-075. Il parametro demo=20
+  seleziona l'archivio IndexedDB TurniMano-prova-20. ui/trial.js gestisce
+  uscita e ripristino. ui/doctor-picker.js gestisce la scelta del medico.
+- index.html avvia la demo 0.10.1. ui/start.js gestisce gli indirizzi interni,
   ui/access.js il portale e ui/ward.js la navigazione. database/demo.js
   contiene dati fittizi. Account e ruoli simulati. Usare solo dati di prova.
 - ui/month.js disegna il mese. ui/wishes.js gestisce i tocchi,
