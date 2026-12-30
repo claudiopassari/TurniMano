@@ -6,6 +6,11 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 **Versione 0.20.0 · Quorum**
 
+Per gli aggiornamenti di Quorum sul ramo `demo-prototipo`, il proprietario
+ha richiesto che «Procedi» includa la pubblicazione della demo dopo il collaudo.
+Aggiornare solo `/demo/` su GitHub Pages e verificare la versione online.
+Non occorre una seconda conferma per questa pubblicazione.
+
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
 e aprire http://127.0.0.1:8781/?demo=20. Il selettore di ruolo è stato sostituito in TM-082. Nessuna autenticazione reale.
