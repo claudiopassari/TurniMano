@@ -7,13 +7,13 @@ import { icon, link, panel } from './common.js'
 
 const preference = 'turnimano.compact.' + account
 
-export function badge(id) {
+export function badge(id, compact = false) {
   const { first, last, photo } = personal(id)
   const name = esc(first + ' ' + last)
   const avatar = photo ? `<img class="portrait" src="${photo}" alt="">`
     : `<b>${esc(first[0] + last[0])}</b>`
   return `${avatar}<span>${name}
-    <small>${id === 1 ? 'Responsabile' : 'Medico'} · Chirurgia della Mano</small></span>`
+    <small>${id === 1 ? 'Responsabile' : 'Medico'}${compact ? '' : ' · Chirurgia della Mano'}</small></span>`
 }
 
 export function signIn() {
