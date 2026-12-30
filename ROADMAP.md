@@ -75,5 +75,5 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 - TM-076 · Base 0.10.1 conservata su main.
 - TM-077 · Schedario, targhette e simulazione dei due ruoli in ?demo=20.
 - TM-078 · Accesso simulato, home personale e creazione in due passaggi.
-- Successivo · Previsti 30 medici fittizi e programmazione su più mesi.
+- TM-080 · Scenario Pini–CTO con 30 medici, sei mesi e fasi simulate indipendenti.
 - TM-079 · Profilo personale, matricola per struttura, foto, temi e importazione esplicita.

@@ -2,11 +2,11 @@ import { account } from '../database/account.js'
 // TM-035. Archivio della demo separato dalle note e dai backup 0.2.
 import { protectedDate } from './agenda.js'
 
-// Il parametro sceglie fra due archivi fissi, mai un nome arbitrario.
-export const trial = new URLSearchParams(globalThis.location?.search)
-  .get('demo') === '20'
-const databaseName = trial ? 'TurniMano-prova-20' : 'TurniMano-reparti' +
-  (account > 1 ? '-' + account : '')
+const scenario = new URLSearchParams(globalThis.location?.search).get('demo')
+export const trialSize = scenario === '30' ? 30 : scenario === '20' ? 20 : 0
+export const trial = trialSize > 0
+const databaseName = trial ? 'TurniMano-prova-' + trialSize
+  : 'TurniMano-reparti' + (account > 1 ? '-' + account : '')
 let db, official, sample
 export let registry
 export let catalog
@@ -31,7 +31,7 @@ function initial() {
     requests: [],
     // Riservato ad incarichi futuri, senza concessione di permessi.
     entityRoles: [],
-    ...(trial ? sample() : {})
+    ...(trial ? sample(trialSize) : {})
   }
 }
 
@@ -92,7 +92,7 @@ export function transaction(change) {
 
 // Una sola transazione. Mantieni la revisione per proteggere le altre schede.
 export function resetTrial() {
-  ensure(trial && db?.name === 'TurniMano-prova-20', 'Ripristino non disponibile.')
+  ensure(trial && db?.name === databaseName, 'Ripristino non disponibile.')
   return transaction(state => {
     const revision = state.revision
     Object.assign(state, initial(), { revision })
@@ -223,7 +223,7 @@ export function saveProfiles(id, rows) {
 
 // Leggi le sedi della prova senza cambiare l'archivio attivo del portale.
 export async function trialSnapshot() {
-  const name = 'TurniMano-prova-20'
+  const name = 'TurniMano-prova-30'
   const { sample } = await import('./trial.js')
   return new Promise((resolve, reject) => {
     const open = indexedDB.open(name, 1)
@@ -233,7 +233,7 @@ export async function trialSnapshot() {
       const connection = open.result
       const read = connection.transaction('local').objectStore('local').get('state')
       connection.close()
-      read.onsuccess = () => resolve(read.result || sample())
+      read.onsuccess = () => resolve(read.result || sample(30))
       read.onerror = () => reject(read.error)
     }
   })

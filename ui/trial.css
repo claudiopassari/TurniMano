@@ -212,3 +212,34 @@ header.trial { background: #e4f5fb }
   .myUnits .tryWard i { display: none }
   .signIn .identity { gap: 8px; font-size: 15px }
 }
+
+.periods {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.periods a {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  padding: 8px;
+  border-radius: 12px;
+}
+.periods strong { text-transform: capitalize }
+.periods progress { display: block; height: 10px; margin: 4px 0 }
+.periods small { font-size: 13px; overflow-wrap: anywhere }
+.periods [aria-current] { background: var(--mint); border-color: var(--green) }
+#phase { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+#phase label { margin: 0; min-width: 0 }
+#phase select { padding: 8px; margin: 4px 0 }
+#phase button { align-self: end; margin-bottom: 4px }
+@media (max-width: 940px) {
+  .periods { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media (max-width: 540px) {
+  .periods { gap: 4px }
+  .periods a { padding: 5px; font-size: 14px }
+  .periods small { font-size: 12px; line-height: 1.25 }
+}

@@ -1,3 +1,4 @@
+import { bindMonths } from './months.js'
 import { personal } from '../database/personal.js'
 import { applyTheme } from './preferences.js'
 import { account } from '../database/account.js'
@@ -30,7 +31,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.13.0</small>'
+  let tools = '<small>Demo · v0.14.0</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -97,7 +98,10 @@ function render() {
   }
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
-  if (trial) bindTrial(root, render)
+  if (trial) {
+    bindTrial(root, render)
+    bindMonths(main, item, render)
+  }
   else bindAccount(main)
   if (route === 'reparti') bindRemoval(main, render)
   if (creating && registry) bindForm(edit)

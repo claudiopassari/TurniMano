@@ -1,7 +1,7 @@
-import { trial } from '../database/registry.js'
+import { trial, trialSize } from '../database/registry.js'
 
 // Preferenza della singola scheda demo, senza effetti sui reparti locali.
-const key = 'turnimano.demo.role'
+const key = 'turnimano.demo.role.' + trialSize
 export let doctor = trial && sessionStorage.getItem(key) === 'medico'
 
 export function selectRole(value) {

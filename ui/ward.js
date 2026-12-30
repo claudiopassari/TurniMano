@@ -1,10 +1,11 @@
+import { months } from './months.js'
 import { doctor } from './role.js'
 import { doctorPicker } from './doctor-picker.js'
 import { calendarTabs, monthGrid, marker } from './month.js'
 import { wishPage } from './wishes.js'
 import { requestsPage } from './requests.js'
 import { activitiesPage } from './activities.js'
-import { daily, visibleSlots } from './planning.js'
+import { daily, visibleSlots, dateKey } from './planning.js'
 import { personnel } from "./staff.js"
 import { unit, trial } from '../database/registry.js'
 import { overview, guide } from './guide.js'
@@ -95,7 +96,8 @@ function calendar(id, day, mine, all) {
     return `<a href="#${path(n)}" ${selected} aria-label="${label}">
       ${number}${count ? '<em></em>' : ''}${mark?.badge || ''}</a>`
   }
-  const note = item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'
+  const published = item?.phases?.[dateKey(day).slice(0, 7)] === 7
+  const note = published ? 'Punto · Turni pubblicati nella simulazione' : item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'
   const legend = item && !mine ? `<small>Numero · Desiderata &nbsp;
     <b>!</b> Conflitto &nbsp; <b>?</b> Da verificare &nbsp; ✓ Valutate</small>` : ''
   const grid = monthGrid(day, path, cell, legend + '<small>' + note + '</small>')
@@ -172,8 +174,10 @@ export function ward(page, id, offset, filter) {
     const day = Number(offset)
     const valid = Number.isInteger(day) && Math.abs(day) < 365000
     const offsetDay = valid ? day : 0
+    const view = filter === 'desiderata' ? '/desiderata' : filter === 'me' ? '/me' : ''
     content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
       : calendar(id, offsetDay, filter === 'me', items)
+    if (item) content = months(item, offsetDay, view) + content
   } else content = preview(page, id, items)
 
   return `<div class="shell${item ? ' folders' : ''}">

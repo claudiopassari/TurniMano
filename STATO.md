@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.13.0 · Profilo e preferenze**
+**Versione 0.14.0 · Pini e CTO su sei mesi**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -24,7 +24,18 @@ il responsabile può importare i tre profili nelle corrispondenti schede.
 I dati vuoti non cancellano quelli esistenti. Nessuna sincronizzazione
 automatica. Presidi in sola lettura nel profilo, gestiti dal reparto.
 Il ripristino del reparto di prova non cancella le preferenze personali.
-Restano da sviluppare lo scenario con 30 medici e i mesi multipli.
+
+TM-080 · Dalla home dei tre profili si entra nella prova con 30 medici
+e 70 richieste. Accesso diretto con ?demo=30. Archivio distinto dalla
+prova storica ?demo=20, ancora accessibile separatamente.
+Data simulata 8 gennaio 2027. Novembre e dicembre 2026 completati,
+gennaio pubblicato nella simulazione. Febbraio include le guardie
+della Direzione. L’8 febbraio confrontare il giorno libero richiesto
+da Villa con la guardia assegnata. L’8 marzo verificare le assenze al CTO.
+Aprile è in raccolta. I mesi si aprono dalle schede o dalle frecce.
+Il responsabile può simulare fasi indipendenti sui mesi futuri.
+L’indicatore non certifica la copertura e non invia o pubblica turni.
+Ripristina riporta allo stato iniziale solo la prova attiva.
 
 [Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
 Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici

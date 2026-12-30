@@ -1,6 +1,6 @@
 import { account, home } from '../database/account.js'
 import { doctor, selectRole } from './role.js'
-import { resetTrial } from '../database/registry.js'
+import { resetTrial, trialSize } from '../database/registry.js'
 import { escape as esc, icon } from './common.js'
 
 export function trialHeader(item) {
@@ -37,7 +37,7 @@ export function bindTrial(root, render) {
     dialog.setAttribute('aria-labelledby', 'resetTitle')
     dialog.innerHTML = `<h2 id="resetTitle">Ripristinare la demo?</h2>
       <p>Perderai le modifiche di prova su questo browser.
-        Ritroverai i 20 medici e le 40 richieste iniziali.
+        Ritroverai i ${trialSize} medici e i dati iniziali della prova.
         Gli altri reparti resteranno invariati.</p>
       <div role="alert"></div>
       <div class="line"><button class="light" autofocus>Annulla</button>
@@ -65,6 +65,6 @@ export function bindTrial(root, render) {
 export function trialError() {
   return `<main class="portal"><h1>Demo non disponibile</h1>
     <p>Controlla la connessione e il salvataggio dei dati nel browser.</p>
-    <a href="?demo=20${account ? '&account=' + account + '#entra' : ''}" class="primary">Riprova</a>
+    <a href="?demo=${trialSize}${account ? '&account=' + account + '#entra' : ''}" class="primary">Riprova</a>
     <a href="${home}">Torna ai miei reparti</a></main>`
 }

@@ -1,5 +1,5 @@
 // TM-075. Dati esclusivamente fittizi, ricreati a ogni ripristino.
-import { slots } from './agenda.js'
+import { slots, dayNumber, dayString } from './agenda.js'
 
 const january = n => '2027-01-' + String(n).padStart(2, '0')
 const people = [
@@ -119,7 +119,7 @@ function assignments(unit) {
   }
 }
 
-export function sample() {
+export function sample(size = 20) {
   const entity = 'asstgp'
   const sites = [{ id: 3, name: 'Pini', entity }, { id: 4, name: 'CTO', entity }]
   const unit = {
@@ -138,6 +138,56 @@ export function sample() {
     ],
     bookings: {}, leave: requests(), leavePolicy: { preferences: true }
   }
-  assignments(unit)
+  if (size === 30) populateMonths(unit)
+  else assignments(unit)
   return { sites, units: [unit], nextUnit: 4 }
+}
+
+function populateMonths(unit) {
+  unit.code = 'Demo 30'
+  const extra = ['Ferri Diego', 'Longo Elisa', 'Rizzo Sara', 'Testa Marco',
+    'Bruno Anna', 'Villa Fabio', 'Rosati Guido', 'Leone Silvia', 'Sanna Rita', 'Doria Luca']
+  unit.staff = people.concat(extra).map(doctor)
+  unit.phases = {
+    '2026-11': 7, '2026-12': 7, '2027-01': 7,
+    '2027-02': 5, '2027-03': 2, '2027-04': 1
+  }
+  for (const task of unit.tasks) {
+    Object.assign(task.rules[0], { start: '2026-11-01', end: '' })
+  }
+  for (const p of unit.staff) {
+    p.profile = p.id <= 25 ? 1 : 2
+    if (p.terms.length) p.terms[0].start = '2026-11-01'
+  }
+  // Il piano ricevuto di febbraio include solo le guardie istituzionali.
+  const start = dayNumber('2026-11-01')
+  for (let n = start; n < dayNumber('2027-03-01'); n++) {
+    const day = dayString(n)
+    const i = n - start
+    const received = day.startsWith('2027-02')
+    for (const slot of slots(unit, day)) {
+      if (received && slot.task !== 3) continue
+      const { site, from, to } = slot
+      const ids = slot.task === 1 ? [1 + i % 3, 1 + (i + 1) % 3]
+        : slot.task === 2 ? [0, 1, 2].map(j => 4 + (3 * i + j) % 22).concat(26 + i % 5)
+        : [received && day === '2027-02-08' ? 1 : 4 + (3 * i + 10) % 22]
+      unit.bookings[slot.key] = ids.map(person => ({
+        person, site, from, to, source: slot.task === 3 ? 'direzione' : 'reparto'
+      }))
+    }
+  }
+  unit.leave = requests().map(r => {
+    const shift = d => d.replace('2027-01', '2027-02')
+    return { ...r, days: r.days.map(shift), granted: r.granted.map(shift) }
+  })
+  for (let i = 0; i < 30; i++) {
+    const date = i < 3 ? '2027-03-08' : dayString(dayNumber('2027-03-01') + 2 * i)
+    unit.leave.push({
+      id: unit.leave.length + 1, person: i + 1, days: [date],
+      kind: i % 2 ? 'off' : 'holiday', level: 'Ordinaria', task: 0,
+      from: '', to: '', granted: [], status: 'pending', created: january(6),
+      history: [{ date: '2027-01-06T10:00:00Z', actor: 'Demo',
+        action: 'Situazione iniziale', status: 'pending' }]
+    })
+  }
 }

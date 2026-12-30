@@ -62,9 +62,9 @@ export function bindAccount(main) {
 
 export function personalHome(page, local) {
   if (page === 'profilo') return preferences()
-  const demo = `<a class="tryWard" href="?demo=20&account=${account}#entra">
+  const demo = `<a class="tryWard" href="?demo=30&account=${account}#entra">
     <i>${icon('calendar-days')}</i><span>Chirurgia della Mano
-    <small>Pini · CTO · ${account === 1 ? 'Responsabile' : 'Medico'} · Demo</small>
+    <small>Pini · CTO · 30 medici · ${account === 1 ? 'Responsabile' : 'Medico'} · Demo</small>
     </span>${icon('arrow-right')}</a>`
   const own = (account === 1 ? demo : '') + local
   return `<div class="myUnits ${localStorage.getItem(preference) === '1' ? 'compact' : ''}">

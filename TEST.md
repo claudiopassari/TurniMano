@@ -281,3 +281,17 @@ importazione e salvataggio in Personale, separazione dei profili e
 modalità scura, chiara e automatica con sistema scuro simulato.
 Restano da verificare altri motori, dispositivi fisici e contrasto completo.
 Superata anche la regressione tests/accounts.py sui tre account demo.
+
+## 0.14.0 · TM-080
+
+Prima dell’estensione sample(30) restituiva 20 persone. Con Node 24
+eseguire node tests/months.js. Verificati 30 codici univoci e tutti
+i medici presenti in ciascuno dei tre mesi completi. Nessuna carenza
+o incompatibilità segnalata dal controllo di copertura iniziale.
+Conflitti verificati l’8 febbraio e l’8 marzo. Superati i test JS esistenti.
+Con server locale eseguire python tests/months.py http://127.0.0.1:8781/.
+In Chromium Linux verificati cambio mese, persistenza della fase,
+separazione dei ruoli, desiderata in mesi distinti e ripristino.
+Larghezze emulate 320, 390 e 1280 px. Restano da verificare dispositivi
+fisici e altri motori. La rotazione fittizia non verifica norme o contratti.
+Superati anche accounts.py, preferences.py e trial.py per la demo storica.
