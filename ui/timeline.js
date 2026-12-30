@@ -16,9 +16,9 @@ export function bindTimeline(main, unit) {
     dialog.setAttribute('aria-labelledby', 'historyTitle')
     const options = list.map((v, i) => {
       const repeat = i && list[i - 1].stage === v.stage
-      const title = repeat && v.stage === 7 ? 'Variazione' : labels[v.stage]
+      const title = repeat && v.stage === labels.length - 1 ? 'Variazione' : labels[v.stage]
       const revision = v.revision ? ' · Rev. ' + v.revision : ''
-      return `<option value="${i}">${v.stage} · ${title}${revision}</option>`
+      return `<option value="${i}">${v.stage} · ${title}${v.sourceStage ? ' · ' + v.sourceStage : ''}${revision}</option>`
     })
     dialog.innerHTML = `<div class="line"><h2 id="historyTitle">${button.textContent}</h2>
       <button class="light" autofocus>Chiudi</button></div>

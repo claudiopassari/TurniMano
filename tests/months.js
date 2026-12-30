@@ -22,7 +22,7 @@ for (const month of ['2026-11', '2026-12', '2027-01']) {
     }
   }
   assert.equal(people.size, 30)
-  assert.equal(u.phases[month], 7)
+  assert.equal(u.phases[month], 6)
 }
 for (const m of ['02', '03', '04']) {
   assert.ok(u.leave.some(r => r.days[0].startsWith('2027-' + m)))

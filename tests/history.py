@@ -10,12 +10,12 @@ with sync_playwright() as driver:
     p.goto(sys.argv[1] + '?demo=30')
     p.click('#timeline')
     modal = p.locator('dialog.timeline')
-    expect(modal.locator('option')).to_have_count(7)
-    for i in range(7):
+    expect(modal.locator('option')).to_have_count(6)
+    for i in range(6):
         modal.locator('select').select_option(str(i))
         expect(modal.locator('[data-history-day]')).to_have_count(31)
         assert modal.evaluate('e => e.scrollWidth <= e.clientWidth')
-        if i in (0, 3):
+        if i in (0, 2):
             expect(modal.locator('.historyBody p b').first).to_contain_text('Conflitto')
     p.keyboard.press('Escape')
     switch(p, 1, 2)
@@ -41,8 +41,8 @@ with sync_playwright() as driver:
     p.locator('[data-remove]').first.click()
     expect(p.locator('#daily')).to_contain_text('Da coprire')
     p.click('#timeline')
-    expect(modal.locator('option')).to_have_count(8)
+    expect(modal.locator('option')).to_have_count(7)
     expect(modal).to_contain_text('Versione precedente')
     assert not p.page_errors()
-    print('Sette fasi, sola lettura, ruoli e persistenza OK')
+    print('Sei fasi, sola lettura, ruoli e persistenza OK')
     b.close()

@@ -1,3 +1,4 @@
+import { published as finalPhase } from '../database/phases.js'
 import { registry } from '../database/registry.js'
 import { bookings } from '../database/agenda.js'
 import { fullName } from '../database/people.js'
@@ -32,7 +33,7 @@ export function week(unit, start, mine, visible) {
     const n = start + i
     const dateValue = dateAt(n)
     const key = dateValue.getFullYear() + '-' + String(dateValue.getMonth()+1).padStart(2,'0')
-    const published = unit.phases[key] === 7
+    const published = unit.phases[key] === finalPhase
     const shifts = mine && !published ? [] : visible(unit,n,mine)
     const list = shifts.map(s => {
       const t = unit.tasks.find(t => t.id === s.task)

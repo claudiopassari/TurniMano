@@ -105,3 +105,5 @@ TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l�
 TM-086 · Quorum 0.18.1 sul ramo demo-prototipo. Pubblicazione su GitHub Pages nella sola cartella demo.
 
 TM-087 · Calendario annuale accessibile dal titolo e dalla scheda attiva. Stato mensile e ritorno dallo storico.
+
+TM-088 · Sei fasi mensili. Coordinamento durante la raccolta, tre tipi di desiderata e scelta delle attività da fare o evitare.

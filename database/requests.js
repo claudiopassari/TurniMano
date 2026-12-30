@@ -7,7 +7,7 @@ import { suitability, nearby } from './coverage.js'
 import { checkClock } from './activities.js'
 import {
   dates, effectiveDays, entries, live, official, policy, preference,
-  priority, types, touches, collisions
+  priority, requestTypes, touches, collisions
 } from './availability.js'
 
 export const states = {
@@ -36,11 +36,12 @@ function limitCheck(unit, r) {
 export function prepare(unit, data) {
   const { person, kind, start, end, weekdays, level } = data
   ensure(staff(unit).some(p => p.id === person), 'Scegli un medico.')
-  ensure(Object.hasOwn(types, kind) && priority.includes(level), 'Verifica il tipo.')
+  ensure(Object.hasOwn(requestTypes(unit), kind), 'Tipo di richiesta non disponibile.')
+  ensure(priority.includes(level), 'Verifica la priorità.')
   const pref = preference(kind)
   if (pref) {
     ensure(policy(unit).preferences, 'Preferenze disattivate nel reparto.')
-    ensure(data.task === 0 || unit.tasks?.some(t => t.id === data.task), 'Seleziona un’attività.')
+    ensure((!unit.posts && data.task === 0) || unit.tasks?.some(t => t.id === data.task), 'Seleziona un’attività.')
   }
   const task = pref ? data.task : 0
   const timed = kind !== 'holiday' && (data.from || data.to ||
@@ -156,6 +157,26 @@ function accept(r, days, actor) {
   r.granted = r.days.filter(d => days.includes(d))
   r.status = official.includes(r.kind) ? 'agreed' : 'approved'
   log(r, 'Accoglimento', actor)
+}
+
+// Inversione esplicita della preferenza con un solo salvataggio.
+// Se la nuova scelta è incompatibile, la richiesta precedente resta intatta.
+export function changePreference(id, number, data) {
+  return editUnit(id, unit => {
+    const current = entries(unit).find(r => r.id === number)
+    ensure(current?.status === 'pending' && preference(current.kind) &&
+      preference(data.kind) && current.kind !== data.kind &&
+      current.person === data.person && current.task === data.task &&
+      staff(unit).some(p => p.mine && p.id === data.person) &&
+      current.days.length === 1 && current.days[0] === data.start &&
+      !current.from && !data.from, 'Preferenza non modificabile.')
+    const other = entries(unit).filter(r => r !== current)
+    const next = prepare({...unit, leave:other}, data)
+    current.kind = next.kind
+    current.level = next.level
+    log(current, requestTypes(unit)[next.kind], 'Medico')
+    return 'Preferenza aggiornata'
+  })
 }
 
 export function submitRequest(id, data, personal = false) {

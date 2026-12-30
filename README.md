@@ -1,4 +1,4 @@
-# Quorum · 0.19.0
+# Quorum · 0.20.0
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/demo/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
@@ -9,7 +9,18 @@ Scegli Andrea Villa per entrare come responsabile, Marta Riva o Luca Conti come 
 Apri Chirurgia della Mano. Cambia account conserva la data selezionata.
 Il pulsante Calendario apre i dodici mesi e il loro avanzamento.
 Scegli un mese per aprirne la fase corrente. Le fasi precedenti sono consultabili
-in sola lettura. Torna alla fase corrente con il collegamento sotto i sette numeri.
+in sola lettura. Torna alla fase corrente con il collegamento sotto i sei numeri.
+
+Nella prima fase scegli Ferie, Indisponibilità o Attività. Per un'attività
+scegli anche «Voglio fare» o «Voglio evitare». Tocca il giorno per inviare.
+Per cambiare una preferenza giornaliera in attesa, scegli il verso opposto
+e tocca di nuovo il giorno. Ripetere la stessa scelta ritira la richiesta.
+La priorità è indicativa.
+
+Per provare una criticità usa lo stesso browser. Il 12 aprile 2027 inserisci
+Ferie come Marta Riva. Passa a Luca Conti e inserisci Indisponibilità
+per lo stesso giorno. Apri Criticità da risolvere e cerca il 12 aprile.
+Puoi ritirare la richiesta o chiedere l'intervento del responsabile.
 
 Le 30 persone sono fittizie. I dati della prova restano nel browser.
 Il nome del repository e gli identificatori di archiviazione restano invariati.

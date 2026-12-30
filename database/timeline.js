@@ -4,9 +4,8 @@ import { outcome } from './requests.js'
 import { review } from './review.js'
 import { fullName } from './people.js'
 
-export const labels = ['Da programmare', 'Desiderata originali', 'Coordinamento',
-  'Consegna alla Direzione', 'Turni ricevuti', 'Riconciliazione',
-  'Assegnazioni interne', 'Pubblicazione']
+import { mergeCollection } from './phases.js'
+export { stages as labels } from './phases.js'
 
 // Solo dati di calendario. Nessuna copia di foto, contatti o matricole.
 function capture(state, u, month) {
@@ -50,33 +49,35 @@ function example(u, final, stage, month) {
       !shifts.some(s => s.day === r.day && s.person === 1))?.day
     if (day) {
       for (const person of [1, 2]) {
-        if (person === 2 && stage > 2) continue
+        if (person === 2 && stage > 1) continue
         const status = stage === 1 ? 'Conflitto al CTO' :
-          person === 2 ? 'Ritirato per coprire la sala' : 'Concordato'
+          'Concordate'
         rows.push({ day, person, name: fullName(u.staff.find(p => p.id === person)),
-          kind: 'wish', alert: stage === 1, text: 'Giorno libero · ' + status })
+          kind: 'wish', alert: stage === 1, text: 'Ferie · ' + status })
       }
     }
     const [a, b] = guards
     rows.push({ day: a.day, person: b.person, name: b.name, kind: 'wish',
-      alert: stage === 4, text: 'Riposo notturno' +
-        (stage === 4 ? ' · Guardia incompatibile' : stage >= 5 ? ' · Scambio risolto' : '') })
-    if (stage === 4) {
+      alert: stage === 3, text: 'Preferisco evitare · Guardia notturna' +
+        (stage === 3 ? ' · Guardia incompatibile' : stage >= 4 ? ' · Scambio risolto' : '') })
+    if (stage === 3) {
       rows.push({ ...a, person: b.person, name: b.name, alert: true },
         { ...b, person: a.person, name: a.name }, ...guards.slice(2))
-    } else if (stage >= 5) rows.push(...(stage >= 6 ? shifts : guards))
+    } else if (stage >= 4) rows.push(...(stage >= 5 ? shifts : guards))
   } else {
     rows.push(...wishes.map(r => stage === 1
       ? { ...r, text: r.text.split(' · ')[0] + ' · Richiesta' } : r))
-    if (stage >= 4) rows.push(...guards)
-    if (stage >= 6) rows.push(...shifts.filter(r => r.kind !== 'direzione'))
+    if (stage >= 3) rows.push(...guards)
+    if (stage >= 5) rows.push(...shifts.filter(r => r.kind !== 'direzione'))
   }
   return rows.sort((a, b) => a.day.localeCompare(b.day))
 }
 
 export function seedHistory(state) {
   const u = state.units[0]
-  if (!u?.phases || u.timeline) return
+  if (!u?.phases) return
+  mergeCollection(u)
+  if (u.timeline) return
   u.timeline = {}
   for (const [month, phase] of Object.entries(u.phases)) {
     const rows = capture(state, u, month)

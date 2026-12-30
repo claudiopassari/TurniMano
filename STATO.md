@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.19.0 · Quorum**
+**Versione 0.20.0 · Quorum**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -114,3 +114,11 @@ Il pulsante Calendario e la scheda attiva aprono il menu annuale.
 Selezionando il mese si torna alla fase più avanzata. Lo storico e i mesi
 passati senza archivio sono in sola lettura. Il primo desiderata porta
 un mese da programmare alla raccolta. Anteprima con dati simulati.
+
+TM-088 · Quorum 0.20.0 sul ramo demo-prototipo.
+Le fasi passano da sette a sei. Desiderata e coordinamento avvengono insieme.
+Le versioni precedenti di richieste e accordi restano nello storico.
+Nella prova da 30 medici si possono inserire Ferie, Indisponibilità
+e preferenze sulle singole attività. Le priorità sono indicative.
+Un punto esclamativo segnala i giorni a rischio di scopertura.
+L'avviso non blocca l'invio. I dati e le notifiche restano locali.

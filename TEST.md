@@ -336,3 +336,14 @@ lo stato dei dodici mesi, il cambio anno, i mesi senza archivio, il ritorno
 alla fase più avanzata e il primo desiderata in un mese nuovo.
 Prove Chromium sulle viste medico e responsabile. Larghezze simulate
 da 320 a 1280 px. Controllo visivo sui temi chiaro e scuro.
+
+## 0.20.0 · TM-088
+
+- Node · Superati i nove script JavaScript. `tests/cycle88.js` verifica
+  il passaggio da sette a sei fasi, la conservazione dello storico,
+  le priorità e i tipi di richiesta ammessi.
+- Chromium · `tests/cycle88.py` verifica i tre pulsanti, l'inversione
+  di una preferenza, il salvataggio, il modulo avanzato e il 12 aprile
+  con Riva e Conti. L'avviso compare per entrambi e sparisce dopo il ritiro.
+- Superati anche months, history, calendar87, posts, switch, quorum
+  e calendar83. Larghezze simulate da 320 a 1280 px.

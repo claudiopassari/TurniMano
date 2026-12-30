@@ -1,3 +1,4 @@
+import { published as finalPhase, received } from '../database/phases.js'
 import { alerts, deadline } from './coordination.js'
 import { siteFilter, week } from './agenda.js'
 import { colleagues } from './colleagues.js'
@@ -107,7 +108,7 @@ function calendar(id, day, mine, all, footer = '') {
     return `<a href="#${path(n)}" ${selected} aria-label="${label}">
       ${number}${count ? '<em></em>' : ''}${mark?.badge || ''}</a>`
   }
-  const published = item?.phases?.[dateKey(day).slice(0, 7)] === 7
+  const published = item?.phases?.[dateKey(day).slice(0, 7)] === finalPhase
   const note = published ? 'Punto · Turni pubblicati nella simulazione' : item ? 'Punto · Fasce in bozza' : 'Punto verde · Turni pubblicati'
   const legend = item && !mine ? `<small>Numero · Desiderata &nbsp;
     <b>!</b> Conflitto &nbsp; <b>?</b> Da verificare &nbsp; ✓ Valutate</small>` : ''
@@ -189,20 +190,20 @@ export function ward(page, id, offset, filter) {
     if (item?.phases) {
       const state = monthState(item, offsetDay, filter)
       const { phase, selected, footer } = state
-      if (!phase || selected < phase || (doctor && phase > 1 && phase < 7)) {
+      if (!phase || selected < phase || (doctor && phase > 1 && phase < finalPhase)) {
         content = snapshot(item, offsetDay, state)
       } else if (phase === 1) {
         content = wishPage(item, offsetDay, footer)
       } else {
         content = calendar(id, offsetDay, doctor, items, footer)
       }
-      const agenda = selected === phase && (phase === 7 || !doctor && phase >= 4)
+      const agenda = selected === phase && (phase === finalPhase || !doctor && phase >= received)
       if (agenda) content += week(item, offsetDay, doctor, visibleSlots)
       content = `<div class="cycle"><div class="line">
         ${agenda ? siteFilter(item) : ''}
         <a id="today" href="#${id}/calendario/0">Oggi</a></div>
         ${phase > 0 && selected === phase ? `<div id="issues" aria-live="polite">${alerts(item)}</div>` : ''}
-        ${content}${selected === phase && phase >= 1 && phase <= 2 ? deadline(item,state.key) : ''}
+        ${content}${selected === phase && phase === 1 ? deadline(item,state.key) : ''}
         ${months(item, offsetDay, state)}</div>`
     } else {
       content = item && filter === 'desiderata' ? wishPage(item, offsetDay)

@@ -51,7 +51,7 @@ export function alerts(u) {
   const days = new Set()
   for (const r of entries(u)) {
     if (!live(r) || preference(r.kind) || (doctor && r.person !== me?.id)) continue
-    for (const d of effectiveDays(r)) if ((u.phases[d.slice(0,7)] || 1) <= 2) days.add(d)
+    for (const d of effectiveDays(r)) if ((u.phases[d.slice(0,7)] || 1) === 1) days.add(d)
   }
   const lines = []
   for (const day of [...days].sort()) {
@@ -77,7 +77,7 @@ export function alerts(u) {
     const cards = doctor ? `<small>${colleagues}</small><div class="line">${contact}${withdraw}</div>`
       : names.map(p => `<div><b>${esc(fullName(p))}</b>${workload(u,p.id,day)}</div>`).join('') +
         link(u.id + '/richieste/reparto/' + day,'Valuta richieste')
-    lines.push(`<article><b>${day.split('-').reverse().join('/')} · ${where}</b>
+    lines.push(`<article data-conflict-day="${day}"><b>${day.split('-').reverse().join('/')} · ${where}</b>
       <small>Copertura a rischio se si accolgono tutte le richieste.</small>
       ${cards}${action}</article>`)
   }

@@ -357,7 +357,7 @@ body:has(#yearMenu[open]) { overflow: hidden }
   background: var(--edge); border-radius: 6px; overflow: hidden;
   --bar: #4589b5;
 }
-.periods [data-stage="7"] progress { --bar: var(--green) }
+.periods [data-stage="6"] progress { --bar: var(--green) }
 .periods progress::-webkit-progress-bar { background: var(--edge) }
 .periods progress::-webkit-progress-value { background: var(--bar) }
 .periods progress::-moz-progress-bar { background: var(--bar) }
@@ -374,7 +374,7 @@ body:has(#yearMenu[open]) { overflow: hidden }
 }
 .steps83 {
   display: grid;
-  grid-template-columns: repeat(7,minmax(0,1fr));
+  grid-template-columns: repeat(6,minmax(0,1fr));
   gap: 3px;
   border-top: 1px solid var(--edge);
   margin: 12px 0 6px;
