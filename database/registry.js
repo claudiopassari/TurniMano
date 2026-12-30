@@ -66,6 +66,10 @@ export function transaction(change) {
     }
     read.onsuccess = () => {
       state = read.result || initial()
+      // Ricalcola il profilo per questa finestra anche prima delle scritture.
+      if (trial) {
+        for (const p of state.units[0].staff) p.mine = p.id === (account || 1)
+      }
       // Riserva i reparti demo e non riciclare mai gli ID eliminati.
       state.nextUnit ??= Math.max(2, ...state.units.map(u => u.id)) + 1
       // Migrazione 0.4. I due codici di esempio restano riservati.

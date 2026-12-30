@@ -1,13 +1,8 @@
-import { trial, trialSize } from '../database/registry.js'
+import { account } from '../database/account.js'
+import { trial } from '../database/registry.js'
 
-// Preferenza della singola scheda demo, senza effetti sui reparti locali.
-const key = 'turnimano.demo.role.' + trialSize
-export let doctor = trial && sessionStorage.getItem(key) === 'medico'
-
-export function selectRole(value) {
-  doctor = value === 'medico'
-  sessionStorage.setItem(key, value)
-}
+// Nel reparto condiviso Villa è responsabile. I reparti creati restano gestionali.
+export const doctor = trial && account > 1
 
 export function personalPath(path) {
   const [, page, offset, view] = path.split('/')

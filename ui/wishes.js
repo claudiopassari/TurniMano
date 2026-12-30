@@ -1,6 +1,6 @@
 import { doctorPicker, bindPicker } from './doctor-picker.js'
 import { dayNumber } from '../database/agenda.js'
-import { unit } from '../database/registry.js'
+import { unit, trial } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
 import { chooseProfile, onDate } from '../database/review.js'
 import { decide, outcome, submitRequest, risks } from '../database/requests.js'
@@ -185,6 +185,13 @@ export function bindWishes(main, u, render) {
       return
     }
     if (!date) return
+    if (trial) {
+      const offset = dayNumber(date) - dayNumber(dateKey(0))
+      root.dataset.offset = offset
+      for (const tab of main.querySelectorAll('.calendarTabs a')) {
+        tab.hash = tab.hash.replace(/calendario\/-?\d+/, 'calendario/' + offset)
+      }
+    }
     if (!brush.kind) {
       const rows = onDate(unit(u.id), date, me.id)
       note.textContent = rows.map(r => labels[r.kind][0] + ' · ' + outcome(r))
@@ -210,7 +217,7 @@ export function bindWishes(main, u, render) {
       if (!root.isConnected) return
       const offset = dayNumber(date) - dayNumber(dateKey(0))
       const view = main.querySelector('.calendarTabs a.current + a')
-      view.href = '#' + u.id + '/calendario/' + offset
+      if (!trial) view.href = '#' + u.id + '/calendario/' + offset
       const updated = unit(u.id)
       paint(root, updated, me.id)
       note.textContent = shortDate(date) + ' · ' + result

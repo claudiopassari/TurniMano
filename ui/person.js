@@ -32,7 +32,7 @@ function details(unit, p) {
       <input type="checkbox" name="confirmName">
       Ho verificato l’omonimia. È una persona diversa.</label>
     <details id="contacts"><summary>Recapiti, profilo e foto</summary>
-      <label class="tick"><input name="mine" type="checkbox"
+      <label class="tick"><input name="mine" type="checkbox" ${trial ? 'disabled' : ''}
         ${p.mine ? 'checked' : ''}>Collega al mio profilo demo</label>
       <div class="pair">
         ${input('Titolo', 'title', p.title, 'maxlength="30"')}

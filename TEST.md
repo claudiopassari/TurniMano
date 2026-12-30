@@ -304,3 +304,13 @@ persistenza di marzo e confronto dopo rimozione di un incarico superati.
 Superati tests/months.py e i test JS con Node 24, incluso tests/history.js
 per immutabilità delle versioni passate, ricostruzioni e assenza di doppioni.
 Non provato su dispositivo fisico.
+
+## 0.16.0 · TM-082
+
+Avviare il server locale e lanciare python tests/switch.py http://127.0.0.1:8781/.
+Prima erano presenti due pulsanti ruolo e un selettore di medico. Ora il
+cambio offre solo i due account alternativi. Chromium Linux, 320 px,
+verificati giorno del calendario, ultima data toccata nei desiderata e
+richiesta salvata visibile soltanto al medico corretto nella vista personale.
+Superati anche roles.py (390 e 1280 px), months.py, history.py, accounts.py
+e trial.py. Test JS months e history superati. Nessun dispositivo fisico.

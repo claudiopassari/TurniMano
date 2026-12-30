@@ -7,7 +7,7 @@ import { icon, link, panel } from './common.js'
 
 const preference = 'turnimano.compact.' + account
 
-function badge(id) {
+export function badge(id) {
   const { first, last, photo } = personal(id)
   const name = esc(first + ' ' + last)
   const avatar = photo ? `<img class="portrait" src="${photo}" alt="">`

@@ -1,10 +1,10 @@
 """TM-075. Dati di prova, profili, ripristino e isolamento fra archivi."""
 import sys
+from switch import switch
 from playwright.sync_api import sync_playwright, expect
 from activities import nav
 from personnel import department, layout
 from matrix import add
-from wishes import profile
 
 
 def opening(page):
@@ -41,7 +41,7 @@ def cases(page):
 
 def edit(page):
     opening(page)
-    profile(page, 2)
+    switch(page, 1, 2)
     page.locator('.calendarTabs a').first.click()
     date = page.locator('[data-date="2027-01-26"]')
     page.click('[data-kind=holiday]')
@@ -50,10 +50,13 @@ def edit(page):
     page.reload()
     expect(date).to_have_attribute('data-tint', 'holiday')
     expect(page.locator('[data-profile="2"]')).to_contain_text('Riva')
+    switch(page, 2, 1)
     page.click('#restart')
     page.click('dialog .light')
     expect(page.locator('dialog')).to_have_count(0)
+    switch(page, 1, 2)
     expect(date).to_have_attribute('data-tint', 'holiday')
+    switch(page, 2, 1)
     print('Cambio medico, salvataggio e annullamento OK')
 
 
@@ -66,7 +69,7 @@ def isolation(page, url):
     edit(page)
     other = page.context.new_page()
     other.goto(url + '?demo=20')
-    expect(other.locator('[data-profile="2"]')).to_be_visible()
+    expect(other.locator('[data-profile="1"]')).to_be_visible()
     page.click('#restart')
     page.click('dialog .danger')
     opening(page)

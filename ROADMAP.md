@@ -78,3 +78,4 @@ Ogni nuova funzione richiede confronto e PROCEDI prima dello sviluppo.
 - TM-080 · Scenario Pini–CTO con 30 medici, sei mesi e fasi simulate indipendenti.
 - TM-079 · Profilo personale, matricola per struttura, foto, temi e importazione esplicita.
 - TM-081 · Storico di sola lettura per mese, fase, ruolo e revisione.
+- TM-082 · Cambio tra account dimostrativi e ruolo determinato dal reparto.

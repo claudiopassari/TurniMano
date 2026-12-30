@@ -279,3 +279,28 @@ dialog.timeline {
 .historyBody p { padding: 8px; border-left: 4px solid var(--green); overflow-wrap: anywhere }
 .historyBody p b { color: #a33048 }
 [data-theme=dark] .historyBody p b { color: #ffbcca }
+
+.trial > div { flex-wrap: wrap; gap: 10px }
+.trial .signedProfile { margin: 0; padding: 6px 10px; font-size: 15px }
+.signedProfile small { font-size: 12px }
+.accountMenu {
+  width: min(94%, 430px);
+  padding: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+.accountMenu .line { justify-content: space-between; margin: 0 }
+.accountMenu h2 { font-size: 18px; margin: 0 }
+.accountMenu .identity { margin: 12px 0 0; padding: 12px; border: 1px solid var(--edge) }
+.accountMenu .identity:hover { border-color: var(--green) }
+@media (max-width: 960px) {
+  .trial .brand { width: 100% }
+  .trial .signedProfile { margin-right: auto }
+}
+@media (max-width: 620px) {
+  .trial > div { gap: 4px; justify-content: space-between }
+  .trial .signedProfile { width: 100% }
+  .trial #switchAccount { margin-left: auto }
+}

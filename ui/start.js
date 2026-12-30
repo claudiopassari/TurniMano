@@ -3,10 +3,8 @@ import { personal } from '../database/personal.js'
 import { applyTheme } from './preferences.js'
 import { account } from '../database/account.js'
 import { bindAccount } from './accounts.js'
-import { doctor, personalPath, selectRole } from './role.js'
+import { doctor, personalPath } from './role.js'
 import { trialHeader, bindTrial, trialError } from './trial.js'
-import { bindPicker } from './doctor-picker.js'
-import { chooseProfile } from '../database/review.js'
 import { bindWishes, resetBrush } from './wishes.js'
 import { bindRequests } from './requests.js'
 import { bindActivities } from './activities.js'
@@ -31,7 +29,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>TurniMano', '', 'brand')
-  let tools = '<small>Demo · v0.15.0</small>'
+  let tools = '<small>Demo · v0.16.0</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]
@@ -99,7 +97,7 @@ function render() {
   root.innerHTML = '<a class="skip" href="#main">Vai al contenuto</a>' + view
   const main = root.querySelector('main')
   if (trial) {
-    bindTrial(root, render)
+    bindTrial(root, page, day, filter)
     bindMonths(main, item, render)
   }
   else bindAccount(main)
@@ -130,10 +128,6 @@ function render() {
     resetBrush()
     if (item && page === 'calendario') {
       bindPlanning(main, item, render)
-      if (trial) bindPicker(main, item, async person => {
-        await chooseProfile(id, person)
-        if (main.isConnected) render()
-      })
     }
   }
   if (item && ['personale', 'oggi'].includes(page)) bindStaff(main, item, day)
@@ -153,10 +147,6 @@ async function start() {
   try {
     await connect()
     if (trial && account && location.hash === '#entra') {
-      selectRole(account === 1 ? 'responsabile' : 'medico')
-      if (!unit(3)?.staff.some(p => p.mine && p.id === account)) {
-        await chooseProfile(3, account)
-      }
       history.replaceState(null, '', '#3/calendario/0')
     }
   } catch {

@@ -1,5 +1,6 @@
 """TM-081 · Calendario storico di reparto e personale."""
 import sys
+from switch import switch
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as driver:
@@ -16,13 +17,13 @@ with sync_playwright() as driver:
         if i in (0, 3):
             expect(modal.locator('.historyBody p b').first).to_contain_text('Conflitto')
     p.keyboard.press('Escape')
-    p.click('[data-role=medico]')
+    switch(p, 1, 2)
     p.click('#timeline')
     modal.locator('select').select_option('0')
     expect(modal.locator('p strong')).to_have_count(1)
-    expect(modal).not_to_contain_text('Riva')
+    expect(modal).not_to_contain_text('Villa')
     p.keyboard.press('Escape')
-    p.click('[data-role=responsabile]')
+    switch(p, 2, 1)
     p.click('[data-month-key="2027-03"]')
     p.select_option('#phase select', '3')
     p.click('#phase button')

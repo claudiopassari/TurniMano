@@ -4,17 +4,16 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.15.0 · Storico mensile interattivo**
+**Versione 0.16.0 · Cambio account rapido**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
-e aprire http://127.0.0.1:8781/?demo=20. Il selettore Medico / Responsabile
-cambia la vista nella scheda del browser. Nessuna autenticazione reale.
+e aprire http://127.0.0.1:8781/?demo=20. Il selettore di ruolo è stato sostituito in TM-082. Nessuna autenticazione reale.
 TM-078 · Aprire http://127.0.0.1:8781/ per iniziare dall’accesso.
 Google ed email sono simulati. Villa, Riva e Conti condividono la prova
 Pini–CTO. Villa conserva i reparti locali precedenti. Gli altri due profili
 hanno archivi locali separati per i reparti creati in due passaggi.
-La scelta di un ruolo nella prova non modifica la titolarità dei reparti.
+Il cambio di account lascia invariata la titolarità dei reparti.
 Usare una scheda alla volta per la simulazione. Solo dati fittizi.
 TM-079 · Dalla home aprire il proprio nome. Foto, recapiti, matricole
 per ente e tema sono salvati per account in localStorage. Usare dati fittizi.
@@ -43,6 +42,13 @@ Le versioni precedenti alla prova e le fasi saltate sono ricostruzioni
 dimostrative. Le revisioni successive registrano i dati di calendario
 nel browser. Δ evidenzia modifiche rispetto alla stessa fase.
 Ripristina azzera anche lo storico della prova selezionata.
+
+TM-082 · Cambia account accanto a Esci mostra i due profili alternativi.
+Nel reparto condiviso Villa è responsabile, Riva e Conti sono medici.
+Le prove dirette senza account partono da Villa. Il cambio conserva la data,
+le modifiche salvate e la vista Desiderata. Le pagine riservate rimandano
+al calendario personale. Ripristina è disponibile solo al responsabile.
+Non sono credenziali reali o controlli di accesso lato server.
 
 [Demo pubblicata del ramo principale](https://claudiopassari.github.io/TurniMano/?demo=20).
 Il calendario parte dall'8 gennaio 2027. Mostra le richieste di 20 medici

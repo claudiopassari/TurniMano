@@ -1,5 +1,6 @@
 """TM-080 · Navigazione e fasi indipendenti nella demo da 30."""
 import sys
+from switch import switch
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as driver:
@@ -19,7 +20,7 @@ with sync_playwright() as driver:
     p.reload()
     expect(p.locator('[data-month-key="2027-02"]')).to_contain_text('5/7')
     expect(p.locator('.periods [aria-current]')).to_contain_text('3/7')
-    p.click('[data-role=medico]')
+    switch(p, 1, 2)
     expect(p.locator('#phase')).to_have_count(0)
     p.click('.calendarTabs a:first-child')
     p.click('[data-month-key="2027-04"]')
@@ -27,11 +28,11 @@ with sync_playwright() as driver:
     p.click('[data-date="2027-04-15"]')
     expect(p.locator('[data-date="2027-04-15"]')).to_have_attribute('data-tint', 'holiday')
     p.click('[data-month-key="2027-03"]')
-    expect(p.locator('[data-date="2027-03-08"]')).to_have_attribute('data-tint', 'holiday')
+    expect(p.locator('[data-date="2027-03-08"]')).to_have_attribute('data-tint', 'off')
     for width in [320, 390, 1280]:
         p.set_viewport_size({'width': width, 'height': 844})
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    p.click('[data-role=responsabile]')
+    switch(p, 2, 1)
     p.click('nav:visible a[href$="/personale"]')
     expect(p.locator('.member')).to_have_count(30)
     p.click('#restart')
