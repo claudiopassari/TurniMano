@@ -8,9 +8,7 @@ import { doctor } from './role.js'
 import { monthGrid } from './month.js'
 import { format, icon, escape as esc } from './common.js'
 
-const stages = ['Da programmare', 'Raccolta desiderata', 'Coordinamento',
-  'Attesa Direzione', 'Turni ricevuti', 'Riconciliazione',
-  'Assegnazioni interne', 'Pubblicato']
+import { stages, published } from '../database/phases.js'
 
 const missingArchive = (unit, key) =>
   key < today().slice(0,7) && !unit.phases[key]
@@ -25,13 +23,13 @@ function yearCards(unit, selected, year) {
     const step = unit.phases[key] || 0
     const empty = missingArchive(unit, key)
     const status = empty ? 'Nessun dato' :
-      step === 7 && key < current ? 'Completato' : stages[step]
+      step === published && key < current ? 'Completato' : stages[step]
     const path = unit.id + '/calendario/' + (key === current ? 0 : n)
-    const progress = step === 7 ? '100%' : step + '/7'
+    const progress = step === published ? '100%' : step + '/' + published
     return `<a href="#${path}" data-month-key="${key}" data-stage="${step}"
       ${key === selected ? 'aria-current="true"' : ''}>
       <span><strong>${label}</strong><b>${empty ? '—' : progress}</b></span>
-      <progress aria-label="Fase di ${label}" max="7" value="${step}"></progress>
+      <progress aria-label="Fase di ${label}" max="${published}" value="${step}"></progress>
       <small>${status}</small></a>`
   })
   return cards.join('')
@@ -43,9 +41,9 @@ export function monthState(unit, offset, filter) {
     return { key, phase: 0, selected: 0, footer: '<small>Nessun dato in archivio</small>' }
   }
   const phase = unit.phases[key] || 1
-  const requested = /^fase[1-7]$/.test(filter) ? Number(filter.at(-1)) : phase
+  const requested = /^fase[1-6]$/.test(filter) ? Number(filter.at(-1)) : phase
   const selected = Math.min(requested, phase)
-  const title = phase === 7 && doctor ? 'I miei turni' : stages[phase]
+  const title = phase === published && doctor ? 'I miei turni' : stages[phase]
   const steps = stages.slice(1).map((text, index) => {
     const n = index + 1
     const name = n === phase ? title : text
@@ -56,7 +54,7 @@ export function monthState(unit, offset, filter) {
       ${n === selected ? 'aria-current="step"' : ''}>${n}</a>`
   })
   const footer = `<div class="steps83" role="group" aria-label="Fasi del mese">
-    ${steps.join('')}</div><strong>Fase ${selected} di 7 · ${selected === phase ? title : stages[selected]}</strong>
+    ${steps.join('')}</div><strong>Fase ${selected} di ${published} · ${selected === phase ? title : stages[selected]}</strong>
     ${selected < phase ? `<div class="historyHint"><small>Storico · Sola lettura</small>
       <a id="latestPhase" href="#${unit.id}/calendario/${offset}">
       Torna alla fase ${phase}${icon('chevron-right')}</a></div>` : ''}`
@@ -94,7 +92,7 @@ export function months(unit, offset, state) {
   const selected = state.key
   const current = today().slice(0, 7)
   const phase = unit.phases[selected] || 0
-  const options = stages.slice(0, 7).map((text, i) =>
+  const options = stages.slice(0, published).map((text, i) =>
     `<option value="${i}" ${phase === i ? 'selected' : ''}>${i} · ${text}</option>`)
   const controls = !doctor && selected > current && state.selected === state.phase ? `
     <form id="phase" data-period="${selected}">
@@ -177,7 +175,7 @@ export function bindMonths(main, unit, render) {
     event.preventDefault()
     const phase = Number(form.elements.stage.value)
     const month = form.dataset.period
-    if (!Number.isInteger(phase) || phase < 0 || phase > 6) return
+    if (!Number.isInteger(phase) || phase < 0 || phase >= published) return
     form.inert = true
     try {
       await editUnit(unit.id, u => { u.phases[month] = phase })

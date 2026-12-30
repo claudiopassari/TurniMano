@@ -152,9 +152,10 @@ function populateMonths(unit) {
   const extra = ['Ferri Diego', 'Longo Elisa', 'Rizzo Sara', 'Testa Marco',
     'Bruno Anna', 'Villa Fabio', 'Rosati Guido', 'Leone Silvia', 'Sanna Rita', 'Doria Luca']
   unit.staff = people.concat(extra).map(doctor)
+  unit.cycleVersion = 2
   unit.phases = {
-    '2026-11': 7, '2026-12': 7, '2027-01': 7,
-    '2027-02': 5, '2027-03': 2, '2027-04': 1
+    '2026-11': 6, '2026-12': 6, '2027-01': 6,
+    '2027-02': 4, '2027-03': 1, '2027-04': 1
   }
   for (const p of unit.staff) {
     if (p.id <= 6) {
@@ -189,6 +190,7 @@ function populateMonths(unit) {
     }
   }
   unit.leave = requests().map(r => {
+    if (['off','permit','recovery'].includes(r.kind)) r.kind = 'unavailable'
     const shift = d => d.replace('2027-01', '2027-02')
     return { ...r, days: r.days.map(shift), granted: r.granted.map(shift) }
   })
@@ -196,7 +198,7 @@ function populateMonths(unit) {
     const date = i < 3 ? '2027-03-08' : dayString(dayNumber('2027-03-01') + 2 * i)
     unit.leave.push({
       id: unit.leave.length + 1, person: i + 1, days: [date],
-      kind: i % 2 ? 'off' : 'holiday', level: 'Ordinaria', task: 0,
+      kind: i % 2 ? 'unavailable' : 'holiday', level: 'Ordinaria', task: 0,
       from: '', to: '', granted: [], status: 'pending', created: january(6),
       history: [{ date: '2027-01-06T10:00:00Z', actor: 'Demo',
         action: 'Situazione iniziale', status: 'pending' }]

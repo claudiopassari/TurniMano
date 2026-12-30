@@ -1,7 +1,7 @@
 import { today } from '../database/registry.js'
 import { fullName, staff } from '../database/people.js'
 import {
-  colleagues, policy, preference, priority, types
+  colleagues, policy, preference, priority, requestTypes
 } from '../database/availability.js'
 import { prepare, risks } from '../database/requests.js'
 import { escape as esc } from './common.js'
@@ -15,8 +15,9 @@ export function requestForm(unit, me, day) {
   const people = staff(unit).map(p => [p.id, fullName(p) + ' · ' + p.code])
   people.sort((a, b) => a[1].localeCompare(b[1], 'it'))
   if (people.length > 1) people.unshift(['', 'Scegli un medico'])
-  const options = Object.entries(types).filter(([k]) =>
-    !preference(k) || policy(unit).preferences)
+  const options = Object.entries(requestTypes(unit)).filter(([k]) =>
+    !preference(k) || (!unit.posts && policy(unit).preferences))
+  if (unit.posts && policy(unit).preferences) options.push(['activity', 'Attività'])
   const tasks = unit.tasks?.map(t => [t.id, t.name]) || []
   const picker = select('Medico', 'doctor', people)
   const name = me ? `<strong>${esc(fullName(me))}</strong>` : picker
@@ -33,6 +34,9 @@ export function requestForm(unit, me, day) {
       <div id="targetTask" hidden>
         ${tasks.length ? select('Attività', 'task', tasks) :
           '<small>Configura prima un’attività.</small>'}
+        ${unit.posts ? select('Preferenza', 'way', [
+          ['prefer', 'Voglio fare'], ['avoid', 'Voglio evitare']
+        ]) : ''}
       </div>
       <div class="requestChecks">
         ${tick('period', 1, 'Più giorni', false)}
@@ -61,9 +65,13 @@ export function requestForm(unit, me, day) {
     </form></section>`
 }
 
+function selectedKind(fields) {
+  return fields.kind.value === 'activity' ? fields.way.value : fields.kind.value
+}
+
 export function readRequest(form, me) {
   const get = name => value(form, name)
-  const kind = get('kind')
+  const kind = selectedKind(form.elements)
   const timed = !form.querySelector('#requestTimes').hidden
   const range = form.elements.period.checked
   return {
@@ -89,7 +97,7 @@ function otherRequests(unit, me, day) {
 export function bindRequestForm(form, unit, me) {
   const fields = form.elements
   function update(event) {
-    const kind = fields.kind.value
+    const kind = selectedKind(fields)
     const range = fields.period.checked
     const timed = hourly(kind) || (kind !== 'holiday' && fields.timed.checked)
     fields.timed.closest('label').hidden = kind === 'holiday' || hourly(kind)
@@ -136,7 +144,7 @@ export function rulesForm(unit) {
     ['private', 'Privata · solo le proprie'],
     ['shared', 'Condivisa · anche i nomi']
   ]
-  const approvals = Object.entries(types).map(([id, name]) =>
+  const approvals = Object.entries(requestTypes(unit)).map(([id, name]) =>
     tick('auto', id, name, rules.auto.includes(id)))
   const caps = priority.map((level, i) =>
     input(level, 'cap' + i, rules.limits[level] || '',
@@ -149,7 +157,7 @@ export function rulesForm(unit) {
       <small>Se le disattivi restano nello storico e non influenzano le scelte.</small>
     </section>
     <section><h2>Convalida automatica</h2>
-      <small>Solo in assenza di conflitti rilevati. Per ferie, permessi e recuperi
+      <small>Solo in assenza di conflitti rilevati. Per le ferie
         vale come accordo interno. L’autorizzazione resta separata.</small>
       <div class="policyOptions">${approvals.join('')}</div>
     </section>

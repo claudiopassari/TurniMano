@@ -31,7 +31,7 @@ function header(id, signed) {
   if (trial) return trialHeader(unit(3))
   const home = signed ? 'reparti' : 'accesso'
   const logo = link(home, '<b aria-hidden="true"></b>Quorum', '', 'brand')
-  let tools = '<small>Demo · v0.19.0</small>'
+  let tools = '<small>Demo · v0.20.0</small>'
   if (signed) {
     const p = account && personal()
     const name = p ? esc(p.first + ' ' + p.last) : people[0]

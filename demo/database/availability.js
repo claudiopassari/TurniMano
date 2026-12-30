@@ -6,6 +6,13 @@ export const types = {
   permit: 'Permesso', recovery: 'Recupero orario',
   prefer: 'Preferisco fare', avoid: 'Preferisco evitare'
 }
+// I tipi storici restano leggibili anche dopo il cambio del modulo.
+export function requestTypes(unit) {
+  if (!unit.posts) return types
+  return { holiday: 'Ferie', unavailable: 'Indisponibilità',
+    prefer: 'Attività · Voglio fare', avoid: 'Attività · Voglio evitare' }
+}
+
 export const priority = ['Ordinaria', 'Importante', 'Indispensabile']
 export const official = ['holiday', 'permit', 'recovery']
 export const preference = kind => ['prefer', 'avoid'].includes(kind)
