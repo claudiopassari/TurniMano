@@ -1,0 +1,143 @@
+/* TM-073. La tinta indica il tipo, la sigla e il simbolo restano leggibili. */
+[data-kind=holiday], [data-tint=holiday] { --wash: #d3ebff; --accent: #165986 }
+[data-kind=off], [data-tint=off] { --wash: #cff4e4; --accent: #086352 }
+[data-kind=unavailable], [data-tint=unavailable] { --wash: #ffdee7; --accent: #932a51 }
+[data-kind=permit], [data-tint=permit] { --wash: #ffedc8; --accent: #724915 }
+[data-kind=recovery], [data-tint=recovery] { --wash: #e8e1ff; --accent: #584493 }
+[data-kind=prefer], [data-tint=prefer] { --wash: #cbf1f3; --accent: #155e66 }
+[data-kind=avoid], [data-tint=avoid] { --wash: #f9e3d4; --accent: #873e1f }
+.calendarTabs {
+  margin-top: 10px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.calendarTabs a { margin: 0 }
+.localMonth section, #wishBoard section {
+  margin-top: 12px;
+  padding: clamp(14px, 2vw, 24px);
+}
+.wishWorkspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+}
+.wishWorkspace .month { grid-column: 1; margin: 0 }
+#recap { grid-column: 2; grid-row: 1 / 4 }
+#recap a { margin-top: 8px; width: auto; font-size: 14px }
+.wishRow {
+  border-left: 4px solid var(--accent);
+  padding: 5px 10px;
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+  margin: 8px 0;
+}
+.palette {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.palette button, .palette summary {
+  padding: 4px;
+  font-size: 14px;
+  font-weight: 780;
+  background: var(--wash, white);
+  color: var(--accent, var(--ink));
+  border-radius: 10px;
+  min-height: 44px;
+  text-align: center;
+}
+.palette button[aria-pressed=true] {
+  background: var(--accent);
+  color: white;
+}
+.palette button[aria-pressed=true]::before { content: '✓'; margin-right: -8px }
+.palette details[open] { grid-column: 1 / -1 }
+.palette summary { margin: 0; line-height: 36px }
+#wishBoard .times label { margin: 6px 0 0 }
+#wishNote { padding: 6px 0 0; min-height: 28px }
+#wishError:not(:empty) {
+  padding: 8px;
+  color: #872545;
+  background: #ffe4ed;
+  border-radius: 8px;
+}
+.localMonth .days, #wishBoard .days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.localMonth .days > b, #wishBoard .days > b {
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 4px;
+}
+.localMonth .days a, .days button {
+  min-height: 55px;
+  padding: 3px 0;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+  border-radius: 10px;
+}
+.localMonth .days a:not([aria-current]), .days button {
+  color: var(--accent, var(--ink));
+  background: var(--wash, var(--paper));
+}
+.days button span, .badge {
+  min-height: 15px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.month .days button[aria-current] {
+  background: var(--wash, var(--paper));
+  color: var(--accent, var(--ink));
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.account span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: min(220px, 34vw);
+}
+.days button:hover, .localMonth .days a:hover {
+  box-shadow: inset 0 0 0 2px #4c9389;
+  text-decoration: none;
+}
+.localMonth em { top: 5px; right: 5px }
+.badge { padding: 1px 5px; border-radius: 6px }
+.badge.risk { background: #ffd6e1; color: #8b193e }
+.badge.waiting { background: #ffedbd; color: #6a410a }
+.badge.done, .reviewResult { background: #d1f6e5; color: #06574a }
+.reviewResult { padding: 8px; border-radius: 8px; margin-bottom: 8px }
+.reviewRow { padding: 10px 0; border-top: 1px solid var(--edge); font-size: 15px }
+.reviewRow .requestActions { margin-top: 6px; gap: 8px }
+.reviewList small { margin-bottom: 4px }
+.reviewList .attention strong { display: block; margin-top: 6px }
+@media (max-width: 1100px) {
+  .wishWorkspace { display: block }
+  .wishWorkspace .month, .localMonth .month { max-width: 670px }
+  .wishWorkspace { max-width: 670px; margin: 0 auto }
+}
+@media (max-width: 600px) {
+  .calendarTabs { gap: 2px; margin-top: 6px; justify-content: space-between }
+  .calendarTabs a { font-size: 14px; padding: 6px 10px; justify-content: center }
+  .palette { gap: 4px; margin-top: 8px }
+  .palette button, .palette summary { font-size: 12px; padding-inline: 1px }
+  .palette button[aria-pressed=true]::before { display: none }
+  #wishBoard .month, .localMonth .month { padding: 4px; margin-inline: -2vw }
+  #wishBoard .month { margin-top: 5px }
+  .month .line { margin-bottom: 3px }
+  .localMonth .days, #wishBoard .days { gap: 3px }
+  .localMonth .days a, .days button { min-height: 46px; border-radius: 8px }
+  .days button span { font-size: 11px }
+  #wishNote, #wishBoard .month small, .localMonth .month small { font-size: 13px }
+  #wishBoard .month small, .localMonth .month small { margin-bottom: 6px }
+}
+@media (max-width: 360px) {
+  .calendarTabs a { font-size: 13px; padding-inline: 6px }
+  .palette button { font-size: 11px }
+  #wishBoard .month, .localMonth .month { margin-inline: -4vw }
+  .localMonth .days, #wishBoard .days { gap: 2px }
+}

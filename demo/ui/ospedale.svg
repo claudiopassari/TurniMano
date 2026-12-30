@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310">
+<defs>
+ <pattern id="windows" width="36" height="41" patternUnits="userSpaceOnUse">
+  <rect x="3" y="5" width="22" height="26" rx="2" fill="#629ba8"/>
+  <path d="M4 30V6h20" stroke="#347580" fill="none" stroke-width="2"/>
+  <path d="M14 6v24M3 16h22" stroke="#bee6e4" stroke-width="2"/>
+ </pattern>
+ <g id="tree">
+  <path d="M0 0c-55 0-27-105 0-105S55 0 0 0" fill="#55bfa0"/>
+  <path d="M0 19v-91M0-32l16-22M0-20l-14-20" stroke="#206e67"
+    stroke-width="3" fill="none" stroke-linecap="round"/>
+ </g>
+</defs>
+<circle cx="412" cy="74" r="52" fill="#fff0c2"/>
+<path fill="white" opacity=".8" d="M38 94q0-17 22-17a31 31 0 0160 0q25 0 25 17
+ M395 112q2-12 21-12a25 25 0 0149-1q23 0 23 13"/>
+<path d="M125 27q9 0 13 8 6-10 15-10M152 49q6-1 10 5 4-7 11-7"
+ fill="none" stroke="#39897e" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 239Q89 158 242 219T560 184V310H0" fill="#9adac8"/>
+<path d="M0 265Q135 180 560 259V310H0" fill="#69bfaa"/>
+<path fill="#f3fffb" d="M81 134h386v147H81z"/>
+<path fill="#94d3cf" d="M467 134h24v147h-24zM75 127h419v9H75z"/>
+<path fill="url(#windows)" d="M104 162h350v112H104z"/>
+<path fill="#85c9c2" d="M180 63h184v218H180z"/>
+<path fill="#fff" d="M180 63h159v218H180z"/>
+<path fill="#1e817b" d="M174 54h195v10H174z"/>
+<path d="M259 80v38m-19-19h38" stroke="#17a98c" stroke-width="14"/>
+<path fill="url(#windows)" d="M211 126h107v73H211z"/>
+<path fill="#306572" d="M211 218h98v63h-98z"/>
+<path fill="#b4e5e9" d="M231 228h57v53h-57z"/>
+<path stroke="#397480" stroke-width="4" d="M259 227v54"/>
+<path fill="#258d83" d="M167 204h185v15H167z"/>
+<path fill="#a3e6d3" d="M180 194h159l13 11H167z"/>
+<path d="M0 280h560v30H0" fill="#afe8d2"/>
+<path d="M211 280h98l42 30H167z" fill="#f5f8f7"/>
+<use href="#tree" transform="translate(78 258) scale(1.3)"/>
+<use href="#tree" transform="translate(497 260) scale(1.5)"/>
+<use href="#tree" transform="translate(437 271) scale(.8)"/>
+<path fill="#267e70" d="M0 297v-46q28-25 50 10 26-9 38 14
+ q36-48 61 2 20-6 28 20M386 299q10-38 37-21 25-35 54 4
+ q17-27 40-15 13-27 43-23v55"/>
+</svg>

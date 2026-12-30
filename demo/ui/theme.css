@@ -1,0 +1,67 @@
+#personal .line { flex-wrap: wrap }
+#personal label, #personal input, .identity span { min-width: 0; overflow-wrap: anywhere }
+#personal > h2 { margin: 24px 0 4px }
+#personal #saved { min-height: 2em }
+#personal .portrait { width: 68px; height: 68px }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #e6f4f3;
+  --green: #83e3cf;
+  --mint: #285d56;
+  --muted: #b6cdd0;
+  --paper: #122329;
+  --edge: #405b62;
+}
+[data-theme=dark] :is(header,section,.folders main,dialog,.roles,.profileButton,
+  .chooseDoctor .line,nav:last-child,.identity,.myUnits .identity,
+  input,select,textarea,#matrix th,#matrix td,.requestCard,.days a) {
+  background: #1c343b;
+  color: var(--ink);
+  border-color: var(--edge);
+}
+[data-theme=dark] :is(button,.primary,.days [aria-current],.doctorGrid [aria-pressed=true]) {
+  background: #146b60;
+  color: white;
+}
+[data-theme=dark] :is(.light,.roles button,.doctorGrid button,.tabs a,.folders nav a,
+  .folders .member,.tryWard,.row,i,.doctorGrid button b,.identity b,.summary,
+  .days button:not([data-tint]),.days button[data-tint=""]) {
+  background: #27454d;
+  color: var(--ink);
+}
+[data-theme=dark] :is(.roles [aria-pressed=true],.folders nav a[aria-current],
+  .tabs .current,.doctorGrid button[aria-pressed=true],a:hover,button:hover) {
+  background: #8ddfc9;
+  color: #12363b;
+}
+[data-theme=dark] :is(.tryWard small,.trial .brand small,.member svg,.doctorGrid svg) {
+  color: inherit;
+}
+[data-theme=dark] :focus-visible { outline-color: #9ee1ff }
+[data-theme=dark] :is(.warn,[role=alert]) { color: #ffb8ae }
+[data-theme=dark] :is(#requests section,#balances,#quick,#role label:has(:checked),
+  #entities [role=option]:hover,#entities [aria-selected=true],
+  #query:not([data-id=""])[data-id],#matrix tr:has(.pick:checked) > *) {
+  background: #25464c;
+}
+[data-theme=dark] #matrix [data-state="0"] { color: #15574b }
+[data-theme=dark] .folders .member { background: #294955; color: var(--ink) }
+[data-theme=dark] .folders tr:nth-child(even) .member { background: #533747 }
+[data-theme=dark] .days a[aria-current] { background: #166c61; color: white }
+[data-theme=dark] .palette summary { background: #28464d }
+[data-theme=dark] .palette button[data-kind],
+[data-theme=dark] .days button[data-tint]:not([data-tint=""]) {
+  background: var(--wash);
+  color: var(--accent);
+}
+[data-theme=dark] .palette button[aria-pressed=true] {
+  background: var(--accent);
+  color: white;
+}
+[data-theme=dark] .roles [aria-pressed=true] { color: #153731; background: #8ddfc9 }
+[data-theme=dark] .folders nav a[aria-current] { color: #153731; background: #8ddfc9 }
+[data-theme=dark] .profileButton:hover span { color: inherit }
+[data-theme=dark] .trial .brand:hover small { color: inherit }
+[data-theme=dark] .removeUnit { color: #ffb8ae; background: #40272d }
+[data-theme=dark] .danger { background: #962e46 }
+header .account { overflow-wrap: anywhere; min-width: 0 }

@@ -1,0 +1,1730 @@
+[
+  {
+    "id": "aoupgmme",
+    "name": "A.O.U. Policlinico 'G. Martino' di Messina",
+    "tax": "03051890832",
+    "region": "Sicilia",
+    "province": "Messina",
+    "city": "Messina"
+  },
+  {
+    "id": "aouslgo",
+    "name": "A.O.U. San Luigi Gonzaga",
+    "tax": "95501020010",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Orbassano"
+  },
+  {
+    "id": "aocdcb",
+    "name": "A.R.N.A.S. CIVICO - DI CRISTINA E BENEFRATELLI",
+    "tax": "05841770828",
+    "region": "Sicilia",
+    "province": "Palermo",
+    "city": "Palermo"
+  },
+  {
+    "id": "ao_sgdra",
+    "name": "A.o.u. - 'San Giovanni di Dio e Ruggi D'Aragona'",
+    "tax": "95044230654",
+    "region": "Campania",
+    "province": "Salerno",
+    "city": "Salerno"
+  },
+  {
+    "id": "092",
+    "name": "ARNAS G. Brotzu",
+    "tax": "02315520920",
+    "region": "Sardegna",
+    "province": "Cagliari",
+    "city": ""
+  },
+  {
+    "id": "aslrmfcv",
+    "name": "ASL ROMA 4",
+    "tax": "04743741003",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Civitavecchia"
+  },
+  {
+    "id": "aoscc_cn",
+    "name": "AZIENDA OSPEDALIERA SANTA CROCE E CARLE",
+    "tax": "01127900049",
+    "region": "Piemonte",
+    "province": "Cuneo",
+    "city": "Cuneo"
+  },
+  {
+    "id": "aou_fe",
+    "name": "AZIENDA OSPEDALIERO-UNIVERSITARIA DI FERRARA",
+    "tax": "01295950388",
+    "region": "Emilia-Romagna",
+    "province": "Ferrara",
+    "city": "Ferrara"
+  },
+  {
+    "id": "P65P3X9X",
+    "name": "AZIENDA REGIONALE DELLA SALUTE REGIONE SARDEGNA",
+    "tax": "03990570925",
+    "region": "Sardegna",
+    "province": "Cagliari",
+    "city": ""
+  },
+  {
+    "id": "KHS8BAX6",
+    "name": "AZIENDA SANITARIA TERRITORIALE DI ANCONA",
+    "tax": "02938930423",
+    "region": "Marche",
+    "province": "Ancona",
+    "city": "Ancona"
+  },
+  {
+    "id": "WDU4K3OE",
+    "name": "AZIENDA SANITARIA TERRITORIALE DI ASCOLI PICENO",
+    "tax": "02500670449",
+    "region": "Marche",
+    "province": "Ascoli Piceno",
+    "city": "Ascoli Piceno"
+  },
+  {
+    "id": "K9UAFJV4",
+    "name": "AZIENDA SANITARIA TERRITORIALE DI MACERATA",
+    "tax": "02095680431",
+    "region": "Marche",
+    "province": "Macerata",
+    "city": "Macerata"
+  },
+  {
+    "id": "R6I7ZSER",
+    "name": "AZIENDA SANITARIA TERRITORIALE DI PESARO E URBINO",
+    "tax": "02789340417",
+    "region": "Marche",
+    "province": "Pesaro e Urbino",
+    "city": "Pesaro"
+  },
+  {
+    "id": "5DNNOS0T",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 1 DI SASSARI",
+    "tax": "02884000908",
+    "region": "Sardegna",
+    "province": "Sassari",
+    "city": ""
+  },
+  {
+    "id": "8HFG1ZY6",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 2 DELLA GALLURA",
+    "tax": "02891650901",
+    "region": "Sardegna",
+    "province": "Gallura Nord-Est Sardegna",
+    "city": ""
+  },
+  {
+    "id": "7T093CG4",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 3 DI NUORO",
+    "tax": "01620480911",
+    "region": "Sardegna",
+    "province": "Nuoro",
+    "city": ""
+  },
+  {
+    "id": "JD16WLDQ",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 4 DELL'OGLIASTRA",
+    "tax": "01620420917",
+    "region": "Sardegna",
+    "province": "Ogliastra",
+    "city": ""
+  },
+  {
+    "id": "3EYJH0BU",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 5 DI ORISTANO",
+    "tax": "01258180957",
+    "region": "Sardegna",
+    "province": "Oristano",
+    "city": ""
+  },
+  {
+    "id": "NI5S7336",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 6 DEL MEDIO CAMPIDANO",
+    "tax": "03990320925",
+    "region": "Sardegna",
+    "province": "Medio Campidano",
+    "city": ""
+  },
+  {
+    "id": "E8GGUUN1",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 7 DEL SULCIS",
+    "tax": "03990310926",
+    "region": "Sardegna",
+    "province": "Sulcis Iglesiente",
+    "city": ""
+  },
+  {
+    "id": "KYH72139",
+    "name": "AZIENDA SOCIO SANITARIA LOCALE N. 8 DI CAGLIARI",
+    "tax": "03990560926",
+    "region": "Sardegna",
+    "province": "Cagliari",
+    "city": ""
+  },
+  {
+    "id": "aulss_ro",
+    "name": "AZIENDA ULSS n.5 Polesana",
+    "tax": "01013470297",
+    "region": "Veneto",
+    "province": "Rovigo",
+    "city": "Rovigo"
+  },
+  {
+    "id": "TQWHRB68",
+    "name": "AZIENDA ZERO",
+    "tax": "12685160017",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Torino"
+  },
+  {
+    "id": "areu",
+    "name": "Agenzia Regionale Emergenza Urgenza",
+    "tax": "11513540960",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "atsin",
+    "name": "Agenzia di Tutela della Salute dell'Insubria",
+    "tax": "03510140126",
+    "region": "Lombardia",
+    "province": "Varese",
+    "city": "Varese"
+  },
+  {
+    "id": "atsmb",
+    "name": "Agenzia di Tutela della Salute della Brianza",
+    "tax": "09314190969",
+    "region": "Lombardia",
+    "province": "Monza e della Brianza",
+    "city": "Monza"
+  },
+  {
+    "id": "atsmetmi",
+    "name": "Agenzia di Tutela della Salute della Citta' Metropolitana di Milano",
+    "tax": "09320520969",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "atsm",
+    "name": "Agenzia di Tutela della Salute della Montagna",
+    "tax": "00988200143",
+    "region": "Lombardia",
+    "province": "Sondrio",
+    "city": "Sondrio"
+  },
+  {
+    "id": "astvp",
+    "name": "Agenzia di Tutela della Salute della Val Padana",
+    "tax": "02481970206",
+    "region": "Lombardia",
+    "province": "Mantova",
+    "city": "Mantova"
+  },
+  {
+    "id": "atsb",
+    "name": "Agenzia di Tutela della Salute di Bergamo",
+    "tax": "04114400163",
+    "region": "Lombardia",
+    "province": "Bergamo",
+    "city": "Bergamo"
+  },
+  {
+    "id": "atsbs",
+    "name": "Agenzia di Tutela della Salute di Brescia",
+    "tax": "03775430980",
+    "region": "Lombardia",
+    "province": "Brescia",
+    "city": "Brescia"
+  },
+  {
+    "id": "atspv",
+    "name": "Agenzia di Tutela della Salute di Pavia",
+    "tax": "02613260187",
+    "region": "Lombardia",
+    "province": "Pavia",
+    "city": "Pavia"
+  },
+  {
+    "id": "asaou_ss",
+    "name": "Aou Sassari - Azienda Ospedaliera Universitaria di Sassari",
+    "tax": "02268260904",
+    "region": "Sardegna",
+    "province": "Sassari",
+    "city": ""
+  },
+  {
+    "id": "asl_fg",
+    "name": "Asl Foggia",
+    "tax": "03499370710",
+    "region": "Puglia",
+    "province": "Foggia",
+    "city": "Foggia"
+  },
+  {
+    "id": "asstgp",
+    "name": "Asst Centro Specialistico Ortopedico Traumatologico Gaetano Pini Cto",
+    "tax": "09320530968",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "afs",
+    "name": "Asst Fatebenefratelli Sacco",
+    "tax": "09319690963",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "asstom",
+    "name": "Asst Ovest Milanese",
+    "tax": "09319650967",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Legnano"
+  },
+  {
+    "id": "asstr",
+    "name": "Asst Rhodense",
+    "tax": "09323530965",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Garbagnate Milanese"
+  },
+  {
+    "id": "azosp_PD",
+    "name": "Azienda Ospedale - Universita' Padova",
+    "tax": "00349040287",
+    "region": "Veneto",
+    "province": "Padova",
+    "city": "Padova"
+  },
+  {
+    "id": "ao_055",
+    "name": "Azienda Ospedaliera",
+    "tax": "00679270553",
+    "region": "Umbria",
+    "province": "Terni",
+    "city": "Terni"
+  },
+  {
+    "id": "obm_080",
+    "name": "Azienda Ospedaliera Bianchi Melacrino Morelli",
+    "tax": "01367190806",
+    "region": "Calabria",
+    "province": "Reggio Calabria",
+    "city": "Reggio di Calabria"
+  },
+  {
+    "id": "azos_sga",
+    "name": "Azienda Ospedaliera Complesso Ospedaliero San Giovanni Addolorata",
+    "tax": "04735061006",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "aodc_063",
+    "name": "Azienda Ospedaliera Dei Colli",
+    "tax": "06798201213",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "asoom_to",
+    "name": "Azienda Ospedaliera Ordine Mauriziano di Torino",
+    "tax": "09059340019",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Torino"
+  },
+  {
+    "id": "aoorv_pa",
+    "name": "Azienda Ospedaliera Ospedali Riuniti Villa Sofia Cervello",
+    "tax": "05841780827",
+    "region": "Sicilia",
+    "province": "Palermo",
+    "city": "Palermo"
+  },
+  {
+    "id": "aoorp_0",
+    "name": "Azienda Ospedaliera Papardo",
+    "tax": "03051880833",
+    "region": "Sicilia",
+    "province": "Messina",
+    "city": "Messina"
+  },
+  {
+    "id": "ao_grum",
+    "name": "Azienda Ospedaliera S.Pio- Benevento ",
+    "tax": "01009760628",
+    "region": "Campania",
+    "province": "Benevento",
+    "city": "Benevento"
+  },
+  {
+    "id": "aos_058",
+    "name": "Azienda Ospedaliera San Camillo Forlanini",
+    "tax": "04733051009",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "aosca_pz",
+    "name": "Azienda Ospedaliera San Carlo di Potenza",
+    "tax": "01186830764",
+    "region": "Basilicata",
+    "province": "Potenza",
+    "city": "Potenza"
+  },
+  {
+    "id": "ao_sgma",
+    "name": "Azienda Ospedaliera San Giuseppe Moscati di Avellino",
+    "tax": "01948180649",
+    "region": "Campania",
+    "province": "Avellino",
+    "city": "Avellino"
+  },
+  {
+    "id": "aosa_061",
+    "name": "Azienda Ospedaliera Sant'Anna e San Sebastiano di Caserta",
+    "tax": "02201130610",
+    "region": "Campania",
+    "province": "Caserta",
+    "city": "Caserta"
+  },
+  {
+    "id": "aosp_063",
+    "name": "Azienda Ospedaliera Santobono Pausilipon",
+    "tax": "06854100630",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "aouf2na",
+    "name": "Azienda Ospedaliera Universitaria 'Federico II' di Napoli",
+    "tax": "06909360635",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "aous_063",
+    "name": "Azienda Ospedaliera Universitaria - Universita'  degli Studi della Campania Luigi Vanvitelli",
+    "tax": "06908670638",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "aoui_ve",
+    "name": "Azienda Ospedaliera Universitaria Integrata Verona",
+    "tax": "03901420236",
+    "region": "Veneto",
+    "province": "Verona",
+    "city": "Verona"
+  },
+  {
+    "id": "aoum_fi",
+    "name": "Azienda Ospedaliera Universitaria Meyer IRCCS",
+    "tax": "02175680483",
+    "region": "Toscana",
+    "province": "Firenze",
+    "city": "Firenze"
+  },
+  {
+    "id": "aoup_082",
+    "name": "Azienda Ospedaliera Universitaria Policlinico Paolo Giaccone",
+    "tax": "05841790826",
+    "region": "Sicilia",
+    "province": "Palermo",
+    "city": "Palermo"
+  },
+  {
+    "id": "aoupt",
+    "name": "Azienda Ospedaliera Universitaria Policlinico Tor Vergata",
+    "tax": "06215161008",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "WUHMHW5A",
+    "name": "Azienda Ospedaliera Universitaria Policlinico Tor Vergata",
+    "tax": "18402411005",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "aslun_ca",
+    "name": "Azienda Ospedaliera Universitaria di Cagliari",
+    "tax": "03108560925",
+    "region": "Sardegna",
+    "province": "Cagliari",
+    "city": ""
+  },
+  {
+    "id": "ao_cs",
+    "name": "Azienda Ospedaliera di Cosenza",
+    "tax": "01987250782",
+    "region": "Calabria",
+    "province": "Cosenza",
+    "city": "Cosenza"
+  },
+  {
+    "id": "ao_pg",
+    "name": "Azienda Ospedaliera di Perugia",
+    "tax": "02101050546",
+    "region": "Umbria",
+    "province": "Perugia",
+    "city": "Perugia"
+  },
+  {
+    "id": "aorn_063",
+    "name": "Azienda Ospedaliera di Rilievo Nazionale Antonio Cardarelli",
+    "tax": "06853240635",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "aorn_087",
+    "name": "Azienda Ospedaliera di Rilievo Nazionale e di Alta Specializzazione Garibaldi",
+    "tax": "04721270876",
+    "region": "Sicilia",
+    "province": "Catania",
+    "city": "Catania"
+  },
+  {
+    "id": "aol_087",
+    "name": "Azienda Ospedaliera per L'Emergenza Cannizzaro",
+    "tax": "04721280875",
+    "region": "Sicilia",
+    "province": "Catania",
+    "city": "Catania"
+  },
+  {
+    "id": "aocss_0",
+    "name": "Azienda Ospedaliero - Universitaria Citta' della Salute e della Scienza di Torino",
+    "tax": "10771180014",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Torino"
+  },
+  {
+    "id": "aou_pisa",
+    "name": "Azienda Ospedaliero - Universitaria Pisana",
+    "tax": "01310860505",
+    "region": "Toscana",
+    "province": "Pisa",
+    "city": "Pisa"
+  },
+  {
+    "id": "aou_mo",
+    "name": "Azienda Ospedaliero - Universitaria di Modena",
+    "tax": "02241740360",
+    "region": "Emilia-Romagna",
+    "province": "Modena",
+    "city": "Modena"
+  },
+  {
+    "id": "aouc_fi",
+    "name": "Azienda Ospedaliero Universitaria Careggi di Firenze",
+    "tax": "04612750481",
+    "region": "Toscana",
+    "province": "Firenze",
+    "city": "Firenze"
+  },
+  {
+    "id": "aoucpg23",
+    "name": "Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari",
+    "tax": "04846410720",
+    "region": "Puglia",
+    "province": "Bari",
+    "city": "Bari"
+  },
+  {
+    "id": "ao_",
+    "name": "Azienda Ospedaliero Universitaria Ospedali Riuniti di Foggia",
+    "tax": "02218910715",
+    "region": "Puglia",
+    "province": "Foggia",
+    "city": "Foggia"
+  },
+  {
+    "id": "ao_sarm",
+    "name": "Azienda Ospedaliero Universitaria Sant'Andrea ",
+    "tax": "06019571006",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "aoup_ct",
+    "name": "Azienda Ospedaliero-Universitaria Policlinico \"G. Rodolico-San Marco\" di Catania",
+    "tax": "04721290874",
+    "region": "Sicilia",
+    "province": "Catania",
+    "city": "Catania"
+  },
+  {
+    "id": "aoum_079",
+    "name": "Azienda Ospedaliero-Universitaria Renato Dulbecco",
+    "tax": "01991530799",
+    "region": "Calabria",
+    "province": "Catanzaro",
+    "city": "Catanzaro"
+  },
+  {
+    "id": "aopso_bo",
+    "name": "Azienda Ospedaliero-Universitaria di Bologna IRCCS Istituto di Ricerca e di Cura a Carattere Scientifico",
+    "tax": "92038610371",
+    "region": "Emilia-Romagna",
+    "province": "Bologna",
+    "city": "Bologna"
+  },
+  {
+    "id": "azhos_pr",
+    "name": "Azienda Ospedaliero-Universitaria di Parma",
+    "tax": "01874240342",
+    "region": "Emilia-Romagna",
+    "province": "Parma",
+    "city": "Parma"
+  },
+  {
+    "id": "aomc_003",
+    "name": "Azienda Ospedaliero-universitaria Maggiore della Carita",
+    "tax": "01521330033",
+    "region": "Piemonte",
+    "province": "Novara",
+    "city": "Novara"
+  },
+  {
+    "id": "apui_058",
+    "name": "Azienda Policlinico Umberto I",
+    "tax": "05865511009",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "ares_058",
+    "name": "Azienda Regionale Emergenza Sanitaria - ARES 118",
+    "tax": "08173691000",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "W2RCGK0L",
+    "name": "Azienda Regionale Sanitaria LAzio.0",
+    "tax": "18053781003",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "areus",
+    "name": "Azienda Regionale dell'Emergenza Urgenza della Sardegna",
+    "tax": "01526480916",
+    "region": "Sardegna",
+    "province": "Nuoro",
+    "city": ""
+  },
+  {
+    "id": "arcs",
+    "name": "Azienda Regionale di Coordinamento per La Salute",
+    "tax": "02948180308",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Udine",
+    "city": "Udine"
+  },
+  {
+    "id": "093",
+    "name": "Azienda Sanitaria Friuli Occidentale",
+    "tax": "01772890933",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Pordenone",
+    "city": "Pordenone"
+  },
+  {
+    "id": "asl_2lvc",
+    "name": "Azienda Sanitaria Locale 2 Lanciano Vasto Chieti",
+    "tax": "02307130696",
+    "region": "Abruzzo",
+    "province": "Chieti",
+    "city": "Chieti"
+  },
+  {
+    "id": "asl_alcm",
+    "name": "Azienda Sanitaria Locale AL di Alessandria",
+    "tax": "02190140067",
+    "region": "Piemonte",
+    "province": "Alessandria",
+    "city": "Alessandria"
+  },
+  {
+    "id": "asl_av",
+    "name": "Azienda Sanitaria Locale Avellino",
+    "tax": "02600160648",
+    "region": "Campania",
+    "province": "Avellino",
+    "city": "Avellino"
+  },
+  {
+    "id": "asl1_asl",
+    "name": "Azienda Sanitaria Locale Avezzano Sulmona L'Aquila",
+    "tax": "01792410662",
+    "region": "Abruzzo",
+    "province": "L'Aquila",
+    "city": "L'Aquila"
+  },
+  {
+    "id": "asl_bat",
+    "name": "Azienda Sanitaria Locale BT di Andria",
+    "tax": "90062670725",
+    "region": "Puglia",
+    "province": "Barletta-Andria-Trani",
+    "city": "Andria"
+  },
+  {
+    "id": "asl_ba",
+    "name": "Azienda Sanitaria Locale Bari",
+    "tax": "06534340721",
+    "region": "Puglia",
+    "province": "Bari",
+    "city": "Bari"
+  },
+  {
+    "id": "asl1_bn",
+    "name": "Azienda Sanitaria Locale Benevento 1",
+    "tax": "01009680628",
+    "region": "Campania",
+    "province": "Benevento",
+    "city": "Benevento"
+  },
+  {
+    "id": "ASL_CN1",
+    "name": "Azienda Sanitaria Locale CN1",
+    "tax": "01128930045",
+    "region": "Piemonte",
+    "province": "Cuneo",
+    "city": "Cuneo"
+  },
+  {
+    "id": "as18_alb",
+    "name": "Azienda Sanitaria Locale CN2 Alba-Bra",
+    "tax": "02419170044",
+    "region": "Piemonte",
+    "province": "Cuneo",
+    "city": "Alba"
+  },
+  {
+    "id": "as_CE",
+    "name": "Azienda Sanitaria Locale Caserta",
+    "tax": "03519500619",
+    "region": "Campania",
+    "province": "Caserta",
+    "city": "Caserta"
+  },
+  {
+    "id": "aslto",
+    "name": "Azienda Sanitaria Locale Citta' di Torino",
+    "tax": "11632570013",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Torino"
+  },
+  {
+    "id": "a4_te",
+    "name": "Azienda Sanitaria Locale N. 4 di Teramo",
+    "tax": "00115590671",
+    "region": "Abruzzo",
+    "province": "Teramo",
+    "city": "Teramo"
+  },
+  {
+    "id": "a13_f952",
+    "name": "Azienda Sanitaria Locale NO",
+    "tax": "01522670031",
+    "region": "Piemonte",
+    "province": "Novara",
+    "city": "Novara"
+  },
+  {
+    "id": "a1_na",
+    "name": "Azienda Sanitaria Locale Napoli 1 Centro",
+    "tax": "06328131211",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "asl_na2n",
+    "name": "Azienda Sanitaria Locale Napoli 2 Nord",
+    "tax": "96024110635",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Frattamaggiore"
+  },
+  {
+    "id": "asl_na3s",
+    "name": "Azienda Sanitaria Locale Napoli 3 Sud",
+    "tax": "06322711216",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Torre del Greco"
+  },
+  {
+    "id": "aslrm",
+    "name": "Azienda Sanitaria Locale Roma 1",
+    "tax": "13664791004",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "aslrm2",
+    "name": "Azienda Sanitaria Locale Roma 2",
+    "tax": "13665151000",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "usld_rm",
+    "name": "Azienda Sanitaria Locale Roma 3",
+    "tax": "04733491007",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "058",
+    "name": "Azienda Sanitaria Locale Roma 5",
+    "tax": "04733471009",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Tivoli"
+  },
+  {
+    "id": "ausl_rmh",
+    "name": "Azienda Sanitaria Locale Roma 6",
+    "tax": "04737811002",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Albano Laziale"
+  },
+  {
+    "id": "asa_to3",
+    "name": "Azienda Sanitaria Locale TO3",
+    "tax": "09735650013",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Collegno"
+  },
+  {
+    "id": "ASL_TO4",
+    "name": "Azienda Sanitaria Locale TO4",
+    "tax": "09736160012",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Chivasso"
+  },
+  {
+    "id": "asl_to5c",
+    "name": "Azienda Sanitaria Locale TO5 di Chieri",
+    "tax": "06827170017",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Chieri"
+  },
+  {
+    "id": "asl14_vco",
+    "name": "Azienda Sanitaria Locale VCO",
+    "tax": "00634880033",
+    "region": "Piemonte",
+    "province": "Verbano-Cusio-Ossola",
+    "city": "Omegna"
+  },
+  {
+    "id": "asl_vc",
+    "name": "Azienda Sanitaria Locale Vercelli",
+    "tax": "01811110020",
+    "region": "Piemonte",
+    "province": "Vercelli",
+    "city": "Vercelli"
+  },
+  {
+    "id": "asl_bi",
+    "name": "Azienda Sanitaria Locale della Provincia di Biella",
+    "tax": "01810260024",
+    "region": "Piemonte",
+    "province": "Biella",
+    "city": "Ponderano"
+  },
+  {
+    "id": "ASL_BR",
+    "name": "Azienda Sanitaria Locale di Brindisi",
+    "tax": "01647800745",
+    "region": "Puglia",
+    "province": "Brindisi",
+    "city": "Brindisi"
+  },
+  {
+    "id": "as1_LE",
+    "name": "Azienda Sanitaria Locale di Lecce",
+    "tax": "04008300750",
+    "region": "Puglia",
+    "province": "Lecce",
+    "city": "Lecce"
+  },
+  {
+    "id": "a_077",
+    "name": "Azienda Sanitaria Locale di Matera",
+    "tax": "01178540777",
+    "region": "Basilicata",
+    "province": "Matera",
+    "city": "Matera"
+  },
+  {
+    "id": "asl_sa",
+    "name": "Azienda Sanitaria Locale di Salerno",
+    "tax": "04701800650",
+    "region": "Campania",
+    "province": "Salerno",
+    "city": "Salerno"
+  },
+  {
+    "id": "asl_vvta",
+    "name": "Azienda Sanitaria Locale di Taranto",
+    "tax": "02026690731",
+    "region": "Puglia",
+    "province": "Taranto",
+    "city": "Taranto"
+  },
+  {
+    "id": "a_ct",
+    "name": "Azienda Sanitaria Provinciale Catania",
+    "tax": "04721260877",
+    "region": "Sicilia",
+    "province": "Catania",
+    "city": "Catania"
+  },
+  {
+    "id": "a_101",
+    "name": "Azienda Sanitaria Provinciale Crotone",
+    "tax": "01997410798",
+    "region": "Calabria",
+    "province": "Crotone",
+    "city": "Crotone"
+  },
+  {
+    "id": "080",
+    "name": "Azienda Sanitaria Provinciale N. 5 di Reggio Calabria",
+    "tax": "02638720801",
+    "region": "Calabria",
+    "province": "Reggio Calabria",
+    "city": "Reggio di Calabria"
+  },
+  {
+    "id": "a_088",
+    "name": "Azienda Sanitaria Provinciale Ragusa",
+    "tax": "01426410880",
+    "region": "Sicilia",
+    "province": "Ragusa",
+    "city": "Ragusa"
+  },
+  {
+    "id": "asp_ag",
+    "name": "Azienda Sanitaria Provinciale di Agrigento",
+    "tax": "02570930848",
+    "region": "Sicilia",
+    "province": "Agrigento",
+    "city": "Agrigento"
+  },
+  {
+    "id": "a_cl",
+    "name": "Azienda Sanitaria Provinciale di Caltanissetta",
+    "tax": "01825570854",
+    "region": "Sicilia",
+    "province": "Caltanissetta",
+    "city": "Caltanissetta"
+  },
+  {
+    "id": "asp_cz",
+    "name": "Azienda Sanitaria Provinciale di Catanzaro",
+    "tax": "02865540799",
+    "region": "Calabria",
+    "province": "Catanzaro",
+    "city": "Catanzaro"
+  },
+  {
+    "id": "asp_cs",
+    "name": "Azienda Sanitaria Provinciale di Cosenza",
+    "tax": "02853720783",
+    "region": "Calabria",
+    "province": "Cosenza",
+    "city": "Cosenza"
+  },
+  {
+    "id": "aspe",
+    "name": "Azienda Sanitaria Provinciale di Enna",
+    "tax": "01151150867",
+    "region": "Sicilia",
+    "province": "Enna",
+    "city": "Enna"
+  },
+  {
+    "id": "asp_me",
+    "name": "Azienda Sanitaria Provinciale di Messina",
+    "tax": "03051870834",
+    "region": "Sicilia",
+    "province": "Messina",
+    "city": "Messina"
+  },
+  {
+    "id": "asp_pa",
+    "name": "Azienda Sanitaria Provinciale di Palermo",
+    "tax": "05841760829",
+    "region": "Sicilia",
+    "province": "Palermo",
+    "city": "Palermo"
+  },
+  {
+    "id": "a_sr",
+    "name": "Azienda Sanitaria Provinciale di Siracusa",
+    "tax": "01661590891",
+    "region": "Sicilia",
+    "province": "Siracusa",
+    "city": "Siracusa"
+  },
+  {
+    "id": "asp_tp",
+    "name": "Azienda Sanitaria Provinciale di Trapani",
+    "tax": "02363280815",
+    "region": "Sicilia",
+    "province": "Trapani",
+    "city": "Trapani"
+  },
+  {
+    "id": "102",
+    "name": "Azienda Sanitaria Provinciale di Vibo Valentia",
+    "tax": "02866420793",
+    "region": "Calabria",
+    "province": "Vibo Valentia",
+    "city": "Vibo Valentia"
+  },
+  {
+    "id": "a_cb",
+    "name": "Azienda Sanitaria Regionale Molise",
+    "tax": "01546900703",
+    "region": "Molise",
+    "province": "Campobasso",
+    "city": "Campobasso"
+  },
+  {
+    "id": "JLAJZ639",
+    "name": "Azienda Sanitaria Territoriale di Fermo",
+    "tax": "02500660440",
+    "region": "Marche",
+    "province": "Fermo",
+    "city": "Fermo"
+  },
+  {
+    "id": "asufc",
+    "name": "Azienda Sanitaria Universitaria Friuli Centrale",
+    "tax": "02985660303",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Udine",
+    "city": "Udine"
+  },
+  {
+    "id": "asugi",
+    "name": "Azienda Sanitaria Universitaria Giuliano Isontina",
+    "tax": "01337320327",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Trieste",
+    "city": "Trieste"
+  },
+  {
+    "id": "ASPA_BZ",
+    "name": "Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb",
+    "tax": "00773750211",
+    "region": "Trentino-Alto Adige/Südtirol",
+    "province": "Bolzano/Bozen",
+    "city": "Bolzano"
+  },
+  {
+    "id": "as_pz",
+    "name": "Azienda Sanitaria di Potenza ASP",
+    "tax": "01722360763",
+    "region": "Basilicata",
+    "province": "Potenza",
+    "city": "Potenza"
+  },
+  {
+    "id": "asstb",
+    "name": "Azienda Socio Sanitaria Territoriale Degli Spedali Civili di Brescia",
+    "tax": "03775110988",
+    "region": "Lombardia",
+    "province": "Brescia",
+    "city": "Brescia"
+  },
+  {
+    "id": "asstsl",
+    "name": "Azienda Socio Sanitaria Territoriale Dei Sette Laghi",
+    "tax": "03510050127",
+    "region": "Lombardia",
+    "province": "Varese",
+    "city": "Varese"
+  },
+  {
+    "id": "asstn",
+    "name": "Azienda Socio Sanitaria Territoriale Grande Ospedale Metropolitano Niguarda",
+    "tax": "09315660960",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "asstla",
+    "name": "Azienda Socio Sanitaria Territoriale Lariana",
+    "tax": "03622110132",
+    "region": "Lombardia",
+    "province": "Como",
+    "city": "Como"
+  },
+  {
+    "id": "asstmm",
+    "name": "Azienda Socio Sanitaria Territoriale Melegnano e della Martesana",
+    "tax": "09320650964",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Vizzolo Predabissi"
+  },
+  {
+    "id": "asstnm",
+    "name": "Azienda Socio Sanitaria Territoriale Nord Milano",
+    "tax": "09320420962",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Sesto San Giovanni"
+  },
+  {
+    "id": "asstp",
+    "name": "Azienda Socio Sanitaria Territoriale Papa Giovanni XXIII",
+    "tax": "04114370168",
+    "region": "Lombardia",
+    "province": "Bergamo",
+    "city": "Bergamo"
+  },
+  {
+    "id": "asstspc",
+    "name": "Azienda Socio Sanitaria Territoriale Santi Paolo e Carlo",
+    "tax": "09321970965",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "asstg",
+    "name": "Azienda Socio Sanitaria Territoriale del Garda",
+    "tax": "03775660982",
+    "region": "Lombardia",
+    "province": "Brescia",
+    "city": "Desenzano del Garda"
+  },
+  {
+    "id": "asstv",
+    "name": "Azienda Socio Sanitaria Territoriale della Brianza",
+    "tax": "09314320962",
+    "region": "Lombardia",
+    "province": "Monza e della Brianza",
+    "city": "Vimercate"
+  },
+  {
+    "id": "asstf",
+    "name": "Azienda Socio Sanitaria Territoriale della Franciacorta",
+    "tax": "03775820982",
+    "region": "Lombardia",
+    "province": "Brescia",
+    "city": "Chiari"
+  },
+  {
+    "id": "asstval",
+    "name": "Azienda Socio Sanitaria Territoriale della Valcamonica",
+    "tax": "03775830981",
+    "region": "Lombardia",
+    "province": "Brescia",
+    "city": "Breno"
+  },
+  {
+    "id": "asstvo",
+    "name": "Azienda Socio Sanitaria Territoriale della Valle Olona",
+    "tax": "03510190121",
+    "region": "Lombardia",
+    "province": "Varese",
+    "city": "Busto Arsizio"
+  },
+  {
+    "id": "asstvdal",
+    "name": "Azienda Socio Sanitaria Territoriale della Valtellina e dell'Alto Lario",
+    "tax": "00988090148",
+    "region": "Lombardia",
+    "province": "Sondrio",
+    "city": "Sondrio"
+  },
+  {
+    "id": "asstbe",
+    "name": "Azienda Socio Sanitaria Territoriale di Bergamo Est",
+    "tax": "04114380167",
+    "region": "Lombardia",
+    "province": "Bergamo",
+    "city": "Seriate"
+  },
+  {
+    "id": "asstbgo",
+    "name": "Azienda Socio Sanitaria Territoriale di Bergamo Ovest",
+    "tax": "04114450168",
+    "region": "Lombardia",
+    "province": "Bergamo",
+    "city": "Treviglio"
+  },
+  {
+    "id": "asstc",
+    "name": "Azienda Socio Sanitaria Territoriale di Crema",
+    "tax": "01629350198",
+    "region": "Lombardia",
+    "province": "Cremona",
+    "city": "Crema"
+  },
+  {
+    "id": "asstcr",
+    "name": "Azienda Socio Sanitaria Territoriale di Cremona",
+    "tax": "01629400191",
+    "region": "Lombardia",
+    "province": "Cremona",
+    "city": "Cremona"
+  },
+  {
+    "id": "asstl",
+    "name": "Azienda Socio Sanitaria Territoriale di Lecco",
+    "tax": "03622120131",
+    "region": "Lombardia",
+    "province": "Lecco",
+    "city": "Lecco"
+  },
+  {
+    "id": "asstlo",
+    "name": "Azienda Socio Sanitaria Territoriale di Lodi",
+    "tax": "09322180960",
+    "region": "Lombardia",
+    "province": "Lodi",
+    "city": "Lodi"
+  },
+  {
+    "id": "asstm",
+    "name": "Azienda Socio Sanitaria Territoriale di Mantova",
+    "tax": "02481840201",
+    "region": "Lombardia",
+    "province": "Mantova",
+    "city": "Mantova"
+  },
+  {
+    "id": "asstpv",
+    "name": "Azienda Socio Sanitaria Territoriale di Pavia",
+    "tax": "02613080189",
+    "region": "Lombardia",
+    "province": "Pavia",
+    "city": "Pavia"
+  },
+  {
+    "id": "alisa",
+    "name": "Azienda Tutela della Salute Liguria",
+    "tax": "02421770997",
+    "region": "Liguria",
+    "province": "Genova",
+    "city": "Genova"
+  },
+  {
+    "id": "ausltno",
+    "name": "Azienda U.S.L. Toscana Nord - Ovest",
+    "tax": "02198590503",
+    "region": "Toscana",
+    "province": "Pisa",
+    "city": "Pisa"
+  },
+  {
+    "id": "a1_025",
+    "name": "Azienda ULSS n. 1 Dolomiti",
+    "tax": "00300650256",
+    "region": "Veneto",
+    "province": "Belluno",
+    "city": "Belluno"
+  },
+  {
+    "id": "a9_tv",
+    "name": "Azienda ULSS n. 2 Marca Trevigiana",
+    "tax": "03084880263",
+    "region": "Veneto",
+    "province": "Treviso",
+    "city": "Treviso"
+  },
+  {
+    "id": "ASSL10VE",
+    "name": "Azienda ULSS n. 4 Veneto Orientale",
+    "tax": "02799490277",
+    "region": "Veneto",
+    "province": "Venezia",
+    "city": "San Donà di Piave"
+  },
+  {
+    "id": "AU2V",
+    "name": "Azienda ULSS n. 9 Scaligera",
+    "tax": "02573090236",
+    "region": "Veneto",
+    "province": "Verona",
+    "city": "Verona"
+  },
+  {
+    "id": "AU1P",
+    "name": "Azienda ULSS n.6 Euganea",
+    "tax": "00349050286",
+    "region": "Veneto",
+    "province": "Padova",
+    "city": "Padova"
+  },
+  {
+    "id": "as3_vi",
+    "name": "Azienda ULSS n.7 Pedemontana",
+    "tax": "00913430245",
+    "region": "Veneto",
+    "province": "Vicenza",
+    "city": "Bassano del Grappa"
+  },
+  {
+    "id": "AUV",
+    "name": "Azienda ULSS n.8 Berica",
+    "tax": "02441500242",
+    "region": "Veneto",
+    "province": "Vicenza",
+    "city": "Vicenza"
+  },
+  {
+    "id": "as_BO66",
+    "name": "Azienda USL Imola",
+    "tax": "90000900374",
+    "region": "Emilia-Romagna",
+    "province": "Bologna",
+    "city": "Imola"
+  },
+  {
+    "id": "asl_lt",
+    "name": "Azienda USL Latina",
+    "tax": "01684950593",
+    "region": "Lazio",
+    "province": "Latina",
+    "city": "Latina"
+  },
+  {
+    "id": "as_PE",
+    "name": "Azienda USL Pescara",
+    "tax": "01397530682",
+    "region": "Abruzzo",
+    "province": "Pescara",
+    "city": "Pescara"
+  },
+  {
+    "id": "as_PC",
+    "name": "Azienda USL Piacenza",
+    "tax": "91002500337",
+    "region": "Emilia-Romagna",
+    "province": "Piacenza",
+    "city": "Piacenza"
+  },
+  {
+    "id": "as_ri",
+    "name": "Azienda USL Rieti",
+    "tax": "00821180577",
+    "region": "Lazio",
+    "province": "Rieti",
+    "city": "Rieti"
+  },
+  {
+    "id": "as_valao",
+    "name": "Azienda USL della Valle d'Aosta",
+    "tax": "91001750073",
+    "region": "Valle d'Aosta/Vallée d'Aoste",
+    "province": "Valle d'Aosta/Vallée d'Aoste",
+    "city": "Aosta"
+  },
+  {
+    "id": "asl_bo",
+    "name": "Azienda USL di Bologna",
+    "tax": "02406911202",
+    "region": "Emilia-Romagna",
+    "province": "Bologna",
+    "city": "Bologna"
+  },
+  {
+    "id": "ausl_fe",
+    "name": "Azienda USL di Ferrara",
+    "tax": "01295960387",
+    "region": "Emilia-Romagna",
+    "province": "Ferrara",
+    "city": "Ferrara"
+  },
+  {
+    "id": "auslre",
+    "name": "Azienda USL di Reggio Emilia",
+    "tax": "01598570354",
+    "region": "Emilia-Romagna",
+    "province": "Reggio nell'Emilia",
+    "city": "Reggio nell'Emilia"
+  },
+  {
+    "id": "ausltc",
+    "name": "Azienda Unita' Sanitaria Locale Toscana Centro",
+    "tax": "06593810481",
+    "region": "Toscana",
+    "province": "Firenze",
+    "city": "Firenze"
+  },
+  {
+    "id": "ausltse",
+    "name": "Azienda Unita' Sanitaria Locale Toscana Sud Est",
+    "tax": "02236310518",
+    "region": "Toscana",
+    "province": "Arezzo",
+    "city": "Arezzo"
+  },
+  {
+    "id": "054",
+    "name": "Azienda Unita' Sanitaria Locale Umbria 1",
+    "tax": "03301860544",
+    "region": "Umbria",
+    "province": "Perugia",
+    "city": "Perugia"
+  },
+  {
+    "id": "055",
+    "name": "Azienda Unita' Sanitaria Locale Umbria 2",
+    "tax": "01499590550",
+    "region": "Umbria",
+    "province": "Terni",
+    "city": "Terni"
+  },
+  {
+    "id": "056",
+    "name": "Azienda Unita' Sanitaria Locale Viterbo",
+    "tax": "01455570562",
+    "region": "Lazio",
+    "province": "Viterbo",
+    "city": "Viterbo"
+  },
+  {
+    "id": "ausl_fr",
+    "name": "Azienda Unita' Sanitaria Locale di Frosinone",
+    "tax": "01886690609",
+    "region": "Lazio",
+    "province": "Frosinone",
+    "city": "Frosinone"
+  },
+  {
+    "id": "ausl_mo",
+    "name": "Azienda Unita' Sanitaria Locale di Modena",
+    "tax": "02241850367",
+    "region": "Emilia-Romagna",
+    "province": "Modena",
+    "city": "Modena"
+  },
+  {
+    "id": "ausl_pr",
+    "name": "Azienda Unita' Sanitaria Locale di Parma",
+    "tax": "01874230343",
+    "region": "Emilia-Romagna",
+    "province": "Parma",
+    "city": "Parma"
+  },
+  {
+    "id": "auslra",
+    "name": "Azienda Usl della Romagna",
+    "tax": "02483810392",
+    "region": "Emilia-Romagna",
+    "province": "Ravenna",
+    "city": "Ravenna"
+  },
+  {
+    "id": "aous_052",
+    "name": "Azienda ospedaliero-universitaria Senese",
+    "tax": "00388300527",
+    "region": "Toscana",
+    "province": "Siena",
+    "city": "Siena"
+  },
+  {
+    "id": "aouora",
+    "name": "Azienda ospedaliero-universitaria delle Marche",
+    "tax": "01464630423",
+    "region": "Marche",
+    "province": "Ancona",
+    "city": "Ancona"
+  },
+  {
+    "id": "a1_ss",
+    "name": "Azienda per la tutela della salute - ATS Sardegna",
+    "tax": "92005870909",
+    "region": "Sardegna",
+    "province": "Sassari",
+    "city": ""
+  },
+  {
+    "id": "as_asti",
+    "name": "Azienda sanitaria Locale - ASL - Asti",
+    "tax": "01120620057",
+    "region": "Piemonte",
+    "province": "Asti",
+    "city": "Asti"
+  },
+  {
+    "id": "apss",
+    "name": "Azienda sanitaria universitaria integrata del Trentino ",
+    "tax": "01429410226",
+    "region": "Trentino-Alto Adige/Südtirol",
+    "province": "Trento",
+    "city": "Trento"
+  },
+  {
+    "id": "cro_avia",
+    "name": "Centro di Riferimento Oncologico di Aviano",
+    "tax": "00623340932",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Pordenone",
+    "city": "Aviano"
+  },
+  {
+    "id": "eoog_ge",
+    "name": "Ente Ospedaliero Ospedali Galliera di Genova",
+    "tax": "00557720109",
+    "region": "Liguria",
+    "province": "Genova",
+    "city": "Genova"
+  },
+  {
+    "id": "eo_ginrc",
+    "name": "Ente Ospedaliero Specializzato in Gastroenterologia Istituto Nazionale di Ricovero e Cura a Carattere Scientifico S. de Bellis",
+    "tax": "00565330727",
+    "region": "Puglia",
+    "province": "Bari",
+    "city": "Castellana Grotte"
+  },
+  {
+    "id": "irpsm_pv",
+    "name": "FONDAZIONE IRCCS POLICLINICO 'S.MATTEO'",
+    "tax": "00303490189",
+    "region": "Lombardia",
+    "province": "Pavia",
+    "city": "Pavia"
+  },
+  {
+    "id": "osma_mi",
+    "name": "Fondazione IRCCS Ca Granda Ospedale Maggiore Policlinico",
+    "tax": "04724150968",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "KGLIPRLH",
+    "name": "Fondazione IRCCS San Gerardo dei Tintori di Monza",
+    "tax": "12698710964",
+    "region": "Lombardia",
+    "province": "Monza e della Brianza",
+    "city": "Monza"
+  },
+  {
+    "id": "fiin_015",
+    "name": "Fondazione Irccs Istituto Nazionale Dei Tumori",
+    "tax": "80018230153",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "fincbmi",
+    "name": "Fondazione Istituto Neurologico C. Besta Milano",
+    "tax": "01668320151",
+    "region": "Lombardia",
+    "province": "Milano",
+    "city": "Milano"
+  },
+  {
+    "id": "fpptv_rm",
+    "name": "Fondazione Ptv Policlinico Tor Vergata",
+    "tax": "97503840585",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "ftgml_0",
+    "name": "Fondazione Toscana Gabriele Monasterio per La Ricerca Medica e di Sanita Pubblica",
+    "tax": "93062260505",
+    "region": "Toscana",
+    "province": "Pisa",
+    "city": "Pisa"
+  },
+  {
+    "id": "inrca_rm",
+    "name": "INRCA - IRCCS Istituto nazionale di ricovero e cura per anziani",
+    "tax": "00204480420",
+    "region": "Marche",
+    "province": "Ancona",
+    "city": "Ancona"
+  },
+  {
+    "id": "aou_ge",
+    "name": "IRCCS Azienda Ospedaliera Metropolitana",
+    "tax": "02060250996",
+    "region": "Liguria",
+    "province": "Genova",
+    "city": "Genova"
+  },
+  {
+    "id": "irccs_bg",
+    "name": "IRCCS Burlo Garofolo di Trieste",
+    "tax": "00124430323",
+    "region": "Friuli-Venezia Giulia",
+    "province": "Trieste",
+    "city": "Trieste"
+  },
+  {
+    "id": "ircs_ba",
+    "name": "IRCCS CROB",
+    "tax": "93002460769",
+    "region": "Basilicata",
+    "province": "Potenza",
+    "city": "Rionero in Vulture"
+  },
+  {
+    "id": "irccs_ls",
+    "name": "IRCCS Lazzaro Spallanzani",
+    "tax": "05080991002",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "os_sant",
+    "name": "IRCCS-AOU SS.Antonio e Biagio e Cesare Arrigo",
+    "tax": "01640560064",
+    "region": "Piemonte",
+    "province": "Alessandria",
+    "city": "Alessandria"
+  },
+  {
+    "id": "irccs_me",
+    "name": "Irccs Centro Neurolesi Bonino Pulejo",
+    "tax": "02733700831",
+    "region": "Sicilia",
+    "province": "Messina",
+    "city": "Messina"
+  },
+  {
+    "id": "iintf_0",
+    "name": "Irccs Istituto Nazionale Tumori - Fondazione Pascale",
+    "tax": "00911350635",
+    "region": "Campania",
+    "province": "Napoli",
+    "city": "Napoli"
+  },
+  {
+    "id": "ifo_058",
+    "name": "Istituti Fisioterapici Ospitalieri",
+    "tax": "02153140583",
+    "region": "Lazio",
+    "province": "Roma",
+    "city": "Roma"
+  },
+  {
+    "id": "igg_010",
+    "name": "Istituto Giannina Gaslini",
+    "tax": "00577500101",
+    "region": "Liguria",
+    "province": "Genova",
+    "city": "Genova"
+  },
+  {
+    "id": "iove_pd",
+    "name": "Istituto Oncologico Veneto",
+    "tax": "04074560287",
+    "region": "Veneto",
+    "province": "Padova",
+    "city": "Padova"
+  },
+  {
+    "id": "IOR",
+    "name": "Istituto Ortopedico Rizzoli",
+    "tax": "00302030374",
+    "region": "Emilia-Romagna",
+    "province": "Bologna",
+    "city": "Bologna"
+  },
+  {
+    "id": "itgpi_0",
+    "name": "Istituto Tumori Giovanni Paolo Ii-irccs-bari",
+    "tax": "00727270720",
+    "region": "Puglia",
+    "province": "Bari",
+    "city": "Bari"
+  },
+  {
+    "id": "lcba5",
+    "name": "Liquidazione Coatta Amministrativa Ex U.S.L. Ba5",
+    "tax": "02540010721",
+    "region": "Puglia",
+    "province": "Bari",
+    "city": "Bari"
+  },
+  {
+    "id": "56FG6XPQ",
+    "name": "OIRM - Sant'Anna",
+    "tax": "13007160016",
+    "region": "Piemonte",
+    "province": "Torino",
+    "city": "Torino"
+  },
+  {
+    "id": "ocss",
+    "name": "Ospedale Civile Santo Spirito",
+    "tax": "00428650048",
+    "region": "Piemonte",
+    "province": "Cuneo",
+    "city": "Cortemilia"
+  },
+  {
+    "id": "au12ve",
+    "name": "azienda ULSS n. 3 Serenissima",
+    "tax": "02798850273",
+    "region": "Veneto",
+    "province": "Venezia",
+    "city": "Venezia"
+  }
+]
