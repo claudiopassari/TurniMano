@@ -4,7 +4,7 @@ Progetto per la pianificazione dei turni di Chirurgia della Mano e la consultazi
 
 ## Stato della progettazione
 
-**Versione 0.18.1 · Quorum**
+**Versione 0.19.0 · Quorum**
 
 TM-076 · Ramo demo-prototipo da de6edca.
 TM-077 · Avviare il ramo con python -m http.server 8781 --bind 127.0.0.1
@@ -108,3 +108,9 @@ con attività condivisibili. Non è un sistema di pianificazione certificato.
 TM-086 · Quorum è il nome della demo sul ramo demo-prototipo.
 GitHub Pages espone la copia statica in /TurniMano/demo/.
 Restano invariati l'applicazione principale, i dati locali e il formato dei backup.
+
+TM-087 · Quorum 0.19.0 sul ramo demo-prototipo.
+Il pulsante Calendario e la scheda attiva aprono il menu annuale.
+Selezionando il mese si torna alla fase più avanzata. Lo storico e i mesi
+passati senza archivio sono in sola lettura. Il primo desiderata porta
+un mese da programmare alla raccolta. Anteprima con dati simulati.

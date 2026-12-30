@@ -8,10 +8,10 @@ export function trialHeader(item) {
   return `<header class="trial"><div>
     <a class="brand" href="#3/calendario" aria-label="Calendario di Quorum">
       <b aria-hidden="true"></b>
-      <span>${esc(item.name)}<small>Quorum · Demo 0.18.1 · Pini e CTO</small></span>
+      <span>${esc(item.name)}<small>Quorum · Demo 0.19.0 · Pini e CTO</small></span>
     </a>
     <div class="identity signedProfile" data-profile="${account || 1}">
-      ${badge(account || 1)}
+      ${badge(account || 1, true)}
     </div>
     ${doctor ? '' : '<button id="restart" class="light">Ripristina</button>'}
     <button id="switchAccount" aria-haspopup="dialog">Cambia account</button>

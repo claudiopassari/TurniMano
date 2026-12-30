@@ -170,6 +170,9 @@ export function submitRequest(id, data, personal = false) {
       accept(r, r.days, 'Automatico')
     }
     unit.leave.push(r)
+    if (unit.phases) {
+      for (const day of r.days) unit.phases[day.slice(0,7)] ||= 1
+    }
     return outcome(r)
   })
 }

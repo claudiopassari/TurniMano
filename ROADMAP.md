@@ -103,3 +103,5 @@ TM-083 · Vista Medico con Calendario e Colleghi. Il selettore annuale mostra l�
    L'accesso della Direzione rimane fuori dalla demo.
 
 TM-086 · Quorum 0.18.1 sul ramo demo-prototipo. Pubblicazione su GitHub Pages nella sola cartella demo.
+
+TM-087 · Calendario annuale accessibile dal titolo e dalla scheda attiva. Stato mensile e ritorno dallo storico.

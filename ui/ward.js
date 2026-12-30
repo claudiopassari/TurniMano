@@ -189,7 +189,7 @@ export function ward(page, id, offset, filter) {
     if (item?.phases) {
       const state = monthState(item, offsetDay, filter)
       const { phase, selected, footer } = state
-      if (selected < phase || (doctor && phase > 1 && phase < 7)) {
+      if (!phase || selected < phase || (doctor && phase > 1 && phase < 7)) {
         content = snapshot(item, offsetDay, state)
       } else if (phase === 1) {
         content = wishPage(item, offsetDay, footer)
@@ -201,8 +201,8 @@ export function ward(page, id, offset, filter) {
       content = `<div class="cycle"><div class="line">
         ${agenda ? siteFilter(item) : ''}
         <a id="today" href="#${id}/calendario/0">Oggi</a></div>
-        ${selected === phase ? `<div id="issues" aria-live="polite">${alerts(item)}</div>` : ''}
-        ${content}${selected === phase && phase <= 2 ? deadline(item,state.key) : ''}
+        ${phase > 0 && selected === phase ? `<div id="issues" aria-live="polite">${alerts(item)}</div>` : ''}
+        ${content}${selected === phase && phase >= 1 && phase <= 2 ? deadline(item,state.key) : ''}
         ${months(item, offsetDay, state)}</div>`
     } else {
       content = item && filter === 'desiderata' ? wishPage(item, offsetDay)
@@ -214,7 +214,10 @@ export function ward(page, id, offset, filter) {
     <nav aria-label="Sezioni">${navigation(page, id)}</nav>
     <main class="${item ? 'local' : ''}">
       ${item ? '' : `<div class="label">${format(0)} · Demo</div>`}
-      <h1>${title}</h1>
+      <h1>${page === 'calendario' && item?.phases
+        ? `<button id="chooseMonth" aria-haspopup="dialog" aria-controls="yearMenu"
+            title="Scegli mese e anno">${icon('calendar-days')}${title}${icon('chevron-right')}</button>`
+        : title}</h1>
       ${item && page === 'personale'
         ? '<small class="demoNote">Demo locale · Solo dati di prova</small>' : ''}
       ${content}

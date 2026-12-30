@@ -1,4 +1,4 @@
-# Quorum · 0.18.1
+# Quorum · 0.19.0
 
 [Pagina di prova](https://claudiopassari.github.io/TurniMano/demo/) ·
 [Roadmap](ROADMAP.md) · [Decisioni](DECISIONI.md) · [Collaudo](TEST.md)
@@ -7,6 +7,10 @@
 
 Scegli Andrea Villa per entrare come responsabile, Marta Riva o Luca Conti come medico.
 Apri Chirurgia della Mano. Cambia account conserva la data selezionata.
+Il pulsante Calendario apre i dodici mesi e il loro avanzamento.
+Scegli un mese per aprirne la fase corrente. Le fasi precedenti sono consultabili
+in sola lettura. Torna alla fase corrente con il collegamento sotto i sette numeri.
+
 Le 30 persone sono fittizie. I dati della prova restano nel browser.
 Il nome del repository e gli identificatori di archiviazione restano invariati.
 

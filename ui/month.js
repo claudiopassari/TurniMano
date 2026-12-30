@@ -30,7 +30,8 @@ export function monthGrid(day, path, cell, legend, footer = '') {
        ${icon('chevron-' + direction)}</a>`
   return `<section class="month"><div class="line">
     ${arrow(first - 1, 'left', 'Mese precedente')}
-    ${footer ? `<button class="light" aria-haspopup="dialog" id="chooseMonth">${month} ▾</button>` : `<h2>${month}</h2>`}${arrow(n, 'right', 'Mese successivo')}</div>
+    <h2>${month}</h2>
+    ${arrow(n, 'right', 'Mese successivo')}</div>
     <div class="days">
     ${'LMMGVSD'.split('').map(d => '<b>' + d + '</b>').join('')}
     ${cells}</div>${legend}${footer}</section>`

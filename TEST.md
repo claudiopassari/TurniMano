@@ -328,3 +328,11 @@ TM-083 · Superati calendar83.py, months.py, history.py e switch.py. Verificati 
   Dimensioni simulate da 320 a 1280 pixel. Nessuna prova su telefoni fisici.
 
 TM-086 · tests/quorum.py verifica in Chromium a 360 px il nome e la versione, accesso medico, sette fasi, cambio account e otto postazioni del responsabile. Prova locale superata.
+
+## 0.19.0 · TM-087
+
+tests/calendar87.py verifica l'apertura del menu annuale da entrambi i comandi,
+lo stato dei dodici mesi, il cambio anno, i mesi senza archivio, il ritorno
+alla fase più avanzata e il primo desiderata in un mese nuovo.
+Prove Chromium sulle viste medico e responsabile. Larghezze simulate
+da 320 a 1280 px. Controllo visivo sui temi chiaro e scuro.
