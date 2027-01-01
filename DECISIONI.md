@@ -1397,7 +1397,7 @@ e che restino intatti i periodi già programmati.
 **Richiesta.** Rendere prioritario vedere e inserire nome e cognome.
 Mantenere le funzioni utili senza imporle durante il lavoro ordinario.
 
-**Prova eseguita.** Versione 0.7.1, commit f544019, archivio locale
+**Prova eseguita.** Versione 0.7.1, commit 35feb31, archivio locale
 di prova vuoto. Chrome con area visibile di 1212 × 799 pixel, trenta
 medici fittizi, due presidi. Contati i clic sui comandi e nei campi.
 Digitazione, scorrimento automatico e ricaricamento esclusi.
